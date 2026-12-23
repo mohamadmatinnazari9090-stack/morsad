@@ -1,0 +1,1192 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a22">
+  <meta name="description" content="مرصاد؛ دانشنامه‌ای تعاملی برای شناخت تاریخ نظامی، سازمان‌ها و تحولات دفاعی جهان.">
+  <title>مرصاد — دانشنامه تعاملی تاریخ و جهان</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #edf0ec;
+      --muted: #9aa5a7;
+      --dim: #697579;
+      --base: #101a22;
+      --panel: #17242c;
+      --panel-2: #1d2b33;
+      --line: rgba(209, 220, 207, .1);
+      --gold: #d3b26e;
+      --gold-soft: rgba(211, 178, 110, .13);
+      --teal: #84aaa1;
+      --serif: Georgia, "Times New Roman", serif;
+      --radius: 16px;
+      --max: 1240px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--base);
+      font-family: Vazirmatn, Tahoma, "Arial", sans-serif;
+      font-size: 14px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--gold); outline-offset: 3px;
+    }
+    .wrap { width: min(var(--max), calc(100% - 64px)); margin-inline: auto; }
+    .topbar {
+      height: 70px; border-bottom: 1px solid var(--line); background: rgba(16, 26, 34, .94);
+      position: sticky; inset-block-start: 0; z-index: 20; backdrop-filter: blur(16px);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex: 0 0 auto; }
+    .brand-mark {
+      width: 37px; height: 37px; display: grid; place-items: center; border: 1px solid rgba(211,178,110,.46);
+      color: var(--gold); border-radius: 11px; background: linear-gradient(145deg, rgba(211,178,110,.12), transparent 70%);
+    }
+    .brand-name { font-size: 19px; font-weight: 800; letter-spacing: -.5px; }
+    .brand-name small { display: block; font-size: 9px; line-height: 1.4; letter-spacing: .5px; color: var(--muted); font-weight: 400; }
+    .nav-links { display: flex; align-items: center; gap: 29px; margin-inline-start: auto; }
+    .nav-links a { color: #aeb8b7; font-size: 12px; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--gold); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .icon-button, .menu-button {
+      border: 1px solid var(--line); background: transparent; border-radius: 10px; width: 39px; height: 39px;
+      display: grid; place-items: center; cursor: pointer; color: #c1cbc7; position: relative; transition: .2s;
+    }
+    .icon-button:hover, .menu-button:hover { border-color: rgba(211,178,110,.55); color: var(--gold); }
+    .favorite-count {
+      position: absolute; inset-block-start: -5px; inset-inline-start: -5px; background: var(--gold); color: #182128;
+      min-width: 16px; height: 16px; border-radius: 9px; display: grid; place-items: center; font-size: 9px; font-weight: 700;
+    }
+    .menu-button { display: none; }
+    .hero {
+      min-height: 545px; position: relative; overflow: hidden; display: flex; align-items: center;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 78% 47%, rgba(93,119,107,.30), transparent 34%),
+        radial-gradient(ellipse at 86% 28%, rgba(181,150,92,.14), transparent 26%),
+        linear-gradient(90deg, rgba(16,26,34,.97) 0%, rgba(16,26,34,.88) 45%, rgba(16,26,34,.4) 100%),
+        linear-gradient(0deg, var(--base) 0%, transparent 36%),
+        repeating-linear-gradient(130deg, transparent 0 42px, rgba(180,195,177,.025) 43px 44px);
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; opacity: .14; pointer-events: none;
+      background-image: linear-gradient(rgba(211,178,110,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(211,178,110,.16) 1px, transparent 1px);
+      background-size: 64px 64px; mask-image: linear-gradient(90deg, transparent 10%, #000 100%);
+    }
+    .hero-inner { position: relative; z-index: 1; padding-block: 74px 87px; width: 100%; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: 1.5px; font-size: 10px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    .eyebrow::before { content: ""; height: 1px; width: 26px; background: var(--gold); }
+    h1 { font-size: clamp(35px, 5vw, 58px); line-height: 1.32; max-width: 600px; margin: 20px 0 13px; letter-spacing: -1.5px; font-weight: 700; }
+    h1 span { color: var(--gold); }
+    .hero-copy { max-width: 520px; color: #bdc5c1; margin: 0; font-size: 14px; line-height: 2.1; }
+    .hero-search {
+      display: flex; align-items: center; gap: 12px; width: min(620px, 100%); margin-top: 31px; padding: 7px;
+      border: 1px solid rgba(211,178,110,.35); background: rgba(18,30,38,.85); border-radius: 12px;
+      box-shadow: 0 16px 52px rgba(0,0,0,.2); backdrop-filter: blur(8px);
+    }
+    .hero-search .search-icon { color: var(--gold); margin-inline: 8px; flex: 0 0 auto; }
+    .hero-search input { min-width: 0; flex: 1; color: var(--ink); border: 0; background: transparent; outline: 0; font-size: 12px; }
+    .hero-search input::placeholder { color: #8d999b; }
+    .search-submit, .button-primary {
+      border: 0; background: var(--gold); color: #192229; border-radius: 8px; padding: 10px 19px;
+      font-size: 11px; font-weight: 700; cursor: pointer; transition: transform .2s, background .2s;
+    }
+    .search-submit:hover, .button-primary:hover { background: #e2c47f; transform: translateY(-1px); }
+    .hero-note { display: flex; align-items: center; gap: 7px; color: #9ca9a6; font-size: 10px; margin-top: 12px; }
+    .hero-note svg { color: var(--teal); }
+    .hero-bottom { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-top: 52px; }
+    .hero-metrics { display: flex; gap: 42px; }
+    .metric { padding-inline-start: 15px; border-inline-start: 1px solid rgba(255,255,255,.15); }
+    .metric strong { display: block; font-family: var(--serif); color: var(--gold); font-weight: 400; font-size: 24px; line-height: 1.3; }
+    .metric span { color: #9ea9a6; font-size: 10px; }
+    .hero-coordinate { color: #879492; font: 10px/1.8 var(--serif); letter-spacing: .5px; text-align: left; }
+    .section { padding-block: 76px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 28px; }
+    .section-kicker { color: var(--gold); font-size: 10px; letter-spacing: 1px; margin-bottom: 5px; }
+    h2 { font-size: 24px; line-height: 1.45; margin: 0; letter-spacing: -.4px; }
+    .section-desc { color: var(--muted); font-size: 11px; margin: 5px 0 0; }
+    .text-link { font-size: 11px; color: var(--gold); display: inline-flex; align-items: center; gap: 8px; }
+    .text-link:hover { color: #edd291; }
+    .category-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .category-card {
+      min-height: 132px; border: 1px solid var(--line); background: linear-gradient(150deg, rgba(29,43,51,.88), rgba(20,32,40,.75));
+      border-radius: 13px; padding: 18px 16px; transition: transform .22s, border-color .22s; cursor: pointer;
+    }
+    .category-card:hover { transform: translateY(-4px); border-color: rgba(211,178,110,.45); }
+    .category-icon { width: 36px; height: 36px; display: grid; place-items: center; color: var(--gold); border-radius: 10px; background: var(--gold-soft); margin-bottom: 14px; }
+    .category-card strong { display: block; font-size: 11px; font-weight: 600; }
+    .category-card span { display: block; color: var(--dim); font-size: 9px; margin-top: 3px; }
+    .featured-section { background: #131f27; border-block: 1px solid var(--line); }
+    .filter-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-bottom: 20px; }
+    .filter-search { display: flex; gap: 8px; align-items: center; height: 38px; min-width: 190px; flex: 1; padding-inline: 12px; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); background: #17242c; }
+    .filter-search input { border: 0; outline: 0; background: transparent; color: var(--ink); min-width: 0; width: 100%; font-size: 10px; }
+    .filter-bar select { min-width: 115px; height: 38px; padding: 0 11px; border: 1px solid var(--line); background: #17242c; color: #bec7c3; border-radius: 9px; font-size: 10px; }
+    .filter-result { color: var(--dim); font-size: 10px; white-space: nowrap; }
+    .entries-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .entry-card { overflow: hidden; border: 1px solid var(--line); background: #17242c; border-radius: 13px; transition: transform .22s, border-color .22s; }
+    .entry-card:hover { transform: translateY(-3px); border-color: rgba(211,178,110,.38); }
+    .entry-cover { height: 169px; position: relative; overflow: hidden; background: #29373d; cursor: pointer; }
+    .entry-cover img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.72); transition: transform .5s; }
+    .entry-card:hover .entry-cover img { transform: scale(1.035); }
+    .entry-cover::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(0deg, rgba(13,20,25,.75), transparent); }
+    .entry-labels { position: absolute; z-index: 1; inset: 12px 12px auto; display: flex; justify-content: space-between; align-items: center; }
+    .tag { border: 1px solid rgba(255,255,255,.13); background: rgba(15,24,30,.76); padding: 3px 8px; border-radius: 5px; font-size: 9px; color: #e2e7e1; backdrop-filter: blur(5px); }
+    .tag.gold { border-color: rgba(211,178,110,.35); color: #ebcf8f; background: rgba(28,32,31,.7); }
+    .card-heart { z-index: 2; border: 0; background: rgba(13,20,25,.62); border-radius: 50%; width: 31px; height: 31px; display: grid; place-items: center; cursor: pointer; color: #dae0da; }
+    .card-heart.active { color: #ed8b7e; }
+    .entry-body { padding: 15px 16px 16px; }
+    .entry-meta { display: flex; justify-content: space-between; gap: 8px; color: #7f8d8d; font-size: 9px; }
+    .entry-body h3 { margin: 6px 0 5px; font-size: 15px; font-weight: 600; }
+    .entry-body p { color: #9ba7a4; font-size: 10px; line-height: 1.9; margin: 0; min-height: 39px; }
+    .entry-footer { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; color: #73817f; font-size: 9px; }
+    .entry-footer button { background: none; border: 0; color: var(--gold); cursor: pointer; font-size: 10px; display: inline-flex; align-items: center; gap: 5px; padding: 0; }
+    .empty-state { grid-column: 1/-1; text-align: center; padding: 42px 12px; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; }
+    .empty-state strong { display: block; color: var(--ink); margin-bottom: 6px; }
+    .lab-section { padding-block: 84px; position: relative; }
+    .lab-section::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 58%, rgba(48,76,77,.18), transparent 44%); pointer-events: none; }
+    .lab-title { position: relative; margin-bottom: 26px; }
+    .lab-shell { position: relative; border: 1px solid rgba(211,178,110,.21); border-radius: 16px; overflow: hidden; background: #121e26; }
+    .lab-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 13px 17px; border-bottom: 1px solid var(--line); gap: 12px; }
+    .lab-live { display: flex; align-items: center; gap: 8px; font-size: 10px; color: #aeb9b5; }
+    .live-dot { height: 6px; width: 6px; border-radius: 50%; background: #84b193; box-shadow: 0 0 9px #84b193; }
+    .lab-tools { display: flex; align-items: center; gap: 8px; }
+    .lab-tools select, .lab-tools button { background: #1a2931; color: #bec7c3; border: 1px solid var(--line); border-radius: 7px; height: 31px; padding: 0 10px; font-size: 9px; cursor: pointer; }
+    .lab-body { display: grid; grid-template-columns: 1fr 310px; min-height: 410px; }
+    .viewer { min-width: 0; position: relative; background: radial-gradient(ellipse at 52% 47%, #283c42, #14242c 62%, #101a22); overflow: hidden; }
+    .viewer.grid-bg { background-image: linear-gradient(rgba(165,188,172,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(165,188,172,.055) 1px, transparent 1px), radial-gradient(ellipse at 52% 47%, #283c42, #14242c 62%, #101a22); background-size: 34px 34px,34px 34px,auto; }
+    #model-canvas { display: block; width: 100%; height: 410px; touch-action: none; }
+    .viewer-caption { position: absolute; inset: auto 17px 14px; display: flex; justify-content: space-between; align-items: end; pointer-events: none; }
+    .viewer-caption strong { display: block; font-size: 11px; font-weight: 500; }
+    .viewer-caption span { color: #95a29f; font-size: 9px; }
+    .viewer-hint { color: #758582; font-size: 8px; }
+    .hotspot {
+      position: absolute; display: grid; place-items: center; width: 24px; height: 24px; color: #142128;
+      border: 1px solid rgba(255,255,255,.8); background: var(--gold); border-radius: 50%; cursor: pointer;
+      box-shadow: 0 0 0 5px rgba(211,178,110,.15); font-size: 10px; transition: transform .2s; z-index: 3;
+    }
+    .hotspot:hover { transform: scale(1.13); }
+    .hotspot.one { top: 38%; left: 49%; }
+    .hotspot.two { top: 61%; left: 66%; }
+    .lab-info { padding: 21px 19px; border-inline-start: 1px solid var(--line); background: rgba(23,36,44,.72); }
+    .info-label { color: var(--gold); font-size: 9px; letter-spacing: .5px; }
+    .lab-info h3 { margin: 8px 0 4px; font-size: 17px; }
+    .lab-info .subline { color: #8e9b99; font-size: 9px; }
+    .lab-info > p { color: #a7b2ae; font-size: 10px; line-height: 2; margin: 18px 0 15px; }
+    .spec-list { border-block: 1px solid var(--line); }
+    .spec-row { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.045); font-size: 9px; }
+    .spec-row:last-child { border: 0; }
+    .spec-row span:first-child { color: #81908e; }
+    .spec-row span:last-child { color: #d0d7d0; text-align: left; }
+    .lab-disclaimer { margin-top: 14px; padding: 9px 10px; border-radius: 7px; border: 1px solid rgba(132,170,161,.2); background: rgba(132,170,161,.07); color: #9eb4ab; font-size: 8px; line-height: 1.8; }
+    .hotspot-toast { position: absolute; inset: 14px 14px auto auto; z-index: 4; max-width: 220px; background: rgba(15,24,30,.94); border: 1px solid rgba(211,178,110,.35); color: #d7dfd8; border-radius: 8px; padding: 9px 12px; font-size: 9px; opacity: 0; transform: translateY(-5px); transition: .2s; pointer-events: none; }
+    .hotspot-toast.show { opacity: 1; transform: translateY(0); }
+    .lab-footer { border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 17px; color: #7b8a88; font-size: 8px; }
+    .lab-footer a { color: var(--gold); font-size: 9px; }
+    .latest-section { background: #131f27; border-block: 1px solid var(--line); }
+    .latest-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; border-top: 1px solid var(--line); }
+    .latest-item { display: flex; align-items: center; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .latest-date { width: 45px; flex: 0 0 auto; text-align: center; color: var(--gold); font-family: var(--serif); font-size: 14px; line-height: 1.1; }
+    .latest-date small { display: block; color: #82908e; font: 8px "Vazirmatn",sans-serif; margin-top: 3px; }
+    .latest-item strong { display: block; font-size: 10px; font-weight: 500; }
+    .latest-item span { display: block; font-size: 9px; color: #7f8d8b; margin-top: 3px; }
+    .latest-arrow { margin-inline-start: auto; color: #687976; }
+    .sources-note { margin-top: 18px; color: #84918e; font-size: 9px; }
+    .footer { padding-block: 35px 22px; }
+    .footer-main { display: flex; justify-content: space-between; align-items: start; gap: 30px; padding-bottom: 26px; border-bottom: 1px solid var(--line); }
+    .footer-about { max-width: 330px; color: #8d9a98; font-size: 9px; line-height: 2.2; margin-top: 12px; }
+    .footer-links { display: flex; gap: 58px; }
+    .footer-links strong { display: block; font-size: 10px; margin-bottom: 10px; }
+    .footer-links a { display: block; color: #84918f; font-size: 9px; margin-top: 6px; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom { padding-top: 17px; display: flex; justify-content: space-between; gap: 15px; color: #75827f; font-size: 9px; }
+    .credit { color: #b7a16b; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(3,8,11,.75); backdrop-filter: blur(7px); z-index: 40; display: none; place-items: center; padding: 18px; }
+    .modal-backdrop.open { display: grid; animation: fadeIn .16s ease-out; }
+    .modal { width: min(620px, 100%); max-height: min(84vh, 760px); overflow: auto; background: #19272f; border: 1px solid rgba(211,178,110,.23); border-radius: 15px; box-shadow: 0 24px 80px rgba(0,0,0,.5); }
+    .modal-head { padding: 17px 20px; display: flex; align-items: start; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .modal-head h3 { font-size: 18px; margin: 0; }
+    .modal-head p { color: #8c9996; font-size: 9px; margin: 4px 0 0; }
+    .modal-close { border: 1px solid var(--line); background: transparent; color: #b7c1bc; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; }
+    .modal-content { padding: 18px 20px 22px; color: #b0bbb6; font-size: 11px; line-height: 2.1; }
+    .modal-content p { margin: 0 0 14px; }
+    .modal-content h4 { color: var(--gold); font-size: 11px; margin: 15px 0 5px; }
+    .modal-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 13px; }
+    .modal-meta span { background: #21323a; color: #bac5be; border-radius: 5px; padding: 3px 8px; font-size: 9px; }
+    .modal-source { border-top: 1px solid var(--line); padding-top: 11px; color: #8e9b97; font-size: 9px; }
+    .toast { position: fixed; inset: auto 50% 24px auto; transform: translateX(50%) translateY(15px); background: #e0c37f; color: #182229; padding: 9px 15px; border-radius: 8px; font-size: 10px; z-index: 60; opacity: 0; pointer-events: none; transition: .2s; white-space: nowrap; }
+    .toast.show { transform: translateX(50%) translateY(0); opacity: 1; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @media (max-width: 900px) {
+      .wrap { width: min(100% - 40px, var(--max)); }
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: 10px; }
+      .category-grid { grid-template-columns: repeat(3, 1fr); }
+      .entries-grid { grid-template-columns: repeat(2, 1fr); }
+      .lab-body { grid-template-columns: 1fr 270px; }
+      .lab-info { padding: 17px 14px; }
+    }
+    @media (max-width: 650px) {
+      .wrap { width: calc(100% - 32px); }
+      .topbar { height: 62px; }
+      .menu-button { display: grid; }
+      .nav-links {
+        display: none; position: absolute; top: 61px; inset-inline: 0; padding: 12px 18px 17px; background: #142129;
+        border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 9px 0; font-size: 12px; border-bottom: 1px solid rgba(255,255,255,.05); }
+      .hero { min-height: 580px; background-position: 58% center; }
+      .hero-inner { padding-block: 63px 48px; }
+      h1 { font-size: 38px; }
+      .hero-copy { font-size: 12px; }
+      .search-submit { padding: 9px 13px; }
+      .hero-bottom { margin-top: 37px; display: block; }
+      .hero-metrics { gap: 19px; }
+      .metric { padding-inline-start: 10px; }
+      .metric strong { font-size: 20px; }
+      .hero-coordinate { display: none; }
+      .section { padding-block: 55px; }
+      .section-head { align-items: start; }
+      h2 { font-size: 21px; }
+      .section-desc { max-width: 280px; }
+      .text-link { white-space: nowrap; padding-top: 20px; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
+      .category-card { min-height: 118px; padding: 14px; }
+      .entries-grid { grid-template-columns: 1fr; gap: 12px; }
+      .entry-cover { height: 190px; }
+      .filter-search { min-width: 100%; }
+      .filter-bar select { flex: 1; min-width: 0; }
+      .filter-result { width: 100%; }
+      .lab-section { padding-block: 57px; }
+      .lab-toolbar { align-items: start; flex-direction: column; }
+      .lab-tools { width: 100%; }
+      .lab-tools select { flex: 1; min-width: 0; }
+      .lab-body { display: flex; flex-direction: column; }
+      #model-canvas { height: 300px; }
+      .lab-info { border-inline-start: 0; border-top: 1px solid var(--line); }
+      .lab-info > p { margin: 10px 0; }
+      .spec-row { padding: 6px 0; }
+      .latest-list { grid-template-columns: 1fr; }
+      .footer-main { flex-direction: column; }
+      .footer-links { gap: 45px; }
+      .footer-bottom { flex-direction: column; gap: 4px; }
+      .lab-footer { align-items: start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="مرصاد، صفحه اصلی">
+        <span class="brand-mark" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none"><path d="M12 2.8 20 7v5.2c0 4.5-3.1 7.7-8 9-4.9-1.3-8-4.5-8-9V7l8-4.2Z" stroke="currentColor" stroke-width="1.25"/><circle cx="12" cy="11.5" r="3.1" stroke="currentColor" stroke-width="1.15"/><path d="M12 6.2v2.1m0 6.4v2.1m5.3-5.3h-2.1m-6.4 0H6.7" stroke="currentColor" stroke-width="1.05"/></svg></span>
+        <span class="brand-name">مرصاد<small>دانشنامهٔ تعاملی</small></span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="ناوبری اصلی">
+        <a class="active" href="#home">خانه</a><a href="#topics">موضوعات</a><a href="#atlas">اطلس دانشنامه</a>
+        <a href="#lab">آزمایشگاه سه‌بعدی</a><a href="#latest">تازه‌ها</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button" id="favorites-filter" type="button" aria-label="نمایش علاقه‌مندی‌ها" title="علاقه‌مندی‌ها">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 20-1.4-1.3C5.6 14.2 2.4 11.3 2.4 7.8A5.2 5.2 0 0 1 7.7 2.5c1.7 0 3.3.8 4.3 2.1a5.6 5.6 0 0 1 4.3-2.1 5.2 5.2 0 0 1 5.3 5.3c0 3.5-3.2 6.4-8.2 10.9L12 20Z" stroke="currentColor" stroke-width="1.5"/></svg>
+          <span class="favorite-count" id="favorite-count" hidden>0</span>
+        </button>
+        <button class="menu-button" id="menu-button" type="button" aria-label="بازکردن منو" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <div class="eyebrow">نگاهی مستند به جهان</div>
+        <h1>روایتِ دقیقِ<br><span>جهانی پیچیده</span></h1>
+        <p class="hero-copy">دانشنامه‌ای تعاملی برای شناخت تاریخ نظامی، ساختار سازمان‌ها و تحولات دفاعی جهان؛ با اطلاعات ساختاریافته، زمینه‌مند و قابل بررسی.</p>
+        <form class="hero-search" id="hero-search-form" role="search">
+          <svg class="search-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.5"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input id="hero-search" type="search" placeholder="جست‌وجو در کشورها، سازمان‌ها و رویدادها..." autocomplete="off" aria-label="جست‌وجو در دانشنامه">
+          <button class="search-submit" type="submit">جست‌وجو</button>
+        </form>
+        <div class="hero-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>محتوای آموزشی و تاریخی؛ با تأکید بر منابع و راستی‌آزمایی</div>
+        <div class="hero-bottom">
+          <div class="hero-metrics">
+            <div class="metric"><strong>۱۳</strong><span>مدخل نمونه</span></div>
+            <div class="metric"><strong>۵</strong><span>منطقهٔ جغرافیایی</span></div>
+            <div class="metric"><strong>۶</strong><span>دستهٔ موضوعی</span></div>
+          </div>
+          <div class="hero-coordinate">35°41′N &nbsp; 51°25′E<br>نسخهٔ ۰۱ — اطلس دانایی</div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="topics">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">کاوش در دانشنامه</div><h2>از کجا شروع کنیم؟</h2><p class="section-desc">مسیر خود را میان موضوعات گوناگون انتخاب کنید.</p></div>
+          <a class="text-link" href="#atlas">همهٔ مدخل‌ها <span aria-hidden="true">←</span></a>
+        </div>
+        <div class="category-grid" id="category-grid">
+          <button class="category-card" data-category="کشورها"><span class="category-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 9h17M4 15h16M12 3c2.4 2.5 3.5 5.5 3.5 9s-1.1 6.5-3.5 9c-2.4-2.5-3.5-5.5-3.5-9S9.6 5.5 12 3Z" stroke="currentColor" stroke-width="1.2"/></svg></span><strong>کشورهای جهان</strong><span>شناخت جغرافیای سیاسی</span></button>
+          <button class="category-card" data-category="سازمان‌ها"><span class="category-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="m12 3 8 4.2v5.2c0 4.4-3 7.5-8 8.8-5-1.3-8-4.4-8-8.8V7.2L12 3Z" stroke="currentColor" stroke-width="1.3"/><path d="M8.2 12.2h7.6M12 8.4v7.6" stroke="currentColor" stroke-width="1.3"/></svg></span><strong>سازمان‌ها</strong><span>ساختار و مأموریت کلی</span></button>
+          <button class="category-card" data-category="تاریخ"><span class="category-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4"/><path d="M12 7v5l3.2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span><strong>تاریخ نظامی</strong><span>روایت رویدادها و دوره‌ها</span></button>
+          <button class="category-card" data-category="تحولات"><span class="category-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 18.5V12m5 6.5V6m5 12.5v-9m5 9V3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="m3 8 5-4 5 5 7-6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>تحولات دفاعی</strong><span>روندها در گذر زمان</span></button>
+          <button class="category-card" data-category="ساختار"><span class="category-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="8" y="3" width="8" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="3" y="16" width="7" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><rect x="14" y="16" width="7" height="5" rx="1" stroke="currentColor" stroke-width="1.3"/><path d="M12 8v4m-5 4v-3h10v3" stroke="currentColor" stroke-width="1.3"/></svg></span><strong>ساختارهای سازمانی</strong><span>نهادها و پیوندها</span></button>
+          <button class="category-card" data-category="رویدادها"><span class="category-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="m9 15 2 2 4-4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>رویدادهای تاریخی</strong><span>گاه‌شمار و زمینه‌ها</span></button>
+        </div>
+      </div>
+    </section>
+    <section class="section featured-section" id="atlas">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">اطلس دانشنامه</div><h2>مدخل‌های منتخب</h2><p class="section-desc">نگاهی مستند به موضوعات پرخوانندهٔ این هفته.</p></div>
+          <a class="text-link" href="#atlas" id="clear-filters">پاک‌کردن فیلترها <span aria-hidden="true">↻</span></a>
+        </div>
+        <div class="filter-bar" aria-label="فیلتر مدخل‌ها">
+          <label class="filter-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.5"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.5"/></svg><input id="filter-search" type="search" placeholder="جست‌وجوی عنوان یا کلیدواژه..." aria-label="جست‌وجوی مدخل‌ها"></label>
+          <select id="country-filter" aria-label="فیلتر بر اساس کشور"><option value="">همهٔ کشورها</option></select>
+          <select id="region-filter" aria-label="فیلتر بر اساس منطقه"><option value="">همهٔ مناطق</option></select>
+          <select id="type-filter" aria-label="فیلتر بر اساس دسته"><option value="">همهٔ دسته‌ها</option></select>
+          <span class="filter-result" id="result-count" aria-live="polite"></span>
+        </div>
+        <div class="entries-grid" id="entries-grid"></div>
+      </div>
+    </section>
+    <section class="lab-section" id="lab">
+      <div class="wrap">
+        <div class="lab-title section-head">
+          <div><div class="section-kicker">מרכז تجربهٔ دیجیتال</div><h2>آزمایشگاه سه‌بعدی مرصاد</h2><p class="section-desc">بازدید موزه‌ای از معماری عمومی وسایل تاریخی؛ بچرخانید، نزدیک شوید و کشف کنید.</p></div>
+          <span class="tag gold">پیش‌نمایش تعاملی</span>
+        </div>
+        <div class="lab-shell">
+          <div class="lab-toolbar">
+            <div class="lab-live"><span class="live-dot"></span>نمایشگاه دیجیتال <span style="color:#657572">/</span> مجموعهٔ آموزشی</div>
+            <div class="lab-tools">
+              <select id="model-select" aria-label="انتخاب نمایشگاه"><option value="aircraft">هواگرد تاریخی · نمای شماتیک</option><option value="vehicle">خودروی تاریخی · نمای شماتیک</option><option value="ship">شناور تاریخی · نمای شماتیک</option></select>
+              <button id="view-toggle" type="button">نمای داخلی</button>
+              <button id="background-toggle" type="button" aria-label="تغییر پس‌زمینه">پس‌زمینهٔ شبکه</button>
+            </div>
+          </div>
+          <div class="lab-body">
+            <div class="viewer" id="viewer">
+              <canvas id="model-canvas" aria-label="مدل سه‌بعدی قابل چرخش؛ برای چرخاندن بکشید و برای بزرگ‌نمایی اسکرول کنید"></canvas>
+              <button class="hotspot one" type="button" data-hotspot="cockpit" aria-label="اطلاعات درباره فضای سرنشین">i</button>
+              <button class="hotspot two" type="button" data-hotspot="structure" aria-label="اطلاعات درباره ساختار عمومی">i</button>
+              <div class="hotspot-toast" id="hotspot-toast" role="status"></div>
+              <div class="viewer-caption"><div><strong id="viewer-title">هواگرد آموزشی — نمای بیرونی</strong><span>مدل شماتیکِ تولیدشده در مرورگر</span></div><div class="viewer-hint">برای چرخش بکشید · اسکرول برای بزرگ‌نمایی</div></div>
+            </div>
+            <aside class="lab-info">
+              <div class="info-label">یادداشت نمایشگاه ۰۱</div>
+              <h3 id="exhibit-title">هواگرد آموزشی تاریخی</h3>
+              <div class="subline" id="exhibit-subline">نمونهٔ شماتیک · کاربرد آموزشی و عمومی</div>
+              <p id="exhibit-copy">این نمایش سه‌بعدی، یک بازسازی مفهومی و غیرعملیاتی برای معرفی معماری کلی هواگردهاست. برای آشنایی با تاریخ تحول طراحی و تجربهٔ فضایی کابین، نقاط اطلاعاتی را انتخاب کنید.</p>
+              <div class="spec-list" id="spec-list">
+                <div class="spec-row"><span>کشور سازنده</span><span id="spec-country">نمونهٔ آموزشی</span></div>
+                <div class="spec-row"><span>دورهٔ تاریخی</span><span id="spec-era">سدهٔ بیستم</span></div>
+                <div class="spec-row"><span>کاربرد عمومی</span><span id="spec-use">آموزشی و ترابری</span></div>
+                <div class="spec-row"><span>وضعیت مدل</span><span id="spec-status">شماتیک تعاملی</span></div>
+              </div>
+              <div class="lab-disclaimer">این مدل برای مشاهدهٔ موزه‌ای و شناخت طراحی عمومی است؛ فاقد جزئیات عملیاتی، دستورالعمل به‌کارگیری یا بازسازی سامانه‌های تسلیحاتی.</div>
+            </aside>
+          </div>
+          <div class="lab-footer"><span>با حرکت اشاره‌گر مدل را بچرخانید؛ با لمس نیز روی نمایشگرهای همراه کار می‌کند.</span><a href="#latest">دربارهٔ منابع و مدل‌ها ←</a></div>
+        </div>
+      </div>
+    </section>
+    <section class="section latest-section" id="latest">
+      <div class="wrap">
+        <div class="section-head"><div><div class="section-kicker">از تحریریهٔ مرصاد</div><h2>تازه‌ترین روایت‌ها</h2><p class="section-desc">مدخل‌های تازه‌افزوده‌شده، همراه با زمینه و منابع مطالعه.</p></div><a class="text-link" href="#atlas">مشاهدهٔ اطلس <span aria-hidden="true">←</span></a></div>
+        <div class="latest-list" id="latest-list"></div>
+        <p class="sources-note">یادداشت راستی‌آزمایی: محتوای نسخهٔ نمایشی برای معرفی ساختار دانشنامه است. تاریخ‌ها و داده‌های تفصیلی در نسخهٔ تحریریه با منابع عمومی معتبر تطبیق داده خواهند شد.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-main">
+        <div><a class="brand" href="#home"><span class="brand-mark" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none"><path d="M12 2.8 20 7v5.2c0 4.5-3.1 7.7-8 9-4.9-1.3-8-4.5-8-9V7l8-4.2Z" stroke="currentColor" stroke-width="1.25"/><circle cx="12" cy="11.5" r="3.1" stroke="currentColor" stroke-width="1.15"/></svg></span><span class="brand-name">مرصاد<small>دانشنامهٔ تعاملی</small></span></a><p class="footer-about">مرصاد پروژه‌ای برای دسترسی روشن به اطلاعات تاریخی و ساختاریافته است. یادگیری، گفت‌وگو و ارجاع به منابع معتبر، محور این دانشنامه‌اند.</p></div>
+        <div class="footer-links"><div><strong>کاوش</strong><a href="#topics">دسته‌بندی موضوعات</a><a href="#atlas">اطلس دانشنامه</a><a href="#lab">آزمایشگاه سه‌بعدی</a></div><div><strong>دربارهٔ مرصاد</strong><a href="#latest">راهنمای منابع</a><a href="#home">اصول محتوایی</a><a href="#home">ارتباط با ما</a></div></div>
+      </div>
+      <div class="footer-bottom"><span>© ۱۴۰۵ مرصاد — دانشنامه‌ای برای شناخت، نه تجویز</span><span class="credit">ساخته‌شده توسط کامیونیتی برنامه‌نویسی شهید مصطفی علیخانی</span></div>
+    </div>
+  </footer>
+  <div class="modal-backdrop" id="modal-backdrop" role="presentation">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head"><div><h3 id="modal-title"></h3><p id="modal-subtitle"></p></div><button class="modal-close" id="modal-close" type="button" aria-label="بستن پنجره">×</button></div>
+      <div class="modal-content" id="modal-content"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="application/json" id="encyclopedia-data">
+  [
+    {"id":"united-nations","title":"سازمان ملل متحد","category":"سازمان‌ها","country":"بین‌المللی","region":"جهانی","date":"۱۹۴۵","updated":"۲۱ آذر ۱۴۰۵","summary":"نهاد بین‌المللی برای همکاری میان کشورها در زمینهٔ صلح، امنیت و توسعه؛ ساختار آن بر منشور ملل متحد استوار است.","description":"سازمان ملل متحد در سال ۱۹۴۵ و پس از جنگ جهانی دوم بنیان گذاشته شد. منشور آن چارچوب همکاری میان دولت‌ها را در حوزه‌هایی چون صلح و امنیت بین‌المللی، حقوق بشر و توسعهٔ پایدار تعریف می‌کند. این مدخل به معرفی ارکان و پیشینهٔ سازمان می‌پردازد و ارزیابی‌های سیاسی را از اطلاعات پایه جدا نگه می‌دارد.","source":"منشور ملل متحد؛ وبگاه رسمی سازمان ملل متحد (un.org)","image":"atlas"},
+    {"id":"cold-war","title":"جنگ سرد؛ رقابت و همزیستی","category":"تاریخ","country":"چندکشوری","region":"اروپا و آمریکای شمالی","date":"۱۹۴۷–۱۹۹۱","updated":"۱۸ آذر ۱۴۰۵","summary":"مروری بر رقابت سیاسی و راهبردی دو بلوک جهانی و اثرهای آن بر نظم بین‌الملل در نیمهٔ دوم سدهٔ بیستم.","description":"جنگ سرد اصطلاحی برای دوره‌ای از رقابت ژئوپولیتیکی میان ایالات متحده و اتحاد شوروی و متحدانشان است که عموماً از اواخر دههٔ ۱۹۴۰ تا فروپاشی اتحاد شوروی در ۱۹۹۱ امتداد می‌یابد. این دوره با رقابت ایدئولوژیک، دیپلماسی، مسابقهٔ فضایی و بحران‌های منطقه‌ای همراه بود. روایت رویدادها در این مدخل بر بستر تاریخی و منابع دانشگاهی تکیه دارد.","source":"Office of the Historian, U.S. Department of State؛ Encyclopaedia Britannica","image":"atlas"},
+    {"id":"red-cross","title":"جنبش بین‌المللی صلیب سرخ و هلال احمر","category":"سازمان‌ها","country":"بین‌المللی","region":"جهانی","date":"۱۸۶۳","updated":"۱۶ آذر ۱۴۰۵","summary":"شبکه‌ای بشردوستانه که در شرایط بحران و مخاصمه، بر امدادرسانی بی‌طرفانه و اصول انسانی تأکید می‌کند.","description":"جنبش بین‌المللی صلیب سرخ و هلال احمر از کمیتهٔ بین‌المللی صلیب سرخ، فدراسیون بین‌المللی و جمعیت‌های ملی تشکیل شده است. ریشه‌های آن به ابتکار هنری دونان و تأسیس کمیتهٔ بین‌المللی صلیب سرخ در ژنو در ۱۸۶۳ بازمی‌گردد. اصول بنیادین جنبش شامل انسانیت، بی‌طرفی، بی‌غرضی و استقلال است.","source":"وبگاه رسمی کمیتهٔ بین‌المللی صلیب سرخ (icrc.org)؛ فدراسیون بین‌المللی جمعیت‌های صلیب سرخ و هلال احمر","image":"atlas"},
+    {"id":"un-peacekeeping","title":"عملیات حفظ صلح سازمان ملل","category":"ساختار","country":"بین‌المللی","region":"جهانی","date":"از ۱۹۴۸","updated":"۱۴ آذر ۱۴۰۵","summary":"چارچوبی چندجانبه برای پشتیبانی از توافق‌های صلح و حفاظت از غیرنظامیان، با مأموریت‌هایی که شورای امنیت تعیین می‌کند.","description":"عملیات حفظ صلح سازمان ملل ابزاری برای کمک به کشورها در گذار از منازعه به صلح پایدار است. هر مأموریت بر پایهٔ قطعنامهٔ شورای امنیت و شرایط مشخص همان موقعیت شکل می‌گیرد. اصول رضایت طرف‌ها، بی‌طرفی و استفاده‌نکردن از زور جز در دفاع از مأموریت و افراد غیرنظامی، مبانی اعلام‌شدهٔ این عملیات‌ها هستند.","source":"وبگاه رسمی عملیات حفظ صلح سازمان ملل (peacekeeping.un.org)","image":"atlas"},
+    {"id":"geneva-conventions","title":"کنوانسیون‌های ژنو","category":"رویدادها","country":"بین‌المللی","region":"اروپا","date":"۱۹۴۹","updated":"۱۲ آذر ۱۴۰۵","summary":"چهار معاهدهٔ بنیادین حقوق بشردوستانهٔ بین‌المللی برای حمایت از افراد درگیر مخاصمات مسلحانه.","description":"چهار کنوانسیون ژنو که در سال ۱۹۴۹ تصویب شدند، از مجروحان و بیماران نیروهای مسلح در میدان، مجروحان و بیماران در دریا، اسیران جنگی و غیرنظامیان در زمان جنگ حمایت می‌کنند. پروتکل‌های الحاقی بعدی دامنه و جزئیات حمایت‌ها را گسترش دادند. تفسیر حقوقی و اجرای این قواعد در اختیار مراجع صلاحیت‌دار است.","source":"کمیتهٔ بین‌المللی صلیب سرخ؛ پایگاه معاهدات بشردوستانه (ihl-databases.icrc.org)","image":"atlas","featured":false},
+    {"id":"space-age","title":"رقابت فضایی؛ از اسپوتنیک تا آپولو","category":"تحولات","country":"چندکشوری","region":"جهانی","date":"۱۹۵۷–۱۹۷۵","updated":"۹ آذر ۱۴۰۵","summary":"مرور تاریخی رقابت علمی و فناورانه‌ای که به شکل‌گیری عصر فضا و همکاری‌های بعدی در مدار زمین انجامید.","description":"با پرتاب اسپوتنیک ۱ در ۱۹۵۷، عصر فضا آغاز شد. رقابت فضایی میان ایالات متحده و اتحاد شوروی دستاوردهایی در ماهواره‌ها، پروازهای سرنشین‌دار و کاوش ماه به همراه داشت؛ در کنار آن، همکاری علمی بین‌المللی به‌تدریج گسترش یافت. این مدخل به زمینهٔ تاریخی و دستاوردهای غیرعملیاتی این دوره می‌پردازد.","source":"NASA History Office؛ موزهٔ ملی هوا و فضا، مؤسسهٔ اسمیتسونین","image":"atlas","featured":true},
+    {"id":"league-nations","title":"جامعهٔ ملل و تجربهٔ همکاری بین‌المللی","category":"تاریخ","country":"چندکشوری","region":"اروپا","date":"۱۹۲۰–۱۹۴۶","updated":"۶ آذر ۱۴۰۵","summary":"نخستین سازمان بین‌الدولی فراگیر برای حفظ صلح؛ تجربه‌ای تاریخی که بر شکل‌گیری سازمان ملل اثر گذاشت.","description":"جامعهٔ ملل در پی جنگ جهانی اول و بر پایهٔ پیمان ورسای شکل گرفت. این نهاد با هدف پیشگیری از جنگ و تقویت همکاری میان کشورها فعالیت کرد و در ۱۹۴۶ رسماً منحل شد؛ بسیاری از دارایی‌ها و مسئولیت‌های آن به سازمان ملل منتقل شدند. تجربهٔ کامیابی‌ها و محدودیت‌های آن بخشی از تاریخ نهادهای چندجانبه است.","source":"United Nations Office at Geneva؛ آرشیو جامعهٔ ملل، سازمان ملل متحد","image":"atlas","featured":false},
+    {"id":"un-charter","title":"منشور ملل متحد و نظام امنیت جمعی","category":"ساختار","country":"بین‌المللی","region":"جهانی","date":"۱۹۴۵","updated":"۲ آذر ۱۴۰۵","summary":"سندی بنیادین که اهداف، ارکان و اصول همکاری بین‌المللی سازمان ملل متحد را تعریف می‌کند.","description":"منشور ملل متحد در ۲۶ ژوئن ۱۹۴۵ در سان‌فرانسیسکو امضا و در ۲۴ اکتبر همان سال لازم‌الاجرا شد. منشور ارکان اصلی سازمان را مشخص می‌کند و اصولی همچون برابری حاکمیتی دولت‌ها و حل‌وفصل مسالمت‌آمیز اختلاف‌ها را بیان می‌دارد. این مدخل یک معرفی عمومی است، نه جایگزین مشاورهٔ حقوقی.","source":"متن رسمی منشور ملل متحد، سازمان ملل متحد (un.org/en/about-us/un-charter)","image":"atlas","featured":false},
+    {"id":"nato","title":"ناتو؛ پیمان و سازوکار همکاری","category":"سازمان‌ها","country":"بین‌المللی","region":"اروپا و آمریکای شمالی","date":"۱۹۴۹","updated":"۱۹ آذر ۱۴۰۵","summary":"پیمان آتلانتیک شمالی چارچوبی برای همکاری و دفاع جمعی میان اعضاست؛ معرفی تاریخی و نهادی، بدون جزئیات عملیاتی.","description":"سازمان پیمان آتلانتیک شمالی در سال ۱۹۴۹ با امضای پیمان واشنگتن شکل گرفت. مادهٔ ۵ پیمان، حملهٔ مسلحانه به یک یا چند عضو را موضوعی مرتبط با امنیت جمعی می‌داند و هر عضو بر پایهٔ فرایندهای قانون اساسی خود دربارهٔ اقدام تصمیم می‌گیرد. ساختار سیاسی و نظامی سازمان در چارچوب کنترل و تصمیم‌گیری اعضا فعالیت می‌کند.","source":"متن رسمی پیمان آتلانتیک شمالی؛ وبگاه رسمی ناتو (nato.int)","image":"atlas","featured":true},
+    {"id":"japan-self-defense","title":"نیروهای دفاع از خود ژاپن؛ پیشینه و جایگاه نهادی","category":"سازمان‌ها","country":"ژاپن","region":"آسیا و اقیانوسیه","date":"۱۹۵۴","updated":"۱۷ آذر ۱۴۰۵","summary":"مروری تاریخی بر شکل‌گیری و جایگاه قانونی نهاد دفاعی ژاپن در چارچوب سیاست و نظارت غیرنظامی این کشور.","description":"نیروهای دفاع از خود ژاپن در سال ۱۹۵۴ و در چارچوب قانون نیروهای دفاع از خود تشکیل شدند. این نهاد زیر نظر وزارت دفاع و در چارچوب قوانین ژاپن فعالیت می‌کند. مباحث مربوط به نقش آن در سیاست امنیتی ژاپن با مادهٔ ۹ قانون اساسی و تحولات پس از جنگ جهانی دوم پیوند دارد. این مدخل صرفاً به پیشینه و ساختار کلان می‌پردازد.","source":"وزارت دفاع ژاپن (mod.go.jp)؛ قانون نیروهای دفاع از خود ژاپن","image":"atlas","featured":false},
+    {"id":"france","title":"فرانسه؛ نهادها و پیشینهٔ دفاعی","category":"کشورها","country":"فرانسه","region":"اروپا","date":"جمهوری پنجم · ۱۹۵۸","updated":"۲۳ آذر ۱۴۰۵","summary":"معرفی ساختار حکمرانی، جایگاه اروپایی و پیشینهٔ تاریخی نهادهای دفاعی فرانسه در سطح عمومی.","description":"فرانسه جمهوری‌ای در اروپای غربی و عضو اتحادیهٔ اروپا و پیمان آتلانتیک شمالی است. جمهوری پنجم در سال ۱۹۵۸ بنیان‌گذاری شد. مسئولیت‌های دفاعی در چارچوب قانون اساسی و نهادهای غیرنظامی کشور تعریف می‌شوند. این مدخل بر تاریخ و ساختار کلان تمرکز دارد و از ارائهٔ اطلاعات عملیاتی پرهیز می‌کند.","source":"وبگاه رسمی دولت فرانسه (gouvernement.fr)؛ وزارت نیروهای مسلح فرانسه (defense.gouv.fr)","image":"atlas","featured":true},
+    {"id":"japan","title":"ژاپن؛ قانون اساسی و سازمان دفاعی","category":"کشورها","country":"ژاپن","region":"آسیا و اقیانوسیه","date":"قانون اساسی · ۱۹۴۷","updated":"۲۲ آذر ۱۴۰۵","summary":"نگاهی به بستر پساجنگ، قانون اساسی ژاپن و نهادهای مسئول سیاست دفاعی معاصر.","description":"ژاپن کشوری جزیره‌ای در شرق آسیاست. قانون اساسی ۱۹۴۷ آن، به‌ویژه مادهٔ ۹، در مباحث عمومی دربارهٔ سیاست امنیتی و دفاعی این کشور جایگاه ویژه‌ای دارد. وزارت دفاع و نیروهای دفاع از خود در چارچوب قانون و نظارت غیرنظامی فعالیت می‌کنند. این مدخل معرفی عمومی و تاریخی است.","source":"قانون اساسی ژاپن؛ وزارت دفاع ژاپن (mod.go.jp)","image":"atlas","featured":false},
+    {"id":"brazil","title":"برزیل؛ جغرافیا و نیروهای مسلح","category":"کشورها","country":"برزیل","region":"آمریکای جنوبی","date":"جمهوری فدرال · ۱۹۸۸","updated":"۲۰ آذر ۱۴۰۵","summary":"معرفی جغرافیای گستردهٔ برزیل و جایگاه نهادی نیروهای مسلح در ساختار جمهوری فدرال.","description":"برزیل بزرگ‌ترین کشور آمریکای جنوبی از نظر مساحت و جمعیت است و جمهوری فدرال محسوب می‌شود. قانون اساسی ۱۹۸۸ چارچوب نهادهای عمومی این کشور را تعیین می‌کند. نیروهای مسلح در ساختار قانونی کشور تعریف شده‌اند و این مدخل صرفاً به معرفی تاریخی و عمومی می‌پردازد.","source":"قانون اساسی جمهوری فدرال برزیل؛ پورتال رسمی دولت برزیل (gov.br)","image":"atlas","featured":false}
+  ]
+  </script>
+  <script type="module">
+    const records = JSON.parse(document.getElementById("encyclopedia-data").textContent);
+    const byId = new Map(records.map(item => [item.id, item]));
+    const entriesGrid = document.getElementById("entries-grid");
+    const filterSearch = document.getElementById("filter-search");
+    const countryFilter = document.getElementById("country-filter");
+    const regionFilter = document.getElementById("region-filter");
+    const typeFilter = document.getElementById("type-filter");
+    const resultCount = document.getElementById("result-count");
+    const favoriteCount = document.getElementById("favorite-count");
+    const modalBackdrop = document.getElementById("modal-backdrop");
+    const toast = document.getElementById("toast");
+    let activeFavorites = false;
+    let toastTimer;
+    const icons = {
+      heart: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 20-1.4-1.3C5.6 14.2 2.4 11.3 2.4 7.8A5.2 5.2 0 0 1 7.7 2.5c1.7 0 3.3.8 4.3 2.1a5.6 5.6 0 0 1 4.3-2.1 5.2 5.2 0 0 1 5.3 5.3c0 3.5-3.2 6.4-8.2 10.9L12 20Z" stroke="currentColor" stroke-width="1.5"/></svg>',
+      arrow: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    };
+    const readFavorites = () => {
+      try {
+        const parsed = JSON.parse(localStorage.getItem("morsad:favorites") || "[]");
+        return new Set(Array.isArray(parsed) ? parsed.filter(id => byId.has(id)) : []);
+      } catch (error) {
+        showToast("ذخیره‌سازی علاقه‌مندی‌ها در این مرورگر در دسترس نیست.");
+        return new Set();
+      }
+    };
+    let favorites = readFavorites();
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2300);
+    }
+    function updateFavoriteBadge() {
+      favoriteCount.textContent = String(favorites.size);
+      favoriteCount.hidden = favorites.size === 0;
+    }
+    function saveFavorites() {
+      try {
+        localStorage.setItem("morsad:favorites", JSON.stringify([...favorites]));
+      } catch {
+        showToast("ذخیره‌سازی در مرورگر انجام نشد؛ فضای ذخیره‌سازی را بررسی کنید.");
+      }
+      updateFavoriteBadge();
+    }
+    function fillOptions(select, values) {
+      [...new Set(values)].sort((a, b) => a.localeCompare(b, "fa")).forEach(value => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        select.append(option);
+      });
+    }
+    fillOptions(countryFilter, records.map(item => item.country));
+    fillOptions(regionFilter, records.map(item => item.region));
+    fillOptions(typeFilter, records.map(item => item.category));
+    function makePoster(item) {
+      const palette = item.category === "کشورها" ? ["#53695f", "#d0b779"] :
+        item.category === "سازمان‌ها" ? ["#52656b", "#c5b172"] :
+        item.category === "تاریخ" ? ["#685d50", "#c49d64"] :
+        item.category === "تحولات" ? ["#526b72", "#92b8ae"] : ["#59645e", "#d3b26e"];
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#14242c"/><stop offset="1" stop-color="${palette[0]}"/></linearGradient><pattern id="p" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#d3b26e" stroke-opacity=".12"/></pattern><radialGradient id="r"><stop stop-color="${palette[1]}" stop-opacity=".25"/><stop offset="1" stop-color="${palette[1]}" stop-opacity="0"/></radialGradient></defs><rect width="900" height="440" fill="url(#g)"/><rect width="900" height="440" fill="url(#p)"/><ellipse cx="590" cy="210" rx="300" ry="220" fill="url(#r)"/><path d="M408 93 523 126l61 74-24 67-77 54-89-32-37-89 51-76Zm199 16 79 48-5 61 47 48-39 49-93-21-38-48 24-75-28-39 53-23Z" fill="${palette[0]}" stroke="${palette[1]}" stroke-opacity=".64" stroke-width="2"/><path d="m220 73 120 78 54 68 108 49m-236 66 64-89 92-26m-3-122-28 92 42 79 91 40m111-241-29 91 58 51 84-26" fill="none" stroke="#d6c28e" stroke-opacity=".42" stroke-width="2"/><circle cx="522" cy="214" r="6" fill="${palette[1]}"/><circle cx="522" cy="214" r="17" fill="none" stroke="${palette[1]}" stroke-opacity=".5"/><path d="M54 365h210M54 383h128" stroke="#d4c38f" stroke-opacity=".36"/><text x="54" y="350" fill="#e7d8ac" font-family="sans-serif" font-size="18" letter-spacing="3">MORSAD ATLAS / ${item.category}</text><text x="850" y="405" fill="#d4c38f" fill-opacity=".72" font-family="sans-serif" font-size="12" text-anchor="end">${item.region}</text></svg>`;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+    function makeEntryCard(item) {
+      const card = document.createElement("article");
+      card.className = "entry-card";
+      const cover = document.createElement("div");
+      cover.className = "entry-cover";
+      cover.tabIndex = 0;
+      cover.setAttribute("role", "button");
+      cover.setAttribute("aria-label", `مشاهدهٔ مدخل ${item.title}`);
+      const image = document.createElement("img");
+      image.src = makePoster(item);
+      image.alt = "";
+      image.loading = "lazy";
+      image.onerror = () => { image.hidden = true; };
+      cover.append(image);
+      const labels = document.createElement("div");
+      labels.className = "entry-labels";
+      const category = document.createElement("span");
+      category.className = "tag";
+      category.textContent = item.category;
+      const heart = document.createElement("button");
+      heart.type = "button";
+      heart.className = `card-heart${favorites.has(item.id) ? " active" : ""}`;
+      heart.setAttribute("aria-label", favorites.has(item.id) ? "حذف از علاقه‌مندی‌ها" : "افزودن به علاقه‌مندی‌ها");
+      heart.setAttribute("aria-pressed", String(favorites.has(item.id)));
+      heart.innerHTML = icons.heart;
+      heart.addEventListener("click", event => {
+        event.stopPropagation();
+        if (favorites.has(item.id)) favorites.delete(item.id); else favorites.add(item.id);
+        saveFavorites();
+        renderEntries();
+      });
+      labels.append(category, heart);
+      cover.append(labels);
+      cover.addEventListener("click", () => openEntry(item));
+      cover.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openEntry(item); } });
+      const body = document.createElement("div");
+      body.className = "entry-body";
+      const meta = document.createElement("div");
+      meta.className = "entry-meta";
+      meta.textContent = `${item.country} · ${item.region}`;
+      const title = document.createElement("h3");
+      title.textContent = item.title;
+      const desc = document.createElement("p");
+      desc.textContent = item.summary;
+      const footer = document.createElement("div");
+      footer.className = "entry-footer";
+      const date = document.createElement("span");
+      date.textContent = `به‌روزرسانی ${item.updated}`;
+      const more = document.createElement("button");
+      more.type = "button";
+      more.textContent = "ادامهٔ مطالعه";
+      more.insertAdjacentHTML("beforeend", icons.arrow);
+      more.addEventListener("click", () => openEntry(item));
+      footer.append(date, more);
+      body.append(meta, title, desc, footer);
+      card.append(cover, body);
+      return card;
+    }
+    function renderEntries() {
+      const query = filterSearch.value.trim().toLocaleLowerCase("fa");
+      const filtered = records.filter(item => {
+        const text = `${item.title} ${item.summary} ${item.category} ${item.country} ${item.region}`.toLocaleLowerCase("fa");
+        return (!query || text.includes(query)) &&
+          (!countryFilter.value || item.country === countryFilter.value) &&
+          (!regionFilter.value || item.region === regionFilter.value) &&
+          (!typeFilter.value || item.category === typeFilter.value) &&
+          (!activeFavorites || favorites.has(item.id));
+      });
+      entriesGrid.replaceChildren();
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        const title = document.createElement("strong");
+        title.textContent = activeFavorites ? "هنوز مدخلی ذخیره نکرده‌اید." : "نتیجه‌ای برای این جست‌وجو پیدا نشد.";
+        const hint = document.createElement("span");
+        hint.textContent = activeFavorites ? "با انتخاب نشان قلب، مدخل‌های دلخواهتان را اینجا نگه دارید." : "عبارت جست‌وجو یا فیلترهای انتخابی را تغییر دهید.";
+        empty.append(title, hint);
+        entriesGrid.append(empty);
+      } else {
+        filtered.forEach(item => entriesGrid.append(makeEntryCard(item)));
+      }
+      resultCount.textContent = `${filtered.length.toLocaleString("fa")} مدخل`;
+    }
+    function openEntry(item) {
+      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-subtitle").textContent = `${item.category} · ${item.country} · ${item.date}`;
+      const content = document.getElementById("modal-content");
+      content.replaceChildren();
+      const meta = document.createElement("div");
+      meta.className = "modal-meta";
+      [item.region, `تاریخ: ${item.date}`, `به‌روزرسانی: ${item.updated}`].forEach(text => {
+        const span = document.createElement("span"); span.textContent = text; meta.append(span);
+      });
+      const paragraph = document.createElement("p"); paragraph.textContent = item.description;
+      const heading = document.createElement("h4"); heading.textContent = "برای مطالعهٔ بیشتر";
+      const source = document.createElement("div"); source.className = "modal-source"; source.textContent = item.source;
+      content.append(meta, paragraph, heading, source);
+      const share = document.createElement("button");
+      share.type = "button"; share.className = "button-primary"; share.style.marginTop = "15px"; share.textContent = "اشتراک‌گذاری مدخل";
+      share.addEventListener("click", () => shareEntry(item));
+      content.append(share);
+      modalBackdrop.classList.add("open");
+      document.getElementById("modal-close").focus();
+    }
+    async function shareEntry(item) {
+      const url = new URL(location.href);
+      url.hash = `entry-${item.id}`;
+      try {
+        if (navigator.share) await navigator.share({ title: `${item.title} — مرصاد`, text: item.summary, url: url.href });
+        else if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(url.href); showToast("پیوند مدخل کپی شد."); }
+        else { window.prompt("پیوند مدخل را کپی کنید:", url.href); }
+      } catch (error) {
+        if (error.name !== "AbortError") showToast("اشتراک‌گذاری انجام نشد.");
+      }
+    }
+    function closeModal() { modalBackdrop.classList.remove("open"); }
+    document.getElementById("modal-close").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", event => { if (event.target === modalBackdrop) closeModal(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeModal(); });
+    [filterSearch, countryFilter, regionFilter, typeFilter].forEach(element => {
+      element.addEventListener("input", renderEntries);
+      if (element.tagName === "SELECT") element.addEventListener("change", renderEntries);
+    });
+    document.getElementById("clear-filters").addEventListener("click", event => {
+      event.preventDefault();
+      filterSearch.value = ""; countryFilter.value = ""; regionFilter.value = ""; typeFilter.value = "";
+      activeFavorites = false; document.getElementById("favorites-filter").classList.remove("active"); renderEntries();
+    });
+    document.getElementById("favorites-filter").addEventListener("click", event => {
+      activeFavorites = !activeFavorites;
+      event.currentTarget.classList.toggle("active", activeFavorites);
+      renderEntries();
+      document.getElementById("atlas").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("hero-search-form").addEventListener("submit", event => {
+      event.preventDefault();
+      filterSearch.value = document.getElementById("hero-search").value;
+      activeFavorites = false;
+      renderEntries();
+      document.getElementById("atlas").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("hero-search").addEventListener("input", event => {
+      filterSearch.value = event.target.value;
+      activeFavorites = false;
+      renderEntries();
+    });
+    document.querySelectorAll(".category-card").forEach(button => button.addEventListener("click", () => {
+      const category = button.dataset.category;
+      filterSearch.value = "";
+      countryFilter.value = "";
+      regionFilter.value = "";
+      typeFilter.value = category;
+      activeFavorites = false;
+      renderEntries();
+      document.getElementById("atlas").scrollIntoView({ behavior: "smooth" });
+    }));
+    updateFavoriteBadge();
+    renderEntries();
+    const persianNumber = value => Number(value.replace(/[۰-۹]/g, digit => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit)));
+    const latest = records.slice().sort((a,b) => persianNumber(b.updated.split(" ")[0]) - persianNumber(a.updated.split(" ")[0])).slice(0,4);
+    const latestList = document.getElementById("latest-list");
+    latest.forEach(item => {
+      const row = document.createElement("a");
+      row.href = "#atlas"; row.className = "latest-item"; row.addEventListener("click", () => setTimeout(() => openEntry(item), 0));
+      const date = document.createElement("div"); date.className = "latest-date"; date.textContent = item.updated.split(" ")[0];
+      const month = document.createElement("small"); month.textContent = "آذر ۱۴۰۵"; date.append(month);
+      const title = document.createElement("div");
+      const strong = document.createElement("strong"); strong.textContent = item.title;
+      const caption = document.createElement("span"); caption.textContent = `${item.category} · ${item.country}`;
+      title.append(strong, caption);
+      const arrow = document.createElement("span"); arrow.className = "latest-arrow"; arrow.textContent = "←";
+      row.append(date, title, arrow); latestList.append(row);
+    });
+    const menuButton = document.getElementById("menu-button");
+    menuButton.addEventListener("click", () => {
+      const nav = document.getElementById("nav-links");
+      const open = nav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(open));
+    });
+    document.querySelectorAll(".nav-links a").forEach(link => link.addEventListener("click", () => {
+      document.getElementById("nav-links").classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+    }));
+    function openSharedEntry() {
+      const match = location.hash.match(/^#entry-([a-z0-9-]+)$/);
+      const item = match && byId.get(match[1]);
+      if (item) openEntry(item);
+    }
+    window.addEventListener("hashchange", openSharedEntry);
+    openSharedEntry();
+
+    const exhibitData = {
+      aircraft: { title: "هواگرد آموزشی تاریخی", subtitle: "نمونهٔ شماتیک · کاربرد آموزشی و عمومی", country: "نمونهٔ آموزشی", era: "سدهٔ بیستم", use: "آموزشی و ترابری", copy: "این نمایش سه‌بعدی، یک بازسازی مفهومی و غیرعملیاتی برای معرفی معماری کلی هواگردهاست. برای آشنایی با تاریخ تحول طراحی و تجربهٔ فضایی کابین، نقاط اطلاعاتی را انتخاب کنید.", label: "هواگرد آموزشی — نمای", modelUrl: "", interiorUrl: "" },
+      vehicle: { title: "خودروی تاریخی", subtitle: "نمونهٔ شماتیک · معرفی معماری عمومی", country: "نمونهٔ موزه‌ای", era: "سدهٔ بیستم", use: "ترابری زمینی", copy: "یک حجم‌پردازی آموزشی از فرم عمومی خودروهای تاریخی؛ تمرکز نمایش بر تناسبات بیرونی و فضای عمومی سرنشینان است و اطلاعات عملیاتی یا سامانه‌ای ارائه نمی‌شود.", label: "خودروی تاریخی — نمای", modelUrl: "", interiorUrl: "" },
+      ship: { title: "شناور تاریخی", subtitle: "نمونهٔ شماتیک · میراث دریانوردی", country: "نمونهٔ موزه‌ای", era: "سدهٔ بیستم", use: "ترابری دریایی", copy: "مدلی مفهومی برای مشاهدهٔ فرم کلی یک شناور و فضای عمومی آن. این نمایشگاه رویکردی تاریخی و موزه‌ای دارد و شامل جزئیات فنی قابل استفاده نیست.", label: "شناور تاریخی — نمای", modelUrl: "", interiorUrl: "" }
+    };
+    let currentModel = "aircraft";
+    let interior = false;
+    let dragState = null, zoom = 1, rotationY = -.35, rotationX = .18, fallbackDraw = null, modelGeometry = null;
+    const canvas = document.getElementById("model-canvas");
+    const viewer = document.getElementById("viewer");
+    const modelSelect = document.getElementById("model-select");
+    function updateExhibitInfo() {
+      const data = exhibitData[currentModel];
+      document.getElementById("exhibit-title").textContent = data.title;
+      document.getElementById("exhibit-subline").textContent = data.subtitle;
+      document.getElementById("exhibit-copy").textContent = interior
+        ? "نمای داخلی شماتیک برای درک فضایی کلی و آرایش عمومی فضای سرنشینان. جزئیات کنترل، عملکرد و سامانه‌های عملیاتی عمداً حذف شده‌اند."
+        : data.copy;
+      document.getElementById("spec-country").textContent = data.country;
+      document.getElementById("spec-era").textContent = data.era;
+      document.getElementById("spec-use").textContent = data.use;
+      document.getElementById("viewer-title").textContent = `${data.label} ${interior ? "داخلی" : "بیرونی"}`;
+      document.getElementById("view-toggle").textContent = interior ? "نمای بیرونی" : "نمای داخلی";
+      document.querySelector(".hotspot.one").hidden = !interior;
+      document.querySelector(".hotspot.two").hidden = interior;
+      loadSelectedModel();
+      if (fallbackDraw) fallbackDraw();
+    }
+    document.getElementById("view-toggle").addEventListener("click", () => { interior = !interior; updateExhibitInfo(); });
+    document.getElementById("background-toggle").addEventListener("click", event => {
+      viewer.classList.toggle("grid-bg");
+      event.currentTarget.textContent = viewer.classList.contains("grid-bg") ? "پس‌زمینهٔ ساده" : "پس‌زمینهٔ شبکه";
+    });
+    modelSelect.addEventListener("change", () => { currentModel = modelSelect.value; interior = false; updateExhibitInfo(); });
+    document.querySelectorAll(".hotspot").forEach(button => button.addEventListener("click", () => {
+      const details = button.dataset.hotspot === "cockpit"
+        ? "فضای سرنشینان: نمایش آموزشی از چیدمان عمومی صندلی‌ها و پنجره‌ها؛ بدون جزئیات کنترل یا تجهیزات عملیاتی."
+        : "ساختار عمومی: پوسته و اجزای بیرونی برای درک فرم کلی و تاریخ طراحی نمایش داده شده‌اند.";
+      const hotspotToast = document.getElementById("hotspot-toast");
+      hotspotToast.textContent = details; hotspotToast.classList.add("show");
+      setTimeout(() => hotspotToast.classList.remove("show"), 3500);
+    }));
+    function material(color, roughness = .68, metalness = .12) {
+      return new three.MeshStandardMaterial({ color, roughness, metalness });
+    }
+    function addBox(parent, size, pos, color, mat = null) {
+      const mesh = new three.Mesh(new three.BoxGeometry(...size), mat || material(color));
+      mesh.position.set(...pos); parent.add(mesh); return mesh;
+    }
+    function addCylinder(parent, radiusTop, radiusBottom, height, pos, color, segments = 20) {
+      const mesh = new three.Mesh(new three.CylinderGeometry(radiusTop, radiusBottom, height, segments), material(color));
+      mesh.position.set(...pos); parent.add(mesh); return mesh;
+    }
+    function buildAircraft() {
+      const group = new three.Group();
+      if (interior) {
+        addBox(group, [1.35, .22, 2.35], [0, -.2, 0], "#596a68");
+        addBox(group, [1.08, .68, .25], [0, .12, -.77], "#435453");
+        addBox(group, [1.08, .68, .25], [0, .12, .78], "#435453");
+        [-.39,.39].forEach(x => {
+          addBox(group, [.36,.12,.43], [x,-.03,-.05], "#87958a");
+          addBox(group, [.34,.08,.28], [x,-.12,.2], "#5b716b");
+        });
+        addBox(group, [1.25,.04,1.8], [0,-.34,0], "#34454a");
+        return group;
+      }
+      const body = addCylinder(group, .21, .29, 3.35, [0,0,0], "#a5a58e", 24);
+      body.rotation.x = Math.PI / 2;
+      const nose = new three.Mesh(new three.ConeGeometry(.21, .65, 24), material("#c8b881"));
+      nose.rotation.x = -Math.PI / 2; nose.position.z = 1.92; group.add(nose);
+      addBox(group, [3.8,.12,.85], [0,-.02,.08], "#939c89");
+      addBox(group, [1.65,.09,.55], [0,.08,-1.34], "#919982");
+      addBox(group, [.12,.78,.42], [0,.38,-1.42], "#b3a776");
+      addBox(group, [1.18,.08,.47], [0,.1,1.25], "#a59b70");
+      return group;
+    }
+    function buildVehicle() {
+      const group = new three.Group();
+      if (interior) {
+        addBox(group, [2.4,.16,3.0], [0,-.4,0], "#53635d");
+        addBox(group, [2.25,.18,2.7], [0,.46,0], "#63736a");
+        [-.65,.65].forEach(x => [-.62,.45].forEach(z => {
+          const seat = addBox(group, [.48,.48,.42], [x,-.02,z], "#9d926e");
+          seat.rotation.x = -.08;
+        }));
+        addBox(group,[2.1,.07,.08],[0,.1,-1.23],"#8c997f");
+        return group;
+      }
+      addBox(group, [2.5,.7,3.35], [0,.1,0], "#8d987d");
+      addBox(group, [1.85,.85,1.6], [0,.78,-.2], "#a6a17f");
+      addBox(group, [1.9,.18,1.05], [0,1.3,-.17], "#647771");
+      [-1,1].forEach(x => [-1.05,1.05].forEach(z => {
+        const wheel = new three.Mesh(new three.CylinderGeometry(.42,.42,.26,24), material("#343d3b"));
+        wheel.rotation.z = Math.PI/2; wheel.position.set(x*1.15,-.17,z); group.add(wheel);
+      }));
+      return group;
+    }
+    function buildShip() {
+      const group = new three.Group();
+      if (interior) {
+        addBox(group, [2.1,.15,3.5], [0,-.38,0], "#53645f");
+        addBox(group, [.15,1.05,3.3], [-.98,.16,0], "#817d66");
+        addBox(group, [.15,1.05,3.3], [.98,.16,0], "#817d66");
+        addBox(group, [1.75,.12,.18], [0,.15,-1.1], "#a99c74");
+        addBox(group, [1.75,.12,.18], [0,.15,.65], "#a99c74");
+        addBox(group,[1.7,.05,3.05],[0,.68,0],"#485953");
+        return group;
+      }
+      const hull = new three.Mesh(new three.ConeGeometry(1.2,4.2,4), material("#737f78"));
+      hull.rotation.x = Math.PI/2; hull.rotation.z = Math.PI/4; hull.position.y = -.1; group.add(hull);
+      addBox(group, [1.95,.32,2.6], [0,.24,-.1], "#8e9277");
+      addBox(group, [1.15,.42,.85], [0,.58,-.35], "#b3a778");
+      addBox(group, [.9,.08,.7], [0,.85,-.35], "#4f6664");
+      addCylinder(group,.08,.08,1.05,[0,1.08,.72],"#b9aa7e",12);
+      return group;
+    }
+    function buildExhibit() {
+      if (!three || !scene) return;
+      if (exhibitGroup) scene.remove(exhibitGroup);
+      exhibitGroup = currentModel === "aircraft" ? buildAircraft() : currentModel === "vehicle" ? buildVehicle() : buildShip();
+      exhibitGroup.rotation.set(rotationX, rotationY, 0);
+      exhibitGroup.scale.setScalar(zoom);
+      scene.add(exhibitGroup);
+      document.getElementById("spec-status").textContent = "شماتیک تعاملی";
+    }
+    function setupInteractions() {
+      canvas.addEventListener("pointerdown", event => {
+        dragState = { x: event.clientX, y: event.clientY, id: event.pointerId };
+        canvas.setPointerCapture(event.pointerId);
+      });
+      canvas.addEventListener("pointermove", event => {
+        if (!dragState || dragState.id !== event.pointerId) return;
+        rotationY += (event.clientX - dragState.x) * .009;
+        rotationX = Math.max(-.9, Math.min(.9, rotationX + (event.clientY - dragState.y) * .007));
+        dragState.x = event.clientX; dragState.y = event.clientY;
+        if (fallbackDraw) fallbackDraw();
+      });
+      canvas.addEventListener("pointerup", () => { dragState = null; });
+      canvas.addEventListener("pointercancel", () => { dragState = null; });
+      canvas.addEventListener("wheel", event => {
+        event.preventDefault();
+        zoom = Math.max(.65, Math.min(1.65, zoom - event.deltaY * .0007));
+        if (fallbackDraw) fallbackDraw();
+      }, { passive: false });
+    }
+    function buildVertices() {
+      const positions = [], colors = [];
+      const colorParts = (hex, shade) => {
+        const n = parseInt(hex.slice(1), 16);
+        return [((n >> 16) & 255) / 255 * shade, ((n >> 8) & 255) / 255 * shade, (n & 255) / 255 * shade];
+      };
+      function triangle(a, b, c, color, shade = 1) {
+        const rgb = colorParts(color, shade);
+        [a,b,c].forEach(point => { positions.push(...point); colors.push(...rgb); });
+      }
+      function box(x,y,z,w,h,d,color) {
+        const x0=x-w/2,x1=x+w/2,y0=y-h/2,y1=y+h/2,z0=z-d/2,z1=z+d/2;
+        const faces=[
+          [[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1],1.12],
+          [[x0,y0,z1],[x1,y0,z1],[x1,y0,z0],[x0,y0,z0],.57],
+          [[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],.91],
+          [[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],.73],
+          [[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],.8],
+          [[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],.98]
+        ];
+        faces.forEach(([a,b,c,d,shade]) => { triangle(a,b,c,color,shade); triangle(a,c,d,color,shade); });
+      }
+      function cylinder(x,y,z,radius,length,color,axis="z",segments=18,taper=1) {
+        for (let i=0;i<segments;i++) {
+          const a=i/segments*Math.PI*2,b=(i+1)/segments*Math.PI*2;
+          const point=(angle,r,side)=>{
+            const along=side*length/2;
+            if(axis==="x") return [x+along,y+Math.cos(angle)*r,z+Math.sin(angle)*r];
+            if(axis==="y") return [x+Math.cos(angle)*r,y+along,z+Math.sin(angle)*r];
+            return [x+Math.cos(angle)*r,y+Math.sin(angle)*r,z+along];
+          };
+          const p1=point(a,radius, -1),p2=point(b,radius,-1),p3=point(b,radius*taper,1),p4=point(a,radius*taper,1);
+          const shade=.68+(i%4)*.045;
+          triangle(p1,p2,p3,color,shade); triangle(p1,p3,p4,color,shade);
+          triangle([x,y,z-length/2],p2,p1,color,.53);
+          triangle([x,y,z+length/2],p4,p3,color,1.08);
+        }
+      }
+      if (currentModel === "aircraft" && !interior) {
+        cylinder(0,0,0,.24,3.55,"#a5a58e","z",24, .76);
+        cylinder(0,0,1.96,.23,.7,"#c8b881","z",24,0);
+        box(0,-.03,.04,3.9,.13,.86,"#939c89");
+        box(0,.1,-1.34,1.72,.1,.56,"#919982");
+        box(0,.43,-1.42,.13,.75,.43,"#b3a776");
+        box(0,.1,1.25,1.12,.08,.44,"#a59b70");
+      } else if (currentModel === "aircraft") {
+        box(0,-.2,0,1.38,.2,2.4,"#596a68");
+        box(0,.14,-.78,1.1,.68,.25,"#435453");
+        box(0,.14,.78,1.1,.68,.25,"#435453");
+        [-.4,.4].forEach(x=>{box(x,-.01,-.05,.34,.12,.43,"#87958a");box(x,-.12,.2,.34,.08,.28,"#5b716b");});
+        box(0,-.34,0,1.25,.04,1.85,"#34454a");
+      } else if (currentModel === "vehicle" && !interior) {
+        box(0,.1,0,2.45,.68,3.35,"#8d987d");
+        box(0,.79,-.2,1.85,.85,1.6,"#a6a17f");
+        box(0,1.3,-.17,1.9,.16,1.05,"#647771");
+        [-1,1].forEach(x=>[-1.02,1.02].forEach(z=>cylinder(x*1.12,-.15,z,.42,.25,"#343d3b","x",20,1)));
+      } else if (currentModel === "vehicle") {
+        box(0,-.4,0,2.4,.16,3,"#53635d");
+        box(0,.44,0,2.25,.18,2.7,"#63736a");
+        [-.65,.65].forEach(x=>[-.62,.45].forEach(z=>{box(x,-.01,z,.46,.48,.42,"#9d926e");box(x,-.12,z+.18,.4,.08,.26,"#5b716b");}));
+      } else if (currentModel === "ship" && !interior) {
+        box(0,-.22,0,1.6,.48,3.7,"#737f78");
+        box(0,.15,-.12,1.96,.34,2.65,"#8e9277");
+        box(0,.55,-.34,1.15,.42,.92,"#b3a778");
+        box(0,.79,-.34,.9,.08,.72,"#4f6664");
+        cylinder(0,1.08,.72,.07,1.05,"#b9aa7e","y",12);
+      } else {
+        box(0,-.38,0,2.1,.15,3.45,"#53645f");
+        box(-.98,.16,0,.15,1.05,3.3,"#817d66");
+        box(.98,.16,0,.15,1.05,3.3,"#817d66");
+        box(0,.15,-1.1,1.75,.12,.18,"#a99c74");
+        box(0,.15,.65,1.75,.12,.18,"#a99c74");
+        box(0,.68,0,1.7,.05,3.05,"#485953");
+      }
+      return { positions: new Float32Array(positions), colors: new Float32Array(colors) };
+    }
+    async function loadGltf(url) {
+      const sourceUrl = new URL(url, location.href);
+      if (!["http:", "https:"].includes(sourceUrl.protocol)) throw new Error("Unsupported model URL");
+      const response = await fetch(sourceUrl);
+      if (!response.ok) throw new Error(`Model request failed: ${response.status}`);
+      const file = await response.arrayBuffer();
+      const dataView = new DataView(file);
+      let documentData, binaryChunk = null;
+      if (dataView.byteLength >= 20 && dataView.getUint32(0, true) === 0x46546c67) {
+        if (dataView.getUint32(4, true) !== 2) throw new Error("Unsupported GLB version");
+        for (let offset=12; offset+8<=dataView.byteLength;) {
+          const length=dataView.getUint32(offset,true), type=dataView.getUint32(offset+4,true);
+          const start=offset+8, end=start+length;
+          if (end>dataView.byteLength) throw new Error("Invalid GLB chunk");
+          if (type===0x4e4f534a) documentData=JSON.parse(new TextDecoder().decode(new Uint8Array(file,start,length)).trim());
+          if (type===0x004e4942) binaryChunk=file.slice(start,end);
+          offset=end;
+        }
+      } else {
+        documentData=JSON.parse(new TextDecoder().decode(file));
+      }
+      if (!documentData || !Array.isArray(documentData.buffers)) throw new Error("Invalid glTF document");
+      const buffers=await Promise.all(documentData.buffers.map(async (buffer,index)=>{
+        if (!buffer.uri) {
+          if (index!==0 || !binaryChunk) throw new Error("Missing glTF buffer data");
+          return binaryChunk;
+        }
+        if (buffer.uri.startsWith("data:")) {
+          const [header,payload]=buffer.uri.split(",",2);
+          if (!payload) throw new Error("Invalid embedded glTF buffer");
+          if (header.includes(";base64")) {
+            const binary=atob(payload), bytes=new Uint8Array(binary.length);
+            for(let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i);
+            return bytes.buffer;
+          }
+          return new TextEncoder().encode(decodeURIComponent(payload)).buffer;
+        }
+        const external=new URL(buffer.uri,sourceUrl);
+        const result=await fetch(external);
+        if (!result.ok) throw new Error(`glTF buffer request failed: ${result.status}`);
+        return result.arrayBuffer();
+      }));
+      const componentInfo={5120:[1,"getInt8"],5121:[1,"getUint8"],5122:[2,"getInt16"],5123:[2,"getUint16"],5125:[4,"getUint32"],5126:[4,"getFloat32"]};
+      const componentCount={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT2:4,MAT3:9,MAT4:16};
+      function accessorValues(index) {
+        const accessor=documentData.accessors?.[index];
+        if (!accessor || accessor.sparse || accessor.bufferView===undefined) throw new Error("Unsupported glTF accessor");
+        const [bytes,method]=componentInfo[accessor.componentType] || [];
+        const count=componentCount[accessor.type];
+        if (!bytes || !count) throw new Error("Unsupported glTF component type");
+        const viewInfo=documentData.bufferViews?.[accessor.bufferView];
+        if (!viewInfo) throw new Error("Invalid glTF buffer view");
+        const source=new DataView(buffers[viewInfo.buffer]);
+        const stride=viewInfo.byteStride || bytes*count;
+        const start=(viewInfo.byteOffset||0)+(accessor.byteOffset||0);
+        const values=new Array(accessor.count*count);
+        for(let i=0;i<accessor.count;i++) for(let c=0;c<count;c++) {
+          let value=source[method](start+i*stride+c*bytes,method!=="getInt8"&&method!=="getUint8");
+          if(accessor.normalized && accessor.componentType!==5126) {
+            const ranges={5120:127,5121:255,5122:32767,5123:65535,5125:4294967295};
+            value=Math.max(-1,value/ranges[accessor.componentType]);
+          }
+          values[i*count+c]=value;
+        }
+        return {values,count:accessor.count,components:count};
+      }
+      const identity=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+      function nodeMatrix(node) {
+        if (node.matrix?.length===16) return node.matrix;
+        const [x,y,z,w]=node.rotation||[0,0,0,1], [sx,sy,sz]=node.scale||[1,1,1], [tx,ty,tz]=node.translation||[0,0,0];
+        const xx=x*x,yy=y*y,zz=z*z,xy=x*y,xz=x*z,yz=y*z,wx=w*x,wy=w*y,wz=w*z;
+        return [
+          (1-2*(yy+zz))*sx,(2*(xy+wz))*sx,(2*(xz-wy))*sx,0,
+          (2*(xy-wz))*sy,(1-2*(xx+zz))*sy,(2*(yz+wx))*sy,0,
+          (2*(xz+wy))*sz,(2*(yz-wx))*sz,(1-2*(xx+yy))*sz,0,
+          tx,ty,tz,1
+        ];
+      }
+      function multiplyMatrix(a,b) {
+        const out=new Array(16).fill(0);
+        for(let col=0;col<4;col++) for(let row=0;row<4;row++)
+          for(let k=0;k<4;k++) out[col*4+row]+=a[k*4+row]*b[col*4+k];
+        return out;
+      }
+      const positions=[], colors=[];
+      function addMesh(meshIndex,world) {
+        const mesh=documentData.meshes?.[meshIndex];
+        for(const primitive of mesh?.primitives||[]) {
+          if(primitive.mode!==undefined&&primitive.mode!==4) continue;
+          const positionAccessor=primitive.attributes?.POSITION;
+          if(positionAccessor===undefined) continue;
+          const vertices=accessorValues(positionAccessor);
+          if(vertices.components!==3) throw new Error("glTF POSITION must be VEC3");
+          const transformed=[];
+          for(let i=0;i<vertices.count;i++) {
+            const x=vertices.values[i*3],y=vertices.values[i*3+1],z=vertices.values[i*3+2];
+            transformed.push(
+              world[0]*x+world[4]*y+world[8]*z+world[12],
+              world[1]*x+world[5]*y+world[9]*z+world[13],
+              world[2]*x+world[6]*y+world[10]*z+world[14]
+            );
+          }
+          const indices=primitive.indices===undefined
+            ? Array.from({length:vertices.count},(_,i)=>i)
+            : accessorValues(primitive.indices).values;
+          const colorFactor=documentData.materials?.[primitive.material]?.pbrMetallicRoughness?.baseColorFactor||[.66,.68,.59,1];
+          for(let i=0;i+2<indices.length;i+=3) for(const index of [indices[i],indices[i+1],indices[i+2]]) {
+            positions.push(transformed[index*3],transformed[index*3+1],transformed[index*3+2]);
+            colors.push(colorFactor[0],colorFactor[1],colorFactor[2]);
+          }
+        }
+      }
+      function visitNode(index,parent) {
+        const node=documentData.nodes?.[index];
+        if(!node) return;
+        const world=multiplyMatrix(parent,nodeMatrix(node));
+        if(node.mesh!==undefined) addMesh(node.mesh,world);
+        node.children?.forEach(child=>visitNode(child,world));
+      }
+      const sceneIndex=documentData.scene||0;
+      const roots=documentData.scenes?.[sceneIndex]?.nodes||[];
+      if(roots.length) roots.forEach(index=>visitNode(index,identity()));
+      else (documentData.meshes||[]).forEach((_,index)=>addMesh(index,identity()));
+      if (!positions.length) throw new Error("No triangle mesh found in glTF");
+      let min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+      for(let i=0;i<positions.length;i+=3) for(let axis=0;axis<3;axis++) {
+        min[axis]=Math.min(min[axis],positions[i+axis]); max[axis]=Math.max(max[axis],positions[i+axis]);
+      }
+      const center=min.map((value,axis)=>(value+max[axis])/2);
+      const extent=Math.max(...max.map((value,axis)=>value-min[axis]),.001), scale=3.5/extent;
+      for(let i=0;i<positions.length;i+=3) for(let axis=0;axis<3;axis++) positions[i+axis]=(positions[i+axis]-center[axis])*scale;
+      return {positions:new Float32Array(positions),colors:new Float32Array(colors)};
+    }
+    let modelLoadSequence=0;
+    async function loadSelectedModel() {
+      const data=exhibitData[currentModel];
+      const source=interior?data.interiorUrl:data.modelUrl;
+      const sequence=++modelLoadSequence;
+      modelGeometry=null;
+      if(!source) {
+        document.getElementById("spec-status").textContent="WebGL · مدل شماتیک";
+        if(fallbackDraw) fallbackDraw();
+        return;
+      }
+      document.getElementById("spec-status").textContent="در حال بارگذاری مدل…";
+      try {
+        const loaded=await loadGltf(source);
+        if(sequence!==modelLoadSequence) return;
+        modelGeometry=loaded;
+        document.getElementById("spec-status").textContent="مدل glTF / GLB";
+        if(fallbackDraw) fallbackDraw();
+      } catch(error) {
+        if(sequence!==modelLoadSequence) return;
+        document.getElementById("spec-status").textContent="مدل شماتیک · جایگزین";
+        showToast("بارگذاری مدل سه‌بعدی انجام نشد؛ نمایش شماتیک در دسترس است.");
+        if(fallbackDraw) fallbackDraw();
+      }
+    }
+    function startWebGL() {
+      const gl = canvas.getContext("webgl", { antialias: true, alpha: true });
+      if (!gl) throw new Error("WebGL is not available");
+      const vertexSource = `
+        attribute vec3 aPosition;
+        attribute vec3 aColor;
+        uniform float uRotX;
+        uniform float uRotY;
+        uniform float uZoom;
+        uniform float uAspect;
+        varying vec3 vColor;
+        void main() {
+          vec3 p = aPosition * uZoom;
+          float cy = cos(uRotY), sy = sin(uRotY);
+          float cx = cos(uRotX), sx = sin(uRotX);
+          float x = p.x * cy + p.z * sy;
+          float z = -p.x * sy + p.z * cy;
+          float y = p.y * cx - z * sx;
+          z = p.y * sx + z * cx;
+          float depth = 7.0 - z;
+          gl_Position = vec4(x * 1.72 / depth / uAspect, y * 1.72 / depth, 3.5 / depth - .5, 1.0);
+          vColor = aColor;
+        }`;
+      const fragmentSource = `
+        precision mediump float;
+        varying vec3 vColor;
+        void main() { gl_FragColor = vec4(vColor, 1.0); }`;
+      const shader = (type, source) => {
+        const item = gl.createShader(type);
+        gl.shaderSource(item, source); gl.compileShader(item);
+        if (!gl.getShaderParameter(item, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(item));
+        return item;
+      };
+      const program = gl.createProgram();
+      gl.attachShader(program, shader(gl.VERTEX_SHADER, vertexSource));
+      gl.attachShader(program, shader(gl.FRAGMENT_SHADER, fragmentSource));
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+      gl.useProgram(program);
+      gl.enable(gl.DEPTH_TEST);
+      gl.enable(gl.CULL_FACE);
+      const positionLocation = gl.getAttribLocation(program, "aPosition");
+      const colorLocation = gl.getAttribLocation(program, "aColor");
+      const rotationXLocation = gl.getUniformLocation(program, "uRotX");
+      const rotationYLocation = gl.getUniformLocation(program, "uRotY");
+      const zoomLocation = gl.getUniformLocation(program, "uZoom");
+      const aspectLocation = gl.getUniformLocation(program, "uAspect");
+      const positionBuffer = gl.createBuffer(), colorBuffer = gl.createBuffer();
+      let geometry, geometryDirty = true;
+      function draw() {
+        if (!geometry) { geometry = buildVertices(); geometryDirty = true; }
+        const bounds = canvas.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const width = Math.max(1, Math.round(bounds.width * dpr)), height = Math.max(1, Math.round(bounds.height * dpr));
+        if (canvas.width !== width || canvas.height !== height) { canvas.width=width; canvas.height=height; }
+        gl.viewport(0,0,width,height);
+        gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+        gl.uniform1f(rotationXLocation,rotationX); gl.uniform1f(rotationYLocation,rotationY);
+        gl.uniform1f(zoomLocation,zoom); gl.uniform1f(aspectLocation,width/height);
+        gl.bindBuffer(gl.ARRAY_BUFFER,positionBuffer);
+        if (geometryDirty) gl.bufferData(gl.ARRAY_BUFFER,geometry.positions,gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(positionLocation); gl.vertexAttribPointer(positionLocation,3,gl.FLOAT,false,0,0);
+        gl.bindBuffer(gl.ARRAY_BUFFER,colorBuffer);
+        if (geometryDirty) gl.bufferData(gl.ARRAY_BUFFER,geometry.colors,gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(colorLocation); gl.vertexAttribPointer(colorLocation,3,gl.FLOAT,false,0,0);
+        gl.drawArrays(gl.TRIANGLES,0,geometry.positions.length/3);
+        geometryDirty = false;
+      }
+      fallbackDraw = () => { geometry = modelGeometry || buildVertices(); geometryDirty = true; draw(); };
+      new ResizeObserver(draw).observe(viewer);
+      setupInteractions();
+      let last = 0;
+      const animate = now => {
+        if (!dragState && now-last > 45) { rotationY += .002; last = now; draw(); }
+        requestAnimationFrame(animate);
+      };
+      requestAnimationFrame(animate);
+      draw();
+      loadSelectedModel();
+    }
+    function loadThree() {
+      try {
+        startWebGL();
+      } catch (error) {
+        document.getElementById("spec-status").textContent = "نمای جایگزین دوبعدی";
+        canvas.setAttribute("aria-label", "مدل شماتیک در این مرورگر بارگذاری نشد؛ پنل اطلاعات در دسترس است.");
+        const context = canvas.getContext("2d");
+        if (context) {
+          const draw = () => {
+            const rect = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
+            context.scale(dpr, dpr);
+            context.clearRect(0, 0, rect.width, rect.height);
+            context.save(); context.translate(rect.width/2,rect.height/2); context.rotate(rotationY*.35);
+            context.scale(zoom,zoom); context.fillStyle="#bcae83"; context.globalAlpha=.85;
+            context.beginPath(); context.ellipse(0,0,Math.min(125,rect.width*.25),34,-.12,0,Math.PI*2); context.fill();
+            context.fillStyle="#738781"; context.fillRect(-9,-75,18,135);
+            context.fillStyle="#d0c293"; context.fillRect(-135,-12,270,24);
+            context.globalAlpha=1; context.restore();
+          };
+          fallbackDraw = draw;
+          draw();
+          new ResizeObserver(draw).observe(viewer);
+          setupInteractions();
+        }
+      }
+    }
+    updateExhibitInfo();
+    loadThree();
+  </script>
+</body>
+</html>
