@@ -7,6 +7,9 @@
   <meta name="description" content="مرصاد؛ دانشنامه‌ای تعاملی برای شناخت تاریخ نظامی، سازمان‌ها و تحولات دفاعی جهان.">
   <title>مرصاد — دانشنامه تعاملی تاریخ و جهان</title>
   <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: dark;
@@ -20,9 +23,29 @@
       --gold: #d3b26e;
       --gold-soft: rgba(211, 178, 110, .13);
       --teal: #84aaa1;
+      --section-bg: #131f27;
+      --theme-shadow: rgba(0,0,0,.24);
       --serif: Georgia, "Times New Roman", serif;
       --radius: 16px;
       --max: 1240px;
+    }
+    :root[data-theme="arctic"] {
+      color-scheme: dark;
+      --ink:#e7f2f4; --muted:#9bb4bc; --dim:#6b8893; --base:#101e29; --panel:#172c38;
+      --panel-2:#203a48; --line:rgba(164,205,216,.14); --gold:#79c6d5; --gold-soft:rgba(121,198,213,.14);
+      --teal:#a4d5c9; --section-bg:#132532; --theme-shadow:rgba(3,18,26,.36);
+    }
+    :root[data-theme="parchment"] {
+      color-scheme:light;
+      --ink:#282922; --muted:#65665c; --dim:#7e7e70; --base:#e9e3d3; --panel:#f3eddf;
+      --panel-2:#e4dcc9; --line:rgba(59,55,42,.16); --gold:#9a6e2e; --gold-soft:rgba(154,110,46,.13);
+      --teal:#567d70; --section-bg:#dfd7c5; --theme-shadow:rgba(53,45,30,.14);
+    }
+    :root[data-theme="amethyst"] {
+      color-scheme:dark;
+      --ink:#f0eafa; --muted:#b1a3c6; --dim:#827797; --base:#1a1625; --panel:#262035;
+      --panel-2:#332a44; --line:rgba(204,179,234,.13); --gold:#d8aa75; --gold-soft:rgba(216,170,117,.13);
+      --teal:#a88dc4; --section-bg:#201b2d; --theme-shadow:rgba(8,5,16,.34);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; scroll-padding-top: 88px; }
@@ -68,6 +91,14 @@
       min-width: 16px; height: 16px; border-radius: 9px; display: grid; place-items: center; font-size: 9px; font-weight: 700;
     }
     .menu-button { display: none; }
+    .theme-picker { position:relative; }
+    .theme-trigger { display:flex; align-items:center; gap:7px; width:auto; padding-inline:10px; font-size:9px; }
+    .theme-menu { position:absolute; z-index:30; top:calc(100% + 10px); inset-inline-end:0; width:230px; padding:10px; border:1px solid var(--line); border-radius:12px; background:var(--panel); box-shadow:0 18px 45px var(--theme-shadow); display:none; }
+    .theme-menu.open { display:grid; gap:6px; animation:menuIn .2s ease-out; }
+    .theme-option { display:flex; align-items:center; gap:9px; padding:7px 8px; border:1px solid transparent; border-radius:8px; background:transparent; color:var(--ink); text-align:right; cursor:pointer; font-size:10px; }
+    .theme-option:hover,.theme-option[aria-pressed="true"] { border-color:var(--line); background:var(--gold-soft); }
+    .theme-swatch { display:flex; overflow:hidden; width:38px; height:23px; border:1px solid var(--line); border-radius:6px; }
+    .theme-swatch i { flex:1; }
     .hero {
       min-height: 545px; position: relative; overflow: hidden; display: flex; align-items: center;
       border-bottom: 1px solid var(--line);
@@ -126,7 +157,7 @@
     .category-icon { width: 36px; height: 36px; display: grid; place-items: center; color: var(--gold); border-radius: 10px; background: var(--gold-soft); margin-bottom: 14px; }
     .category-card strong { display: block; font-size: 11px; font-weight: 600; }
     .category-card span { display: block; color: var(--dim); font-size: 9px; margin-top: 3px; }
-    .featured-section { background: #131f27; border-block: 1px solid var(--line); }
+    .featured-section { background: var(--section-bg); border-block: 1px solid var(--line); }
     .filter-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-bottom: 20px; }
     .filter-search { display: flex; gap: 8px; align-items: center; height: 38px; min-width: 190px; flex: 1; padding-inline: 12px; border: 1px solid var(--line); border-radius: 9px; color: var(--muted); background: #17242c; }
     .filter-search input { border: 0; outline: 0; background: transparent; color: var(--ink); min-width: 0; width: 100%; font-size: 10px; }
@@ -158,6 +189,7 @@
     .entries-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
     .entry-card { overflow: hidden; border: 1px solid var(--line); background: #17242c; border-radius: 13px; transition: transform .22s, border-color .22s; }
     .entry-card:hover { transform: translateY(-3px); border-color: rgba(211,178,110,.38); }
+    .entry-card, .category-card, .country-card, .org-card { animation:cardRise .5s both; }
     .entry-cover { height: 169px; position: relative; overflow: hidden; background: #29373d; cursor: pointer; }
     .entry-cover img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.72); transition: transform .5s; }
     .entry-card:hover .entry-cover img { transform: scale(1.035); }
@@ -175,10 +207,41 @@
     .entry-footer button { background: none; border: 0; color: var(--gold); cursor: pointer; font-size: 10px; display: inline-flex; align-items: center; gap: 5px; padding: 0; }
     .empty-state { grid-column: 1/-1; text-align: center; padding: 42px 12px; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; }
     .empty-state strong { display: block; color: var(--ink); margin-bottom: 6px; }
+    .country-section { background:var(--base); }
+    .country-intro { display:grid; grid-template-columns:30px 1fr auto; align-items:center; gap:12px; margin:-5px 0 20px; padding:13px 15px; border:1px solid rgba(211,178,110,.22); border-radius:11px; background:linear-gradient(100deg,var(--gold-soft),transparent 82%),var(--panel); }
+    .country-intro-mark { display:grid; place-items:center; width:24px; height:24px; border:1px solid var(--gold); border-radius:50%; color:var(--gold); font:700 13px var(--serif); }
+    .country-intro p { margin:0; color:var(--muted); font-size:9px; line-height:1.9; }
+    .country-intro a { color:var(--gold); white-space:nowrap; font-size:9px; }
+    .country-tools { display:flex; align-items:center; gap:10px; margin-bottom:17px; }
+    .country-tools .filter-search { max-width:440px; }
+    .country-tools select { height:38px; min-width:190px; padding:0 12px; color:var(--ink); border:1px solid var(--line); background:var(--panel); border-radius:9px; font-size:10px; }
+    .country-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:11px; }
+    .country-card { --flag-a:#334; --flag-b:#667; --flag-c:#889; position:relative; isolation:isolate; overflow:hidden; min-height:158px; text-align:right; padding:14px; cursor:pointer; border:1px solid var(--line); border-radius:12px; background:var(--panel); transition:transform .24s,border-color .24s,box-shadow .24s; }
+    .country-card::before { content:""; position:absolute; z-index:-1; inset:0; opacity:.2; background:linear-gradient(160deg,var(--flag-a) 0 34%,var(--flag-b) 34% 67%,var(--flag-c) 67%); transition:opacity .25s,transform .35s; }
+    .country-card::after { content:""; position:absolute; z-index:-1; inset:35% 0 0; background:linear-gradient(0deg,var(--panel),color-mix(in srgb,var(--panel) 8%,transparent)); }
+    .country-card:hover { transform:translateY(-4px); border-color:color-mix(in srgb,var(--flag-b) 70%,var(--line)); box-shadow:0 12px 30px var(--theme-shadow); }
+    .country-card:hover::before { opacity:.34; transform:scale(1.08); }
+    .country-card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .country-rank { display:grid; place-items:center; width:27px; height:27px; color:var(--ink); border:1px solid var(--line); background:rgba(12,18,22,.58); border-radius:8px; font:12px var(--serif); }
+    .country-flag { width:32px; height:21px; overflow:hidden; display:flex; border:1px solid rgba(255,255,255,.25); border-radius:4px; box-shadow:0 2px 6px rgba(0,0,0,.2); }
+    .country-flag i { flex:1; }
+    .country-card h3 { margin:18px 0 2px; font-size:13px; font-weight:700; }
+    .country-card .english-name { color:var(--muted); font-size:8px; direction:ltr; text-align:right; }
+    .country-card .country-region-label { display:flex; justify-content:space-between; gap:6px; color:var(--dim); font-size:8px; margin-top:9px; }
+    .country-footnote { color:var(--dim); font-size:9px; line-height:2; margin-top:18px; }
+    .organizations-section { background:var(--section-bg); border-block:1px solid var(--line); }
+    .org-notice { margin:-5px 0 18px; padding:12px 14px; color:var(--muted); background:var(--panel); border-inline-start:3px solid var(--gold); border-radius:8px; font-size:9px; line-height:2; }
+    .org-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+    .org-card { min-height:152px; position:relative; overflow:hidden; border:1px solid var(--line); background:var(--panel); border-radius:11px; padding:14px; cursor:pointer; text-align:right; transition:transform .22s,border-color .22s; }
+    .org-card:hover { transform:translateY(-3px); border-color:rgba(211,178,110,.4); }
+    .org-index { color:var(--gold); font:11px var(--serif); }
+    .org-card h3 { margin:8px 0 5px; font-size:11px; }
+    .org-card p { margin:0; color:var(--muted); font-size:8px; line-height:1.9; }
+    .org-status { display:inline-block; margin-top:9px; padding:2px 6px; border:1px solid var(--line); border-radius:5px; color:var(--dim); font-size:7px; }
     .lab-section { padding-block: 84px; position: relative; }
     .lab-section::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 58%, rgba(48,76,77,.18), transparent 44%); pointer-events: none; }
     .lab-title { position: relative; margin-bottom: 26px; }
-    .lab-shell { position: relative; border: 1px solid rgba(211,178,110,.21); border-radius: 16px; overflow: hidden; background: #121e26; }
+    .lab-shell { position: relative; border: 1px solid rgba(211,178,110,.21); border-radius: 16px; overflow: hidden; background: var(--panel); }
     .lab-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 13px 17px; border-bottom: 1px solid var(--line); gap: 12px; }
     .lab-live { display: flex; align-items: center; gap: 8px; font-size: 10px; color: #aeb9b5; }
     .live-dot { height: 6px; width: 6px; border-radius: 50%; background: #84b193; box-shadow: 0 0 9px #84b193; }
@@ -202,7 +265,7 @@
     .hotspot:hover { transform: scale(1.13); }
     .hotspot.one { top: 38%; left: 49%; }
     .hotspot.two { top: 61%; left: 66%; }
-    .lab-info { padding: 21px 19px; border-inline-start: 1px solid var(--line); background: rgba(23,36,44,.72); }
+    .lab-info { padding: 21px 19px; border-inline-start: 1px solid var(--line); background: color-mix(in srgb,var(--panel) 88%,transparent); }
     .info-label { color: var(--gold); font-size: 9px; letter-spacing: .5px; }
     .lab-info h3 { margin: 8px 0 4px; font-size: 17px; }
     .lab-info .subline { color: #8e9b99; font-size: 9px; }
@@ -222,7 +285,7 @@
     .model-loading.show { display:grid; }
     .lab-footer { border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 17px; color: #7b8a88; font-size: 8px; }
     .lab-footer a { color: var(--gold); font-size: 9px; }
-    .latest-section { background: #131f27; border-block: 1px solid var(--line); }
+    .latest-section { background: var(--section-bg); border-block: 1px solid var(--line); }
     .latest-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; border-top: 1px solid var(--line); }
     .latest-item { display: flex; align-items: center; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--line); }
     .latest-date { width: 45px; flex: 0 0 auto; text-align: center; color: var(--gold); font-family: var(--serif); font-size: 14px; line-height: 1.1; }
@@ -243,6 +306,25 @@
     .modal-backdrop { position: fixed; inset: 0; background: rgba(3,8,11,.75); backdrop-filter: blur(7px); z-index: 40; display: none; place-items: center; padding: 18px; }
     .modal-backdrop.open { display: grid; animation: fadeIn .16s ease-out; }
     .modal { width: min(620px, 100%); max-height: min(84vh, 760px); overflow: auto; background: #19272f; border: 1px solid rgba(211,178,110,.23); border-radius: 15px; box-shadow: 0 24px 80px rgba(0,0,0,.5); }
+    .modal.country-modal { --flag-a:#334; --flag-b:#667; --flag-c:#889; }
+    .country-modal .modal-head { position:relative; isolation:isolate; overflow:hidden; min-height:116px; align-items:center; background:var(--panel); }
+    .country-modal .modal-head::before { content:""; position:absolute; z-index:-1; inset:0; opacity:.68; background:linear-gradient(150deg,var(--flag-a) 0 32%,var(--flag-b) 32% 67%,var(--flag-c) 67%); }
+    .country-modal .modal-head::after { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(90deg,rgba(8,13,17,.83),rgba(8,13,17,.38)); }
+    .country-modal .modal-head h3,.country-modal .modal-head p { color:#fff; text-shadow:0 1px 5px rgba(0,0,0,.4); }
+    .country-modal .modal-content { color:var(--ink); }
+    .country-detail-intro { padding:11px 12px; border-radius:9px; background:var(--panel); color:var(--muted); font-size:10px; line-height:2; }
+    .country-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:13px; }
+    .country-detail-box { padding:11px 12px; border:1px solid var(--line); border-radius:9px; background:color-mix(in srgb,var(--panel) 88%,transparent); }
+    .country-detail-box h4 { margin:0 0 7px; color:var(--gold); font-size:10px; }
+    .country-detail-box p,.country-detail-box li { color:var(--muted); font-size:9px; line-height:1.9; }
+    .country-detail-box p { margin:0; }
+    .country-detail-box ul { margin:0; padding-inline-start:16px; }
+    .timeline-list { display:grid; gap:7px; }
+    .timeline-item { display:grid; grid-template-columns:65px 1fr; gap:8px; color:var(--muted); font-size:8px; line-height:1.8; }
+    .timeline-item b { color:var(--gold); font-weight:600; }
+    .country-detail-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:13px; }
+    .country-detail-actions button { padding:7px 10px; border:1px solid var(--line); border-radius:7px; background:var(--panel-2); color:var(--ink); font-size:9px; cursor:pointer; }
+    .country-detail-actions button:hover { border-color:var(--gold); }
     .modal-head { padding: 17px 20px; display: flex; align-items: start; justify-content: space-between; border-bottom: 1px solid var(--line); }
     .modal-head h3 { font-size: 18px; margin: 0; }
     .modal-head p { color: #8c9996; font-size: 9px; margin: 4px 0 0; }
@@ -256,12 +338,19 @@
     .toast { position: fixed; inset: auto 50% 24px auto; transform: translateX(50%) translateY(15px); background: #e0c37f; color: #182229; padding: 9px 15px; border-radius: 8px; font-size: 10px; z-index: 60; opacity: 0; pointer-events: none; transition: .2s; white-space: nowrap; }
     .toast.show { transform: translateX(50%) translateY(0); opacity: 1; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes menuIn { from { opacity:0; transform:translateY(-5px); } to { opacity:1; transform:translateY(0); } }
+    @keyframes cardRise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    .reveal { opacity:0; transform:translateY(18px); transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1); }
+    .reveal.is-visible { opacity:1; transform:none; }
+    .theme-transition, .theme-transition * { transition:background-color .35s ease,color .25s ease,border-color .3s ease !important; }
+    @media (prefers-reduced-motion: reduce) { .reveal { opacity:1; transform:none; transition:none; } .entry-card,.category-card,.country-card,.org-card { animation:none; } }
     @media (max-width: 900px) {
       .wrap { width: min(100% - 40px, var(--max)); }
       .nav-links { gap: 16px; }
       .nav-links a { font-size: 10px; }
       .category-grid { grid-template-columns: repeat(3, 1fr); }
       .entries-grid { grid-template-columns: repeat(2, 1fr); }
+      .country-grid,.org-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
       .lab-body { grid-template-columns: 1fr 270px; }
       .lab-info { padding: 17px 14px; }
       .atlas-explorer { grid-template-columns:1fr .8fr; gap:10px; }
@@ -269,6 +358,9 @@
     @media (max-width: 650px) {
       .wrap { width: calc(100% - 32px); }
       .topbar { height: 62px; }
+      .theme-trigger { width:37px; padding:0; justify-content:center; }
+      .theme-trigger span { display:none; }
+      .theme-menu { inset-inline-end:-70px; }
       .menu-button { display: grid; }
       .nav-links {
         display: none; position: absolute; top: 61px; inset-inline: 0; padding: 12px 18px 17px; background: #142129;
@@ -294,6 +386,15 @@
       .category-grid { grid-template-columns: repeat(2, 1fr); gap: 9px; }
       .category-card { min-height: 118px; padding: 14px; }
       .entries-grid { grid-template-columns: 1fr; gap: 12px; }
+      .country-grid,.org-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .country-intro { grid-template-columns:26px 1fr; }
+      .country-intro a { grid-column:2; }
+      .country-tools { flex-wrap:wrap; }
+      .country-tools .filter-search { max-width:none; flex-basis:100%; }
+      .country-tools select { flex:1; min-width:0; }
+      .country-card { min-height:145px; padding:11px; }
+      .country-card h3 { font-size:12px; }
+      .country-detail-grid { grid-template-columns:1fr; }
       .entry-cover { height: 190px; }
       .filter-search { min-width: 100%; }
       .filter-bar select { flex: 1; min-width: 0; }
@@ -331,9 +432,16 @@
       </a>
       <nav class="nav-links" id="nav-links" aria-label="ناوبری اصلی">
         <a class="active" href="#home">خانه</a><a href="#topics">موضوعات</a><a href="#atlas">اطلس دانشنامه</a>
-        <a href="#lab">آزمایشگاه سه‌بعدی</a><a href="#latest">تازه‌ها</a>
+        <a href="#countries">کشورها</a><a href="#organizations">سازمان‌ها</a><a href="#lab">آزمایشگاه سه‌بعدی</a>
       </nav>
       <div class="nav-actions">
+        <div class="theme-picker">
+          <button class="icon-button theme-trigger" id="theme-trigger" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="theme-menu" title="انتخاب پوسته">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H18a3 3 0 0 0 3-3c0-4.8-4-8.7-9-8.7Z" stroke="currentColor" stroke-width="1.5"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10" cy="7.3" r="1" fill="currentColor"/><circle cx="14.6" cy="7.8" r="1" fill="currentColor"/></svg>
+            <span>پوسته</span>
+          </button>
+          <div class="theme-menu" id="theme-menu" role="menu" aria-label="پوسته‌های مرصاد"></div>
+        </div>
         <button class="icon-button" id="favorites-filter" type="button" aria-label="نمایش علاقه‌مندی‌ها" title="علاقه‌مندی‌ها">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 20-1.4-1.3C5.6 14.2 2.4 11.3 2.4 7.8A5.2 5.2 0 0 1 7.7 2.5c1.7 0 3.3.8 4.3 2.1a5.6 5.6 0 0 1 4.3-2.1 5.2 5.2 0 0 1 5.3 5.3c0 3.5-3.2 6.4-8.2 10.9L12 20Z" stroke="currentColor" stroke-width="1.5"/></svg>
           <span class="favorite-count" id="favorite-count" hidden>0</span>
@@ -356,9 +464,9 @@
         <div class="hero-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>محتوای آموزشی و تاریخی؛ با تأکید بر منابع و راستی‌آزمایی</div>
         <div class="hero-bottom">
           <div class="hero-metrics">
-            <div class="metric"><strong>۱۳</strong><span>مدخل نمونه</span></div>
-            <div class="metric"><strong>۵</strong><span>منطقهٔ جغرافیایی</span></div>
-            <div class="metric"><strong>۶</strong><span>دستهٔ موضوعی</span></div>
+            <div class="metric"><strong id="metric-countries">۳۰</strong><span>کشور در شاخص ۲۰۲۵</span></div>
+            <div class="metric"><strong id="metric-orgs">۱۰</strong><span>سازمان شاخص</span></div>
+            <div class="metric"><strong>۴</strong><span>پوستهٔ بصری</span></div>
           </div>
           <div class="hero-coordinate">35°41′N &nbsp; 51°25′E<br>نسخهٔ ۰۱ — اطلس دانایی</div>
         </div>
@@ -445,6 +553,37 @@
         <div class="entries-grid" id="entries-grid"></div>
       </div>
     </section>
+    <section class="section country-section" id="countries">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">شاخص قدرت نظامی جهان · نسخهٔ ۲۰۲۵</div><h2>۳۰ کشورِ فهرست شاخص</h2><p class="section-desc">مدخل‌های کشور با پیشینهٔ نیروهای مسلح، گاه‌شمار تشکیل، چهره‌های تاریخی و نمونه‌های تجهیزات شناخته‌شده.</p></div>
+          <span class="tag gold">ترتیب شاخص GFP ۲۰۲۵</span>
+        </div>
+        <div class="country-intro">
+          <span class="country-intro-mark">!</span>
+          <p>ترتیب کارت‌ها مطابق شاخص <b>Global Firepower 2025</b> است؛ این شاخص برآوردی و وابسته به روش‌شناسی همان منبع است، نه رتبه‌بندی رسمی یا داوری قطعی دربارهٔ توان رزمی. اعداد و تجهیزات، موجودی لحظه‌ای را تضمین نمی‌کنند. مدخل‌ها آموزشی و غیرعملیاتی‌اند.</p>
+          <a href="https://www.globalfirepower.com/countries-listing.php" target="_blank" rel="noopener noreferrer">روش‌شناسی و فهرست منبع ↗</a>
+        </div>
+        <div class="country-tools">
+          <label class="filter-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.5"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.5"/></svg><input id="country-search" type="search" placeholder="نام کشور یا منطقه..." aria-label="جست‌وجو میان کشورها"></label>
+          <select id="country-region" aria-label="فیلتر کشورهای یک منطقه"><option value="">همهٔ مناطق</option></select>
+          <span class="filter-result" id="country-count" aria-live="polite"></span>
+        </div>
+        <div class="country-grid" id="country-grid"></div>
+        <p class="country-footnote">چهره‌های تاریخی برای شناخت زمینهٔ دوره‌ها آورده شده‌اند؛ فهرست به معنی تأیید یا ستایش عملکرد آنان نیست. نمونهٔ تجهیزات، معرفی تاریخی/عمومی است و مشخصات کاربردی، تاکتیکی یا راهنمای استفاده ارائه نمی‌کند.</p>
+      </div>
+    </section>
+    <section class="section organizations-section" id="organizations">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">شناخت زمینه، نه رتبه‌بندی قدرت</div><h2>۱۰ سازمان مسلح غیردولتیِ شاخص</h2><p class="section-desc">معرفی تاریخی و سطح‌بالا؛ جایگاه حقوقی و عنوان‌گذاری سازمان‌ها میان کشورها و نهادها متفاوت است.</p></div>
+          <span class="tag">بدون رتبه‌بندی توانمندی</span>
+        </div>
+        <div class="org-notice">برای این گروه‌ها رتبه‌بندی معتبر و بی‌طرفانه‌ای از «قدرت نظامی» وجود ندارد. برخی در فهرست‌های تحریمی یا تروریستیِ دولت‌ها و سازمان‌های بین‌المللی قرار دارند؛ وضعیت حقوقی را باید بر اساس مرجع و تاریخ بررسی کرد. این بخش تنها تاریخچه و زمینهٔ عمومی را پوشش می‌دهد.</div>
+        <div class="org-grid" id="org-grid"></div>
+        <p class="country-footnote">منابع پایه: فهرست تحریم‌های شورای امنیت سازمان ملل، اسناد تاریخی و منابع پژوهشی عمومی. درج نام به معنی هم‌ارزی، مشروعیت‌بخشی یا تأیید هیچ گروهی نیست.</p>
+      </div>
+    </section>
     <section class="lab-section" id="lab">
       <div class="wrap">
         <div class="lab-title section-head">
@@ -455,7 +594,11 @@
           <div class="lab-toolbar">
             <div class="lab-live"><span class="live-dot"></span>نمایشگاه دیجیتال <span style="color:#657572">/</span> مجموعهٔ آموزشی</div>
             <div class="lab-tools">
-              <select id="model-select" aria-label="انتخاب نمایشگاه"><option value="aircraft">هواگرد تاریخی · نمای شماتیک</option><option value="vehicle">خودروی تاریخی · نمای شماتیک</option><option value="ship">شناور تاریخی · نمای شماتیک</option></select>
+              <select id="model-select" aria-label="انتخاب نمایشگاه">
+                <optgroup label="هواگردهای تاریخی"><option value="texan">North American T-6 Texan</option><option value="spitfire">Supermarine Spitfire</option></optgroup>
+                <optgroup label="خودروهای زرهی تاریخی"><option value="sherman">M4 Sherman</option><option value="t34">T-34</option></optgroup>
+                <optgroup label="شناورهای تاریخی"><option value="liberty">Liberty ship</option><option value="victory">HMS Victory</option></optgroup>
+              </select>
               <button id="view-toggle" type="button">نمای داخلی</button>
               <button id="background-toggle" type="button" aria-label="تغییر پس‌زمینه">پس‌زمینهٔ شبکه</button>
             </div>
@@ -477,10 +620,12 @@
               <p id="exhibit-copy">این نمایش سه‌بعدی، یک بازسازی مفهومی و غیرعملیاتی برای معرفی معماری کلی هواگردهاست. برای آشنایی با تاریخ تحول طراحی و تجربهٔ فضایی کابین، نقاط اطلاعاتی را انتخاب کنید.</p>
               <div class="spec-list" id="spec-list">
                 <div class="spec-row"><span>کشور سازنده</span><span id="spec-country">نمونهٔ آموزشی</span></div>
-                <div class="spec-row"><span>دورهٔ تاریخی</span><span id="spec-era">سدهٔ بیستم</span></div>
+                <div class="spec-row"><span>سازنده</span><span id="spec-maker">نمونهٔ موزه‌ای</span></div>
+                <div class="spec-row"><span>معرفی / ورود به خدمت</span><span id="spec-era">سدهٔ بیستم</span></div>
                 <div class="spec-row"><span>کاربرد عمومی</span><span id="spec-use">آموزشی و ترابری</span></div>
                 <div class="spec-row"><span>وضعیت مدل</span><span id="spec-status">شماتیک تعاملی</span></div>
               </div>
+              <a id="exhibit-source" class="modal-source" href="https://www.nationalmuseum.af.mil/" target="_blank" rel="noopener noreferrer">منبع برای مطالعهٔ بیشتر ↗</a>
               <div class="lab-disclaimer">این مدل برای مشاهدهٔ موزه‌ای و شناخت طراحی عمومی است؛ فاقد جزئیات عملیاتی، دستورالعمل به‌کارگیری یا بازسازی سامانه‌های تسلیحاتی.</div>
             </aside>
           </div>
@@ -529,9 +674,73 @@
     {"id":"brazil","title":"برزیل؛ جغرافیا و نیروهای مسلح","category":"کشورها","country":"برزیل","region":"آمریکای جنوبی","date":"جمهوری فدرال · ۱۹۸۸","updated":"۲۰ آذر ۱۴۰۵","summary":"معرفی جغرافیای گستردهٔ برزیل و جایگاه نهادی نیروهای مسلح در ساختار جمهوری فدرال.","description":"برزیل بزرگ‌ترین کشور آمریکای جنوبی از نظر مساحت و جمعیت است و جمهوری فدرال محسوب می‌شود. قانون اساسی ۱۹۸۸ چارچوب نهادهای عمومی این کشور را تعیین می‌کند. نیروهای مسلح در ساختار قانونی کشور تعریف شده‌اند و این مدخل صرفاً به معرفی تاریخی و عمومی می‌پردازد.","source":"قانون اساسی جمهوری فدرال برزیل؛ پورتال رسمی دولت برزیل (gov.br)","image":"atlas","featured":false}
   ]
   </script>
+  <script type="application/json" id="country-data">
+  [
+    {"id":"country-us","rank":1,"name":"ایالات متحده","en":"United States","region":"آمریکای شمالی","formed":"۱۷۷۵","flag":["#b22234","#ffffff","#3c3b6e"],"history":"ارتش قاره‌ای در ۱۷۷۵ و نیروی دریایی قاره‌ای در همان دوره شکل گرفتند. ساختار دفاعی کنونی حاصل قوانین فدرال، وزارت دفاعِ تأسیس‌شده در ۱۹۴۷ و نظارت غیرنظامی کنگره و رئیس‌جمهور است؛ ارتش، نیروی دریایی، نیروی هوایی، سپاه تفنگداران دریایی، گارد ساحلی و نیروی فضایی اجزای جداگانه با مأموریت‌های قانونی خود دارند.","equipment":["هواگردهای F-16 و F-35 (نمونه‌های شناخته‌شده)","تانک M1 Abrams","ناوهای هواپیمابر کلاس Nimitz و Gerald R. Ford"],"commanders":["جورج واشینگتن","دوایت آیزنهاور","چستر نیمیتز"],"timeline":[["۱۷۷۵","تشکیل ارتش قاره‌ای در آغاز جنگ استقلال"],["۱۷۸۹","ایجاد وزارت جنگ و تثبیت دولت فدرال"],["۱۹۴۷","قانون امنیت ملی و تشکیل نیروی هوایی مستقل"]],"source":"U.S. Army Center of Military History؛ U.S. Department of Defense؛ Global Firepower 2025"},
+    {"id":"country-russia","rank":2,"name":"روسیه","en":"Russia","region":"اروپا و آسیا","formed":"۱۹۹۲","flag":["#ffffff","#0039a6","#d52b1e"],"history":"نیروهای مسلح فدراسیون روسیه در ۱۹۹۲، پس از فروپاشی اتحاد شوروی و تقسیم ساختارهای شوروی، سازمان‌دهی شدند. سازمان کنونی شامل نهادهای زمینی، دریایی، هوافضایی و پشتیبانی است؛ تاریخ آن باید از میراث امپراتوری روسیه و ارتش شوروی تفکیک و در چارچوب سیاسی امروز خوانده شود.","equipment":["تانک T-72 و T-90 (خانواده‌های شناخته‌شده)","هواگردهای Su-30 و Su-35","ناوهای کلاس Admiral Gorshkov"],"commanders":["الکساندر سووروف","میخائیل کوتوزوف","گئورگی ژوکوف"],"timeline":[["۱۹۱۷","انقلاب و دگرگونی ارتش امپراتوری"],["۱۹۴۶","رسمی‌شدن عنوان ارتش شوروی"],["۱۹۹۲","تشکیل نیروهای مسلح فدراسیون روسیه"]],"source":"وزارت دفاع فدراسیون روسیه؛ Encyclopaedia Britannica؛ Global Firepower 2025"},
+    {"id":"country-china","rank":3,"name":"چین","en":"China","region":"آسیا و اقیانوسیه","formed":"۱۹۲۷","flag":["#de2910","#ffde00","#de2910"],"history":"ارتش آزادی‌بخش خلق در ۱۹۲۷ تأسیس شد و پس از تشکیل جمهوری خلق چین در ۱۹۴۹ به نیروی مسلح دولتی تبدیل شد. ساختار آن زیر رهبری کمیسیون مرکزی نظامی تعریف می‌شود و اصلاحات سازمانی ۲۰۱۵–۲۰۱۶ فرماندهی‌های منطقه‌ای و شاخه‌های نیرو را بازآرایی کرد.","equipment":["هواگردهای J-10 و J-20","ناوهای هواپیمابر Liaoning و Shandong","تانک Type 99"],"commanders":["جو ده","پنگ ده‌هوای","نی رونگ‌ژن"],"timeline":[["۱۹۲۷","تشکیل نیروی مسلح حزب کمونیست چین"],["۱۹۴۹","تأسیس جمهوری خلق و تغییر جایگاه ارتش"],["۲۰۱۵–۲۰۱۶","اصلاحات سازمانی و ایجاد فرماندهی‌های منطقه‌ای"]],"source":"وزارت دفاع ملی جمهوری خلق چین؛ Library of Congress Country Studies؛ Global Firepower 2025"},
+    {"id":"country-india","rank":4,"name":"هند","en":"India","region":"آسیا و اقیانوسیه","formed":"۱۹۴۷","flag":["#ff9933","#ffffff","#138808"],"history":"نیروهای مسلح هند در ۱۹۴۷ و هم‌زمان با استقلال، از نهادهای دورهٔ بریتانیا به ساختار جمهوری مستقل انتقال یافتند. ارتش، نیروی دریایی و نیروی هوایی زیر فرماندهی عالی رئیس‌جمهور و مدیریت دولت غیرنظامی فعالیت می‌کنند؛ تاریخ معاصر آن با تقسیم هند، جنگ‌های پس از استقلال و توسعهٔ صنایع داخلی پیوند خورده است.","equipment":["هواگردهای Su-30MKI و Tejas","تانک Arjun و T-90S","ناو هواپیمابر INS Vikramaditya"],"commanders":["ک. م. کاریپا","سام مانکشاو","ک. س. تی‌میا"],"timeline":[["۱۸۹۵","تشکیل ارتش هند بریتانیا به‌عنوان پیشینهٔ نهادی"],["۱۹۴۷","استقلال و تقسیم ساختارهای نظامی"],["۱۹۵۰","تبدیل به جمهوری و تثبیت فرماندهی قانون‌اساسی"]],"source":"وزارت دفاع هند؛ Indian Army؛ Encyclopaedia Britannica؛ Global Firepower 2025"},
+    {"id":"country-south-korea","rank":5,"name":"کرهٔ جنوبی","en":"South Korea","region":"آسیا و اقیانوسیه","formed":"۱۹۴۸","flag":["#ffffff","#cd2e3a","#0047a0"],"history":"نیروهای مسلح جمهوری کره در ۱۹۴۸ و در پی شکل‌گیری دولت جمهوری کره ایجاد شدند. خدمت وظیفه و اتحاد دفاعی با ایالات متحده از ویژگی‌های مهم سیاست دفاعی این کشورند؛ ساختار، بودجه و مأموریت‌ها در چارچوب دولت منتخب و قوانین جمهوری تعریف می‌شوند.","equipment":["هواگرد KF-21 و F-15K","تانک K2 Black Panther","ناوشکن‌های کلاس Sejong the Great"],"commanders":["پائک سون‌یُپ","چه میونگ‌شین","چونگ ایل‌کوان"],"timeline":[["۱۹۴۵","پایان حکومت استعماری ژاپن و آغاز دورهٔ گذار"],["۱۹۴۸","تأسیس جمهوری کره و نیروهای مسلح"],["۱۹۵۳","آتش‌بس جنگ کره؛ پایان‌نیافتن رسمی وضعیت جنگ"]],"source":"وزارت دفاع ملی جمهوری کره؛ Korea.net؛ Global Firepower 2025"},
+    {"id":"country-uk","rank":6,"name":"بریتانیا","en":"United Kingdom","region":"اروپا","formed":"۱۶۶۰","flag":["#012169","#ffffff","#c8102e"],"history":"نیروی دریایی سلطنتی ریشه‌هایی در سدهٔ شانزدهم دارد و ارتش دائمی پس از بازگشت سلطنت در ۱۶۶۰ گسترش یافت. نیروی هوایی سلطنتی در ۱۹۱۸ به‌عنوان نیروی هوایی مستقل شکل گرفت؛ امروز سیاست دفاعی از مسیر دولت، پارلمان و وزارت دفاع پیش می‌رود.","equipment":["هواگردهای Eurofighter Typhoon و F-35B","تانک Challenger 2","ناوهای هواپیمابر کلاس Queen Elizabeth"],"commanders":["آرتور ولزلی، دوک ولینگتون","برنارد مونتگمری","جکی فیشر"],"timeline":[["۱۵۴۶","تشکیل شورای دریایی؛ از پیشینه‌های نیروی دریایی"],["۱۶۶۰","تشکیل ارتش دائمی پس از بازگشت سلطنت"],["۱۹۱۸","تأسیس نیروی هوایی سلطنتی به‌عنوان شاخهٔ مستقل"]],"source":"UK Ministry of Defence؛ Royal Navy؛ RAF Museum؛ Global Firepower 2025"},
+    {"id":"country-france","rank":7,"name":"فرانسه","en":"France","region":"اروپا","formed":"۱۷۹۲","flag":["#0055a4","#ffffff","#ef4135"],"history":"ارتش فرانسه در انقلاب ۱۷۹۲ با بسیج شهروندی و سازمان‌دهی جمهوری دگرگون شد؛ پیشینهٔ نظامی فرانسه البته به دوره‌های پیشین بازمی‌گردد. جمهوری پنجم از ۱۹۵۸ ساختار فرماندهی قانون‌اساسی کنونی را تعیین می‌کند و نیروهای مسلح زیر کنترل دولت غیرنظامی و پارلمان‌اند.","equipment":["هواگرد Rafale","تانک Leclerc","ناو هواپیمابر Charles de Gaulle"],"commanders":["شارل دوگل","فیلیپ لوکلرک","ژان دو لاتغ دو تاسینی"],"timeline":[["۱۷۹۲","اعلام جمهوری و بسیج نیروهای انقلابی"],["۱۹۱۸","پایان جنگ جهانی اول و بازسازی ساختار دفاعی"],["۱۹۵۸","تأسیس جمهوری پنجم و بازتعریف فرماندهی"]],"source":"Ministère des Armées؛ Élysée؛ Encyclopaedia Britannica؛ Global Firepower 2025"},
+    {"id":"country-japan","rank":8,"name":"ژاپن","en":"Japan","region":"آسیا و اقیانوسیه","formed":"۱۹۵۴","flag":["#ffffff","#bc002d","#ffffff"],"history":"نیروهای دفاع از خود ژاپن در ۱۹۵۴ بر پایهٔ قانون داخلی تشکیل شدند. جایگاه آنها با مادهٔ ۹ قانون اساسی ۱۹۴۷ و تفسیرهای حقوقی متوالی پیوند دارد؛ سیاست دفاعی زیر نظر وزارت دفاع و نظارت غیرنظامی اجرا می‌شود و عنوان و نقش سازمان با نیروهای مسلح متعارف کشورها یکسان نیست.","equipment":["هواگرد F-2 و F-35A","ناوشکن‌های کلاس Maya","تانک Type 10"],"commanders":["تاداشی مائدا","یوشیجیرو اومزو","تومویوکی یاماشیتا"],"timeline":[["۱۸۶۸","دگرگونی دورهٔ میجی و تشکیل ارتش مدرن امپراتوری"],["۱۹۴۷","اجرای قانون اساسی جدید و مادهٔ ۹"],["۱۹۵۴","تشکیل نیروهای دفاع از خود ژاپن"]],"source":"وزارت دفاع ژاپن؛ قانون اساسی ژاپن؛ National Institute for Defense Studies؛ Global Firepower 2025"},
+    {"id":"country-turkey","rank":9,"name":"ترکیه","en":"Türkiye","region":"اروپا و آسیا","formed":"۱۹۲۰","flag":["#e30a17","#ffffff","#e30a17"],"history":"نیروهای مسلح جمهوری ترکیه از نهادهای اواخر عثمانی و جنگ استقلال سرچشمه می‌گیرند؛ مجلس کبیر در ۱۹۲۰ وزارت دفاع ملی را تشکیل داد و جمهوری در ۱۹۲۳ تأسیس شد. ساختار امروز زیر فرماندهی غیرنظامی دولت و وزارت دفاع است و ترکیه در ۱۹۵۲ به ناتو پیوست.","equipment":["هواگردهای F-16 و Hürjet","تانک Altay (برنامهٔ توسعه)","ناوهای کلاس Istanbul"],"commanders":["مصطفی کمال آتاتورک","فوزی چاکماک","عصمت اینونو"],"timeline":[["۱۹۲۰","تشکیل وزارت دفاع ملی در مجلس آنکارا"],["۱۹۲۳","تأسیس جمهوری ترکیه"],["۱۹۵۲","عضویت در پیمان آتلانتیک شمالی"]],"source":"وزارت دفاع ملی ترکیه؛ NATO؛ Encyclopaedia Britannica؛ Global Firepower 2025"},
+    {"id":"country-italy","rank":10,"name":"ایتالیا","en":"Italy","region":"اروپا","formed":"۱۸۶۱","flag":["#009246","#ffffff","#ce2b37"],"history":"نیروهای مسلح پادشاهی ایتالیا در فرایند وحدت کشور در ۱۸۶۱ شکل گرفتند. پس از جنگ جهانی دوم و همه‌پرسی ۱۹۴۶، ایتالیا جمهوری شد؛ ارتش، نیروی دریایی و نیروی هوایی کنونی در چارچوب قانون اساسی، دولت غیرنظامی و تعهدهای عضویت در ناتو و اتحادیهٔ اروپا فعالیت می‌کنند.","equipment":["هواگرد Eurofighter Typhoon و F-35","ناو هواپیمابر Cavour","خودروی زرهی Centauro"],"commanders":["جوزپه گاریبالدی","لويجی كادورنا","آرماندو دیاتس"],"timeline":[["۱۸۶۱","اعلام پادشاهی ایتالیا و وحدت سیاسی"],["۱۹۴۶","همه‌پرسی و تأسیس جمهوری"],["۱۹۴۹","پیوستن به ناتو"]],"source":"Ministero della Difesa؛ NATO؛ Encyclopaedia Britannica؛ Global Firepower 2025"},
+    {"id":"country-brazil","rank":11,"name":"برزیل","en":"Brazil","region":"آمریکای جنوبی","formed":"۱۸۲۲","flag":["#009c3b","#ffdf00","#002776"],"history":"نیروهای مسلح برزیل با استقلال از پرتغال در ۱۸۲۲ شکل گرفتند و طی دورهٔ امپراتوری، جمهوری و دولت‌های گوناگون تغییر کردند. قانون اساسی ۱۹۸۸ نقش نهادها و نظارت غیرنظامی را بازتعریف کرد؛ شاخه‌های ارتش، نیروی دریایی و نیروی هوایی تحت وزارت دفاع قرار دارند.","equipment":["هواگرد Gripen E و A-29 Super Tucano","ناوچه‌های کلاس Tamandaré","خودروهای زرهی Guarani"],"commanders":["لوئیس آلوس د لیما ای سیلوا، دوک کاسیاس","ادواردو گومس","اوریكو گاسپار دوترا"],"timeline":[["۱۸۲۲","استقلال و تشکیل نیروهای امپراتوری"],["۱۸۸۹","تأسیس جمهوری و بازآرایی ساختار نظامی"],["۱۹۸۸","قانون اساسی جدید و تثبیت نظارت غیرنظامی"]],"source":"وزارت دفاع برزیل؛ Constituição da República Federativa do Brasil؛ Global Firepower 2025"},
+    {"id":"country-pakistan","rank":12,"name":"پاکستان","en":"Pakistan","region":"آسیا و اقیانوسیه","formed":"۱۹۴۷","flag":["#01411c","#ffffff","#01411c"],"history":"نیروهای مسلح پاکستان در ۱۹۴۷ از تقسیم واحدهای ارتش هند بریتانیا پدید آمدند. ارتش، نیروی دریایی و نیروی هوایی در ساختار فدرال و وزارت دفاع تعریف شده‌اند؛ تاریخ سیاسی کشور با دوره‌های مختلف حکومت نظامی و غیرنظامی همراه بوده و باید در خواندن نقش ارتش به این زمینه توجه کرد.","equipment":["هواگرد JF-17 Thunder","تانک Al-Khalid","ناوچه‌های کلاس Zulfiquar"],"commanders":["محمد ایوب خان","محمد موسی خان","راحیل شریف"],"timeline":[["۱۹۴۷","استقلال و تقسیم نهادهای ارتش هند بریتانیا"],["۱۹۵۶","تأسیس جمهوری اسلامی پاکستان"],["۱۹۷۶","ایجاد وزارت دفاع و تمرکز بیشتر هماهنگی شاخه‌ها"]],"source":"وزارت دفاع پاکستان؛ Pakistan Army Museum؛ Encyclopaedia Britannica؛ Global Firepower 2025"},
+    {"id":"country-indonesia","rank":13,"name":"اندونزی","en":"Indonesia","region":"آسیا و اقیانوسیه","formed":"۱۹۴۵","flag":["#ce1126","#ffffff","#ce1126"],"history":"ارتش ملی اندونزی از سازمان‌های دفاعی دورهٔ انقلاب استقلال برخاست و در اکتبر ۱۹۴۵ رسماً پایه‌گذاری شد. پس از گذار سیاسی ۱۹۹۸، اصلاحات قانونی رابطهٔ نیروهای مسلح و سیاست را تغییر داد؛ ارتش، نیروی دریایی و نیروی هوایی زیر وزارت دفاع جمهوری قرار دارند.","equipment":["هواگردهای F-16 و Su-27/30 (نمونه‌های به‌کاررفته در دوره‌های مختلف)","ناوچه‌های کلاس Martadinata","تانک Leopard 2"],"commanders":["سودیرمان","عبدالحریس ناسیوتیون","سوهارتو"],"timeline":[["۱۹۴۵","اعلام استقلال و شکل‌گیری ارتش ملی"],["۱۹۴۹","به‌رسمیت‌شناختن حاکمیت اندونزی"],["۱۹۹۸–۲۰۰۴","اصلاحات پس از سوهارتو و جدایی پلیس از ارتش"]],"source":"وزارت دفاع اندونزی؛ TNI؛ Encyclopaedia Britannica؛ Global Firepower 2025"},
+    {"id":"country-germany","rank":14,"name":"آلمان","en":"Germany","region":"اروپا","formed":"۱۹۵۵","flag":["#000000","#dd0000","#ffce00"],"history":"بوندس‌وهر در ۱۹۵۵ در آلمان غربی و در چارچوب جمهوری دموکراتیک و قانون اساسی تأسیس شد. پس از اتحاد دو آلمان در ۱۹۹۰، نیروهای آلمان شرقی و غربی ادغام شدند؛ اصل «ارتش پارلمانی» بر نظارت بوندستاگ و نقش محدودشدهٔ دولت تأکید دارد.","equipment":["تانک Leopard 2","هواگرد Eurofighter Typhoon","ناوچه‌های کلاس Sachsen"],"commanders":["هلموت فون مولتکه (پیشینهٔ تاریخی پروس)","هلموت اشمیت (وزیر دفاع پیشین)","یوهانس اشتاینهوف"],"timeline":[["۱۹۵۵","تأسیس بوندس‌وهر در آلمان غربی"],["۱۹۵۵","عضویت آلمان غربی در ناتو"],["۱۹۹۰","اتحاد آلمان و ادغام ساختارهای نظامی"]],"source":"Bundeswehr؛ Deutscher Bundestag؛ NATO؛ Global Firepower 2025"},
+    {"id":"country-israel","rank":15,"name":"اسرائیل","en":"Israel","region":"خاورمیانه","formed":"۱۹۴۸","flag":["#ffffff","#0038b8","#ffffff"],"history":"نیروهای دفاعی اسرائیل در مه ۱۹۴۸، در پی تأسیس دولت اسرائیل و ادغام چند سازمان پیشین، تشکیل شدند. ساختار آنها زیر فرمان دولت و وزارت دفاع است؛ تاریخ ارتش و مناقشه‌های منطقه‌ای به‌شدت سیاسی و مورد اختلاف است، بنابراین این مدخل صرفاً خط زمانی نهادی و نام‌های تاریخی را عرضه می‌کند.","equipment":["هواگرد F-15 و F-16","تانک Merkava","سامانه‌های پدافندی چندلایه (نام‌بردن عمومی)"],"commanders":["یگائل یادین","موشه دایان","اسحاق رابین"],"timeline":[["۱۹۴۸","تأسیس دولت و تشکیل نیروهای دفاعی اسرائیل"],["۱۹۴۹","پایان جنگ ۱۹۴۸ با توافق‌های آتش‌بس"],["۱۹۷۶","بازسازمان‌دهی وزارت دفاع و ساختارهای شاخه‌ای"]],"source":"وزارت دفاع اسرائیل؛ Encyclopaedia Britannica؛ Global Firepower 2025"},
+    {"id":"country-iran","rank":16,"name":"ایران","en":"Iran","region":"خاورمیانه","formed":"۱۹۲۵","flag":["#239f40","#ffffff","#da0000"],"history":"نهادهای ارتش نوین ایران در دورهٔ پهلوی و در پی تحولات سیاسی دههٔ ۱۹۲۰ سازمان‌یافته‌تر شدند. پس از انقلاب ۱۹۷۹، ارتش جمهوری اسلامی و سپاه پاسداران در ساختار حقوقی جداگانه تعریف شدند؛ وزارت دفاع، ستاد کل و فرماندهی کل قوا در چارچوب قانون اساسی نقش دارند. روایت تاریخ این نهادها محل اختلاف سیاسی است و این معرفی وارد ارزیابی عملیاتی نمی‌شود.","equipment":["هواگردهای F-14 (میراث تاریخی) و جنگنده‌های بومیِ معرفی‌شدهٔ عمومی","ناوهای کلاس موج","تانک‌های خانوادهٔ ذوالفقار (نام برنامه)"],"commanders":["رضاشاه پهلوی","علی صیاد شیرازی","قاسم سلیمانی (چهرهٔ نظامی معاصر)"],"timeline":[["۱۹۲۵","تأسیس دودمان پهلوی و تمرکز ساختار ارتش"],["۱۹۷۹","انقلاب و بازآرایی نهادهای نظامی"],["۱۹۸۰–۱۹۸۸","جنگ ایران و عراق و دگرگونی سازمانی پس از آن"]],"source":"قانون اساسی جمهوری اسلامی ایران؛ مرکز اسناد و تحقیقات دفاع مقدس؛ Encyclopaedia Britannica؛ Global Firepower 2025"},
+    {"id":"country-spain","rank":17,"name":"اسپانیا","en":"Spain","region":"اروپا","formed":"۱۹۷۸","flag":["#aa151b","#f1bf00","#aa151b"],"history":"نیروهای مسلح اسپانیا تاریخ چندسده‌ای دارند، اما چارچوب قانون‌اساسی کنونی برآمده از گذار دموکراتیک و قانون اساسی ۱۹۷۸ است. ستادهای ارتش، نیروی دریایی و نیروی هوایی زیر فرمان دولت منتخب و وزارت دفاع فعالیت می‌کنند؛ اسپانیا از ۱۹۸۲ عضو ناتو است.","equipment":["هواگرد Eurofighter Typhoon","ناو هواپیمابر/شناور آبی‌ـ‌خاکی Juan Carlos I","تانک Leopard 2E"],"commanders":["گونزالو فرناندس دِ کوردوبا","خوان پریم","میگل پریمو د ریورا"],"timeline":[["۱۴۷۶","اصلاحات سازمانی نیروهای سلطنتی کاستیلی (پیشینه)"],["۱۹۷۸","قانون اساسی دموکراتیک اسپانیا"],["۱۹۸۲","عضویت در ناتو"]],"source":"Ministerio de Defensa de España؛ NATO؛ Encyclopaedia Britannica؛ Global Firepower 2025"},
+    {"id":"country-australia","rank":18,"name":"استرالیا","en":"Australia","region":"آسیا و اقیانوسیه","formed":"۱۹۰۱","flag":["#012169","#ffffff","#c8102e"],"history":"نیروهای مشترک‌المنافع استرالیا پس از فدراسیون ۱۹۰۱ و با ادغام نیروهای مستعمره‌ای شکل گرفتند. قانون دفاع ۱۹۰۳ پایهٔ سازمان‌دهی فدرال شد؛ «نیروی دفاعی استرالیا» امروز شامل ارتش، نیروی دریایی و نیروی هوایی است و تحت کنترل دولت غیرنظامی و پارلمان قرار دارد.","equipment":["هواگرد F-35A و F/A-18F","ناوچه‌های کلاس Anzac","خودروهای زرهی Boxer"],"commanders":["جان موناش","توماس بلامی","هری شوول"],"timeline":[["۱۹۰۱","فدراسیون استرالیا و ادغام نیروهای مستعمره‌ای"],["۱۹۰۳","قانون دفاع و سازمان‌دهی نیروهای فدرال"],["۱۹۷۶","استقرار ساختار یکپارچهٔ Australian Defence Force"]],"source":"Australian Department of Defence؛ Australian War Memorial؛ Global Firepower 2025"},
+    {"id":"country-egypt","rank":19,"name":"مصر","en":"Egypt","region":"آفریقا و خاورمیانه","formed":"۱۹۵۲","flag":["#ce1126","#ffffff","#000000"],"history":"ارتش مصر ریشه‌های تاریخی بسیار کهن دارد، اما ساختار دولت‌ـ‌ملت و ارتش جمهوری کنونی پس از انقلاب ۱۹۵۲ شکل گرفت. جمهوری مصر از ۱۹۵۳ برقرار شد؛ شاخه‌های زمینی، دریایی و هوایی در ساختار وزارت دفاع قرار دارند و تاریخشان با تحولات مصر، جنگ‌های عربی‌ـ‌اسرائیلی و سیاست داخلی پیوند دارد.","equipment":["هواگرد Rafale و F-16","تانک M1A1 Abrams (نمونهٔ موجود در ناوگان)","ناوهای بالگردبر کلاس Mistral"],"commanders":["محمد نجیب","عبدالحکیم عامر","سعدالدین شاذلی"],"timeline":[["۱۸۰۵","آغاز اصلاحات ارتش در دورهٔ محمدعلی (پیشینهٔ مدرن)"],["۱۹۵۲","انقلاب افسران آزاد"],["۱۹۵۳","اعلام جمهوری مصر"]],"source":"وزارت دفاع مصر؛ Encyclopaedia Britannica؛ Global Firepower 2025"},
+    {"id":"country-ukraine","rank":20,"name":"اوکراین","en":"Ukraine","region":"اروپا","formed":"۱۹۹۱","flag":["#0057b7","#ffd700","#0057b7"],"history":"نیروهای مسلح اوکراین پس از استقلال در ۱۹۹۱ و بر پایهٔ ساختارهای مستقر شوروی در خاک اوکراین تشکیل شدند. تحولات ۲۰۱۴ و تهاجم گستردهٔ ۲۰۲۲ سازمان و سیاست دفاعی را دگرگون کرد؛ دربارهٔ وضعیت جاری، آمار و موجودی تجهیزات به‌سرعت تغییر می‌کند و این مدخل از ارقام لحظه‌ای و جزئیات میدانی پرهیز می‌کند.","equipment":["هواگردهای MiG-29 (میراث ناوگان)","تانک‌های T-64 و خانواده‌های ارتقایافته","سامانه‌های امدادی و پشتیبانی چندکشوری (معرفی عمومی)"],"commanders":["ایوان بوهون (دورهٔ قزاق‌ها)","میخایلو اوملیانوویچ-پاولا‌نکو","والری زالوژنی (فرماندهٔ پیشین)"],"timeline":[["۱۹۹۱","استقلال و تأسیس نیروهای مسلح"],["۲۰۱۴","تغییرات نهادی پس از بحران کریمه و دونباس"],["۲۰۲۲","تهاجم گستردهٔ روسیه و بسیج دفاعی"]],"source":"وزارت دفاع اوکراین؛ Verkhovna Rada؛ Encyclopaedia Britannica؛ Global Firepower 2025"},
+    {"id":"country-poland","rank":21,"name":"لهستان","en":"Poland","region":"اروپا","formed":"۱۹۱۸","flag":["#ffffff","#dc143c","#ffffff"],"history":"نیروهای مسلح جمهوری لهستان پس از بازاستقلال کشور در ۱۹۱۸ دوباره سازمان یافتند؛ تقسیم‌های پیشین لهستان، روایت تاریخی ارتش را پیچیده کرده است. پس از ۱۹۸۹، دموکراتیک‌شدن و پیوستن به ناتو در ۱۹۹۹ ساختار سیاست دفاعی را در چارچوب همکاری‌های اروپایی بازتعریف کرد.","equipment":["هواگرد F-16 و FA-50","تانک‌های Leopard 2 و K2 (خانواده‌های به‌کارگرفته/در حال ورود)","ناوچه‌های کلاس Miecznik (برنامه)"],"commanders":["تادئوش کوشچوشکو","یوزف پیلسودسکی","ادوارد ریدز-شمیگوی"],"timeline":[["۱۹۱۸","بازاستقلال و تشکیل ارتش جمهوری دوم"],["۱۹۳۹","اشغال لهستان در آغاز جنگ جهانی دوم"],["۱۹۹۹","پیوستن به ناتو"]],"source":"Ministerstwo Obrony Narodowej؛ NATO؛ Polish Institute of National Remembrance؛ Global Firepower 2025"},
+    {"id":"country-taiwan","rank":22,"name":"تایوان","en":"Taiwan","region":"آسیا و اقیانوسیه","formed":"۱۹۴۹","flag":["#fe0000","#000095","#ffffff"],"history":"نیروهای مسلح جمهوری چین پیشینه‌ای در جمهوری چینِ تأسیس‌شده در ۱۹۱۲ دارند؛ دولت جمهوری چین در ۱۹۴۹ به تایوان منتقل شد. جایگاه بین‌المللی و سیاسی تایوان مورد مناقشه است و این مدخل از موضع‌گیری دربارهٔ حاکمیت پرهیز می‌کند؛ سازمان دفاعی تحت نهادهای مدنی و قوانین محلی عمل می‌کند.","equipment":["هواگرد F-16V و Indigenous Defense Fighter","ناوچه‌های کلاس Cheng Kung","تانک M60A3 (نمونهٔ تاریخی/موجودی)"],"commanders":["چیانگ کای‌شک","سون لی‌ژن","یانگ چنگ‌وو"],"timeline":[["۱۹۱۲","تأسیس جمهوری چین؛ پیشینهٔ حقوقی‌ـ‌نهادی"],["۱۹۴۹","انتقال دولت جمهوری چین به تایوان"],["۱۹９۰ها","اصلاحات سیاسی و گسترش نظارت مدنی"]],"source":"Ministry of National Defense, Republic of China؛ Encyclopaedia Britannica؛ Global Firepower 2025"},
+    {"id":"country-vietnam","rank":23,"name":"ویتنام","en":"Vietnam","region":"آسیا و اقیانوسیه","formed":"۱۹۴۴","flag":["#da251d","#ffde00","#da251d"],"history":"ارتش خلق ویتنام ریشهٔ سازمانی خود را به واحدهای تشکیل‌شده در دسامبر ۱۹۴۴ می‌رساند. طی جنگ‌های استقلال و سپس اتحاد کشور در ۱۹۷۵، ساختار نظامی ویتنام دگرگون شد؛ قانون اساسی و وزارت دفاع چارچوب کنونی را تعیین می‌کنند.","equipment":["هواگردهای Su-30MK2","ناوهای موشکی کلاس Gepard (شناورهای دریایی)","تانک T-90S"],"commanders":["وو نگوین جیاپ","تران هونگ دائو","ون تیِن زونگ"],"timeline":[["۱۹۴۴","تشکیل واحد نخست ارتش آزادی‌بخش"],["۱۹۵۴","پایان سلطهٔ فرانسه پس از نبرد دین‌بین‌فو"],["۱۹۷۶","توحید جمهوری سوسیالیستی و بازآرایی نیروها"]],"source":"وزارت دفاع ویتنام؛ Encyclopaedia Britannica؛ Global Firepower 2025"},
+    {"id":"country-saudi","rank":24,"name":"عربستان سعودی","en":"Saudi Arabia","region":"خاورمیانه","formed":"۱۹۲۶","flag":["#006c35","#ffffff","#006c35"],"history":"نهادهای نظامی سعودی در دورهٔ شکل‌گیری دولت سعودی و یکپارچگی حجاز و نجد توسعه یافتند؛ وزارت دفاع در ۱۹۴۴ تأسیس شد. ساختار کنونی چند شاخه دارد و زیر اقتدار پادشاه و وزارت دفاع قرار می‌گیرد؛ تاریخ نهادها با تغییرات دولت و روابط منطقه‌ای پیوند دارد.","equipment":["هواگردهای F-15 و Eurofighter Typhoon","تانک M1A2S Abrams","ناوچه‌های کلاس Al Riyadh"],"commanders":["ملک عبدالعزیز آل سعود","خالد بن سلطان","سلطان بن عبدالعزیز"],"timeline":[["۱۹۲۶","یکپارچگی حجاز و توسعهٔ نهادهای دولتی"],["۱۹۳۲","اعلام پادشاهی عربستان سعودی"],["۱۹۴۴","تأسیس وزارت دفاع"]],"source":"وزارت دفاع عربستان سعودی؛ Encyclopaedia Britannica؛ Global Firepower 2025"},
+    {"id":"country-thailand","rank":25,"name":"تایلند","en":"Thailand","region":"آسیا و اقیانوسیه","formed":"۱۸۷۴","flag":["#a51931","#ffffff","#2d2a4a"],"history":"ارتش سلطنتی تایلند در اصلاحات دولت چولالونگکورن در اواخر سدهٔ نوزدهم نهادینه شد. انقلاب ۱۹۳۲ پادشاهی مطلقه را به سلطنت مشروطه تبدیل کرد؛ وزارت دفاع و نیروهای سه‌گانه در ساختار دولت تایلند فعالیت دارند و تاریخ سیاسی کشور شامل دوره‌های طولانی حکومت نظامی نیز بوده است.","equipment":["هواگرد Gripen و F-16","ناو هواپیمابر HTMS Chakri Naruebet","تانک‌های خانوادهٔ VT-4"],"commanders":["تاکسین شاه","چولالونگکورن","پریم تینسولانوندا"],"timeline":[["۱۸۷۴","اصلاحات اداری و شکل‌گیری ارتش نوین"],["۱۹۳۲","انقلاب و گذار به سلطنت مشروطه"],["۱۹۵۴","عضویت در پیمان دفاعی SEATO"]],"source":"وزارت دفاع تایلند؛ Royal Thai Army؛ Encyclopaedia Britannica؛ Global Firepower 2025"},
+    {"id":"country-algeria","rank":26,"name":"الجزایر","en":"Algeria","region":"آفریقا","formed":"۱۹۶۲","flag":["#006233","#ffffff","#d21034"],"history":"ارتش ملی خلق الجزایر در ۱۹۶۲ و پس از استقلال از فرانسه از سازمان‌های ارتش آزادی‌بخش ملی شکل گرفت. ارتش در تاریخ سیاسی پس از استقلال نقش مهمی داشته است؛ وزارت دفاع ملی و قانون اساسی چارچوب حقوقی معاصر را مشخص می‌کنند.","equipment":["هواگردهای Su-30MKA","تانک‌های T-90SA","ناوچه‌های کلاس Adhafer"],"commanders":["امیر عبدالقادر (پیشینهٔ مقاومت)","هواری بومدین","احمد بن‌بلا"],"timeline":[["۱۹۵۴","آغاز جنگ استقلال الجزایر"],["۱۹۶۲","استقلال و تشکیل ارتش ملی خلق"],["۱۹۷۶","قانون اساسی و تثبیت ساختار جمهوری"]],"source":"وزارت دفاع ملی الجزایر؛ Encyclopaedia Britannica؛ Global Firepower 2025"},
+    {"id":"country-sweden","rank":27,"name":"سوئد","en":"Sweden","region":"اروپا","formed":"۱۵۲۱","flag":["#006aa7","#fecc00","#006aa7"],"history":"پیشینهٔ نیروهای سوئد به بسیج و دولت‌سازی سدهٔ شانزدهم بازمی‌گردد؛ ارتش دائمی و نظام وظیفه در دوره‌های بعد نهادینه شدند. سوئد در ۲۰۲۴ به ناتو پیوست؛ نیروهای مسلح امروز زیر فرمان دولت و پارلمان و در چارچوب سلطنت مشروطه فعالیت می‌کنند.","equipment":["هواگرد Gripen","زیردریایی‌های کلاس Gotland","خودروی رزمی CV90"],"commanders":["گوستاووس آدولفوس","کارل دوازدهم","کارل گوستاف مانرهایم (پیشینهٔ فنلاند)"],"timeline":[["۱۵۲۱","پایه‌گذاری دولت مستقل سوئد در دورهٔ گوستاو واسا"],["۱۹۰۱","استقرار خدمت وظیفهٔ ملی"],["۲۰۲۴","عضویت سوئد در ناتو"]],"source":"Swedish Armed Forces؛ دولت سوئد؛ NATO؛ Global Firepower 2025"},
+    {"id":"country-canada","rank":28,"name":"کانادا","en":"Canada","region":"آمریکای شمالی","formed":"۱۸۶۷","flag":["#d80621","#ffffff","#d80621"],"history":"کنفدراسیون کانادا در ۱۸۶۷ پایهٔ نیروهای فدرال را فراهم کرد و نیروی دریایی سلطنتی کانادا در ۱۹۱۰ تأسیس شد. سه شاخه در ۱۹۶۸ در نیروهای مسلح کانادا ادغام شدند؛ قانون دفاع ملی و نظارت پارلمانی جایگاه کنونی را تعریف می‌کنند.","equipment":["هواگرد CF-18 Hornet","تانک Leopard 2","ناوچه‌های کلاس Halifax"],"commanders":["آرتور کَری","اندرو مک‌ناتن","هری کرِرار"],"timeline":[["۱۸۶۷","کنفدراسیون و تشکیل نیروی شبه‌نظامی فدرال"],["۱۹۱۰","تأسیس نیروی دریایی کانادا"],["۱۹۶۸","ادغام شاخه‌ها در نیروهای مسلح کانادا"]],"source":"Canadian Department of National Defence؛ Canadian War Museum؛ Global Firepower 2025"},
+    {"id":"country-singapore","rank":29,"name":"سنگاپور","en":"Singapore","region":"آسیا و اقیانوسیه","formed":"۱۹۶۷","flag":["#ef3340","#ffffff","#ef3340"],"history":"نیروهای مسلح سنگاپور در پی استقلال کشور و معرفی خدمت ملی در ۱۹۶۷ شکل گرفتند. وزارت دفاع و سه شاخهٔ ارتش، نیروی دریایی و نیروی هوایی تحت دولت غیرنظامی قرار دارند؛ ساختار دفاعی آن با سیاست بازدارندگی و ظرفیت دفاع مدنی تعریف می‌شود، اما این مدخل از ارزیابی عملیاتی پرهیز می‌کند.","equipment":["هواگرد F-15SG و F-16","ناوچه‌های کلاس Formidable","تانک Leopard 2SG"],"commanders":["گو کنگ سوی","وینستون چو","لی شین لونگ (پیشینهٔ نهادی)"],"timeline":[["۱۹۶۵","استقلال جمهوری سنگاپور"],["۱۹۶۷","آغاز خدمت ملی و گسترش نیروهای مسلح"],["۱۹۷۱","تشکیل وزارت دفاع در ساختار دولت مستقل"]],"source":"Ministry of Defence Singapore؛ National Archives of Singapore؛ Global Firepower 2025"},
+    {"id":"country-greece","rank":30,"name":"یونان","en":"Greece","region":"اروپا","formed":"۱۸۲۸","flag":["#0d5eaf","#ffffff","#0d5eaf"],"history":"نیروهای یونان نوین در جریان جنگ استقلال از عثمانی و تشکیل دولت در دههٔ ۱۸۲۰ سازمان یافتند. ارتش، نیروی دریایی و نیروی هوایی زیر وزارت دفاع ملی قرار دارند؛ یونان از ۱۹۵۲ عضو ناتو است و قانون اساسی جمهوری پارلمانی نظارت مدنی را مقرر می‌کند.","equipment":["هواگرد Rafale و F-16","تانک Leopard 2","ناوچه‌های کلاس Hydra"],"commanders":["تِمیستوکلس (دورهٔ باستان)","تئودوروس کولوکوترونیس","گئورگیوس کارایسکاکیس"],"timeline":[["۱۸۲۱","آغاز انقلاب یونان"],["۱۸۲۸","تشکیل دولت مستقل یونان و سازمان‌دهی نیروها"],["۱۹۵۲","پیوستن به ناتو"]],"source":"وزارت دفاع ملی یونان؛ NATO؛ Encyclopaedia Britannica؛ Global Firepower 2025"}
+  ]
+  </script>
+  <script type="application/json" id="organization-data">
+  [
+    {"id":"ns-isil","name":"داعش / دولت اسلامی (داعش)","region":"عراق و سوریه؛ شبکه‌های فرامنطقه‌ای","period":"از ۲۰۰۰ها؛ اوج جغرافیایی میانی دههٔ ۲۰۱۰","status":"در فهرست تحریم‌های شورای امنیت سازمان ملل","description":"این گروه از شبکه‌های جهادی عراق در دورهٔ پس از ۲۰۰۳ رشد کرد و در ۲۰۱۴ ادعای تشکیل خلافت کرد. از دست‌دادن کنترل سرزمین در سال‌های بعد، به شکل شبکه‌ای و پراکنده انجامید؛ گروه در فهرست تحریم‌های داعش و القاعدهٔ شورای امنیت قرار دارد.","source":"فهرست تحریم‌های داعش و القاعدهٔ شورای امنیت سازمان ملل؛ گزارش‌های دبیرکل سازمان ملل"},
+    {"id":"ns-alqaeda","name":"القاعده","region":"ریشه در افغانستان/پاکستان؛ شاخه‌ها در چند منطقه","period":"۱۹۸۸ تا امروز، با ساختارهای متغیر","status":"در فهرست تحریم‌های شورای امنیت سازمان ملل","description":"القاعده در اواخر دههٔ ۱۹۸۰ در بستر جنگ افغانستان و شبکه‌های فراملی تأسیس شد. ساختار و پیوندهای آن در طول زمان تغییر کرده و شاخه‌های محلی نام و وضعیت متمایز دارند؛ این مدخل فقط تاریخچهٔ عمومی را خلاصه می‌کند.","source":"فهرست تحریم‌های داعش و القاعدهٔ شورای امنیت سازمان ملل؛ گزارش‌های گروه نظارت سازمان ملل"},
+    {"id":"ns-hamas","name":"حماس","region":"سرزمین‌های فلسطینی","period":"تأسیس ۱۹۸۷؛ وضعیت و نقش سیاسی متغیر","status":"دربارهٔ عنوان حقوقی، کشورها مواضع متفاوت دارند","description":"حماس در ۱۹۸۷ در بستر انتفاضهٔ نخست فلسطین شکل گرفت و به بازیگری سیاسی و مسلحانه بدل شد. چندین کشور آن را سازمان تروریستی می‌دانند و برخی میان شاخه‌های سیاسی و نظامی تمایز حقوقی قائل شده‌اند؛ مرصاد این تفاوت دیدگاه‌ها را گزارش می‌کند، نه تأیید.","source":"پروفایل‌های کشورها و سازمان‌های تروریستی وزارت خارجهٔ ایالات متحده؛ اسناد اتحادیهٔ اروپا؛ Encyclopaedia Britannica"},
+    {"id":"ns-hezbollah","name":"حزب‌الله لبنان","region":"لبنان","period":"شکل‌گیری در دههٔ ۱۹۸۰","status":"طبقه‌بندی حقوقی میان کشورها و نهادها متفاوت است","description":"حزب‌الله در جریان جنگ داخلی لبنان و اشغال اسرائیل در دههٔ ۱۹۸۰ پدید آمد و در سیاست لبنان نیز نقش حزبی پیدا کرد. برخی دولت‌ها کل سازمان و برخی فقط شاخهٔ نظامی آن را در فهرست تروریستی قرار داده‌اند؛ وضعیت باید با ذکر مرجع حقوقی بررسی شود.","source":"سازمان ملل متحد؛ اسناد اتحادیهٔ اروپا؛ Congressional Research Service"},
+    {"id":"ns-pkk","name":"حزب کارگران کردستان (PKK)","region":"ترکیه و نواحی همسایه","period":"تأسیس ۱۹۷۸؛ تحولات و انشعاب‌ها در دهه‌های بعد","status":"در فهرست تروریستی برخی دولت‌ها و اتحادیهٔ اروپا","description":"PKK در ۱۹۷۸ به‌عنوان جنبشی سیاسی با اهداف ملی‌گرایانهٔ کردی تأسیس شد و سپس وارد درگیری مسلحانه با دولت ترکیه شد. تاریخ، اهداف و وضعیت آن محل اختلاف سیاسی است؛ این مدخل از جزئیات سازمانی و نظامی فراتر از معرفی عمومی پرهیز می‌کند.","source":"Congressional Research Service؛ Council of the European Union؛ منابع دانشگاهی مطالعات کردی"},
+    {"id":"ns-alshabaab","name":"الشباب","region":"سومالی و شرق آفریقا","period":"از ۲۰۰۶؛ وابستگی اعلام‌شده به القاعده در ۲۰۱۲","status":"در فهرست تحریم‌های شورای امنیت سازمان ملل","description":"الشباب در بستر فروپاشی و منازعهٔ سیاسی سومالی در دههٔ ۲۰۰۰ گسترش یافت. شورای امنیت سازمان ملل علیه افراد و نهادهای مرتبط با آن تحریم وضع کرده است؛ در اینجا تنها زمینهٔ تاریخی و وضعیت کلی یاد می‌شود.","source":"فهرست تحریم‌های شورای امنیت دربارهٔ سومالی؛ گزارش‌های گروه نظارت سازمان ملل"},
+    {"id":"ns-boko-haram","name":"بوکوحرام","region":"حوضهٔ دریاچهٔ چاد","period":"ریشه در ۲۰۰۲؛ شورش مسلحانه از ۲۰۰۹","status":"شاخه‌ها و عنوان‌گذاری‌های جداگانه؛ در فهرست‌های تحریمی","description":"بوکوحرام نام رایج یک جنبش شورشی است که در شمال‌شرقی نیجریه رشد کرد و از ۲۰۰۹ خشونت گسترده علیه غیرنظامیان را تشدید کرد. انشعاب‌ها و نام‌گذاری‌های مرتبط پیچیده‌اند؛ این دانشنامه از توصیف تاکتیک‌ها و ظرفیت‌های عملیاتی خودداری می‌کند.","source":"گزارش‌های سازمان ملل دربارهٔ حوضهٔ دریاچهٔ چاد؛ کمیتهٔ تحریم‌های ۱۲۶۷"},
+    {"id":"ns-ansarallah","name":"انصارالله (حوثی‌ها)","region":"یمن","period":"جنبش در دههٔ ۱۹۹۰؛ نقش سیاسی و مسلحانه از ۲۰۰۰ها","status":"عنوان حقوقی و اقدامات تحریمی در گذر زمان تغییر کرده‌اند","description":"انصارالله از جنبش زیدی حوثی در شمال یمن ریشه گرفت و در دهه‌های اخیر به یکی از طرف‌های اصلی سیاست و جنگ داخلی یمن تبدیل شد. شرایط حقوقی، تحریمی و سیاسی آن با زمان و مرجع صادرکننده تفاوت دارد؛ این مدخل فقط سیر کلی را گزارش می‌کند.","source":"گزارش‌های دبیرکل سازمان ملل دربارهٔ یمن؛ شورای امنیت سازمان ملل"},
+    {"id":"ns-ltte","name":"ببرهای آزادی‌بخش تامیل ایلام (LTTE)","region":"سری‌لانکا","period":"۱۹۷۶ تا ۲۰۰۹؛ سازمان تاریخی","status":"شکست نظامی در ۲۰۰۹؛ در فهرست تروریستی برخی کشورها","description":"LTTE در ۱۹۷۶ در بستر منازعهٔ قومی و سیاسی سری‌لانکا شکل گرفت و برای دهه‌ها با دولت مرکزی درگیر بود. دولت سری‌لانکا در ۲۰۰۹ پایان نظامی سازمان را اعلام کرد؛ این مدخل تاریخی است و ادعاهای طرفین دربارهٔ جنگ باید با منابع مستقل سنجیده شود.","source":"International Crisis Group؛ اسناد دولت سری‌لانکا؛ گزارش‌های سازمان ملل دربارهٔ غیرنظامیان"},
+    {"id":"ns-farc","name":"نیروهای مسلح انقلابی کلمبیا (FARC)","region":"کلمبیا","period":"۱۹۶۴ تا توافق صلح ۲۰۱۶؛ سازمان تاریخی","status":"توافق صلح و خلع سلاح بخش عمده در ۲۰۱۶–۲۰۱۷","description":"FARC در ۱۹۶۴ در بستر نابرابری روستایی و خشونت سیاسی کلمبیا شکل گرفت. توافق صلح ۲۰۱۶ به خلع سلاح بخش عمده و تبدیل حزب سیاسی سابق انجامید؛ گروه‌های جداشده پدیده‌هایی مجزا هستند و نباید با سازمانِ امضاکنندهٔ توافق یکسان تلقی شوند.","source":"متن توافق صلح دولت کلمبیا و FARC؛ سازمان ملل متحد، مأموریت راستی‌آزمایی کلمبیا"}
+  ]
+  </script>
   <script type="module">
-    const records = JSON.parse(document.getElementById("encyclopedia-data").textContent);
+    const coreRecords = JSON.parse(document.getElementById("encyclopedia-data").textContent);
+    const countryData = JSON.parse(document.getElementById("country-data").textContent);
+    const organizationData = JSON.parse(document.getElementById("organization-data").textContent);
+    const records = [
+      ...coreRecords,
+      ...countryData.map(country => ({
+        id:country.id,title:country.name,category:"کشورها",country:country.name,region:country.region,date:country.formed,
+        updated:"۲۳ آذر ۱۴۰۵",summary:country.history,description:country.history,source:country.source,image:"atlas",featured:false,countryProfile:true
+      })),
+      ...organizationData.map(organization => ({
+        id:organization.id,title:organization.name,category:"سازمان‌های غیردولتی",country:"غیردولتی",region:organization.region,
+        date:organization.period,updated:"۲۲ آذر ۱۴۰۵",summary:organization.description,description:organization.description,
+        source:organization.source,image:"atlas",featured:false,organizationProfile:true
+      }))
+    ];
     const byId = new Map(records.map(item => [item.id, item]));
+    const countryById = new Map(countryData.map(item => [item.id, item]));
+    const organizationById = new Map(organizationData.map(item => [item.id, item]));
     const entriesGrid = document.getElementById("entries-grid");
     const filterSearch = document.getElementById("filter-search");
     const countryFilter = document.getElementById("country-filter");
@@ -539,6 +748,7 @@
     const typeFilter = document.getElementById("type-filter");
     const resultCount = document.getElementById("result-count");
     const favoriteCount = document.getElementById("favorite-count");
+    const modal = document.querySelector(".modal");
     const modalBackdrop = document.getElementById("modal-backdrop");
     const toast = document.getElementById("toast");
     let activeFavorites = false;
@@ -586,6 +796,57 @@
     fillOptions(countryFilter, records.map(item => item.country));
     fillOptions(regionFilter, records.map(item => item.region));
     fillOptions(typeFilter, records.map(item => item.category));
+    const countryRegionFilter = document.getElementById("country-region");
+    fillOptions(countryRegionFilter,countryData.map(item=>item.region));
+    const themeChoices=[
+      {id:"obsidian",name:"سرمه‌ای و طلایی",swatch:["#101a22","#d3b26e","#84aaa1"]},
+      {id:"arctic",name:"آبی قطبی",swatch:["#101e29","#79c6d5","#a4d5c9"]},
+      {id:"parchment",name:"کاغذ و مرکب",swatch:["#e9e3d3","#9a6e2e","#567d70"]},
+      {id:"amethyst",name:"بنفش شبانه",swatch:["#1a1625","#d8aa75","#a88dc4"]}
+    ];
+    const themeMenu=document.getElementById("theme-menu");
+    const themeTrigger=document.getElementById("theme-trigger");
+    let activeTheme="obsidian";
+    try {
+      const savedTheme=localStorage.getItem("morsad:theme");
+      if(themeChoices.some(theme=>theme.id===savedTheme)) activeTheme=savedTheme;
+    } catch { /* Theme remains usable when storage is disabled. */ }
+    function applyTheme(themeId,save=true) {
+      if(!themeChoices.some(theme=>theme.id===themeId)) return;
+      activeTheme=themeId;
+      document.documentElement.dataset.theme=themeId;
+      document.querySelectorAll(".theme-option").forEach(option=>option.setAttribute("aria-pressed",String(option.dataset.theme===themeId)));
+      document.body.classList.add("theme-transition");
+      setTimeout(()=>document.body.classList.remove("theme-transition"),380);
+      if(save) try { localStorage.setItem("morsad:theme",themeId); } catch { showToast("پوسته عوض شد؛ ذخیره‌سازی در این مرورگر در دسترس نیست."); }
+    }
+    themeChoices.forEach(theme=>{
+      const option=document.createElement("button");option.type="button";option.className="theme-option";option.setAttribute("role","menuitemradio");option.dataset.theme=theme.id;
+      const swatch=document.createElement("span");swatch.className="theme-swatch";
+      theme.swatch.forEach(color=>{const stripe=document.createElement("i");stripe.style.backgroundColor=color;swatch.append(stripe);});
+      const label=document.createElement("span");label.textContent=theme.name;option.append(swatch,label);
+      option.addEventListener("click",()=>{applyTheme(theme.id);themeMenu.classList.remove("open");themeTrigger.setAttribute("aria-expanded","false");});
+      themeMenu.append(option);
+    });
+    applyTheme(activeTheme,false);
+    themeTrigger.addEventListener("click",()=>{
+      const open=themeMenu.classList.toggle("open");themeTrigger.setAttribute("aria-expanded",String(open));
+    });
+    document.addEventListener("click",event=>{
+      if(!event.target.closest(".theme-picker")) { themeMenu.classList.remove("open");themeTrigger.setAttribute("aria-expanded","false"); }
+    });
+    document.addEventListener("keydown",event=>{
+      if(event.key==="Escape") { themeMenu.classList.remove("open");themeTrigger.setAttribute("aria-expanded","false"); }
+    });
+    let revealObserver;
+    function observeReveals(root=document) {
+      const targets=root.querySelectorAll?.(".reveal:not(.is-visible)")||[];
+      if(!("IntersectionObserver" in window)) { targets.forEach(target=>target.classList.add("is-visible"));return; }
+      if(!revealObserver) revealObserver=new IntersectionObserver(items=>{
+        items.forEach(item=>{if(item.isIntersecting){item.target.classList.add("is-visible");revealObserver.unobserve(item.target);}});
+      },{threshold:.12});
+      targets.forEach(target=>revealObserver.observe(target));
+    }
     const atlasRegions = document.getElementById("atlas-regions");
     const regionsByCount = [...new Set(records.map(item => item.region))]
       .map(region => ({region,count:records.filter(item=>item.region===region).length}))
@@ -681,6 +942,104 @@
       card.append(cover, body);
       return card;
     }
+    const countryGrid=document.getElementById("country-grid");
+    const countrySearch=document.getElementById("country-search");
+    const countryCount=document.getElementById("country-count");
+    const organizationGrid=document.getElementById("org-grid");
+    function renderCountryCards() {
+      const query=countrySearch.value.trim().toLocaleLowerCase("fa");
+      const filtered=countryData.filter(item=>
+        (!query||`${item.name} ${item.en} ${item.region}`.toLocaleLowerCase("fa").includes(query))&&
+        (!countryRegionFilter.value||countryRegionFilter.value===item.region)
+      );
+      countryGrid.replaceChildren();
+      filtered.forEach((country,index)=>{
+        const card=document.createElement("button");
+        card.type="button"; card.className="country-card reveal";
+        const safeColors=country.flag.filter(color=>/^#[0-9a-f]{6}$/i.test(color));
+        if(safeColors.length>=2) {
+          card.style.setProperty("--flag-a",safeColors[0]);
+          card.style.setProperty("--flag-b",safeColors[1]);
+          card.style.setProperty("--flag-c",safeColors[2]||safeColors[0]);
+        }
+        card.style.animationDelay=`${Math.min(index%10,8)*35}ms`;
+        const top=document.createElement("span"); top.className="country-card-top";
+        const rank=document.createElement("span"); rank.className="country-rank"; rank.textContent=String(country.rank).padStart(2,"0");
+        const flag=document.createElement("span"); flag.className="country-flag"; flag.setAttribute("aria-label",`رنگ‌های پرچم ${country.name}`);
+        safeColors.forEach(color=>{const stripe=document.createElement("i");stripe.style.backgroundColor=color;flag.append(stripe);});
+        top.append(rank,flag);
+        const title=document.createElement("h3"); title.textContent=country.name;
+        const english=document.createElement("div"); english.className="english-name"; english.textContent=country.en;
+        const meta=document.createElement("div"); meta.className="country-region-label";
+        const region=document.createElement("span"); region.textContent=country.region;
+        const year=document.createElement("span"); year.textContent=`تشکیل: ${country.formed}`;
+        meta.append(region,year);
+        card.append(top,title,english,meta);
+        card.addEventListener("click",()=>openCountry(country));
+        countryGrid.append(card);
+      });
+      countryCount.textContent=`${filtered.length.toLocaleString("fa")} از ${countryData.length.toLocaleString("fa")} کشور`;
+      observeReveals(countryGrid);
+    }
+    function makeList(values) {
+      const list=document.createElement("ul");
+      values.forEach(value=>{const li=document.createElement("li");li.textContent=value;list.append(li);});
+      return list;
+    }
+    function makeCountryBox(title,body) {
+      const box=document.createElement("section");box.className="country-detail-box";
+      const heading=document.createElement("h4");heading.textContent=title;box.append(heading,body);return box;
+    }
+    function openCountry(country) {
+      const colors=country.flag.filter(color=>/^#[0-9a-f]{6}$/i.test(color));
+      modal.classList.add("country-modal");
+      modal.style.setProperty("--flag-a",colors[0]||"#24323a");
+      modal.style.setProperty("--flag-b",colors[1]||"#d3b26e");
+      modal.style.setProperty("--flag-c",colors[2]||colors[0]||"#24323a");
+      document.getElementById("modal-title").textContent=country.name;
+      document.getElementById("modal-subtitle").textContent=`رتبهٔ ${country.rank} در شاخص GFP 2025 · ${country.en} · ${country.region}`;
+      const content=document.getElementById("modal-content");content.replaceChildren();
+      const intro=document.createElement("div");intro.className="country-detail-intro";intro.textContent=country.history;
+      const grid=document.createElement("div");grid.className="country-detail-grid";
+      grid.append(
+        makeCountryBox("گاه‌شمار تشکیل و تحول",(()=>{const list=document.createElement("div");list.className="timeline-list";country.timeline.forEach(([year,event])=>{const row=document.createElement("div");row.className="timeline-item";const date=document.createElement("b");date.textContent=year;const detail=document.createElement("span");detail.textContent=event;row.append(date,detail);list.append(row);});return list;})()),
+        makeCountryBox("نمونه‌های تجهیزات شاخص",makeList(country.equipment)),
+        makeCountryBox("فرماندهان و چهره‌های نظامی تاریخی",makeList(country.commanders)),
+        makeCountryBox("خواندن رتبه",(()=>{const p=document.createElement("p");p.textContent="ترتیب برگرفته از شاخص Global Firepower 2025 است و به معنای برتری قطعی یا ارزیابی رسمی نیست. نمونه‌های تجهیزات برای شناسایی تاریخی‌اند؛ موجودی، آمادگی و مشخصات جاری از این فهرست نتیجه‌گیری نمی‌شوند.";return p;})())
+      );
+      const source=document.createElement("div");source.className="modal-source";source.textContent=`منابع: ${country.source}`;
+      const actions=document.createElement("div");actions.className="country-detail-actions";
+      const lab=document.createElement("button");lab.type="button";lab.textContent="رفتن به آزمایشگاه سه‌بعدی";
+      lab.addEventListener("click",()=>{closeModal();document.getElementById("lab").scrollIntoView({behavior:"smooth"});});
+      const share=document.createElement("button");share.type="button";share.textContent="اشتراک‌گذاری مدخل";
+      share.addEventListener("click",()=>shareEntry({id:country.id,title:country.name,summary:country.history}));
+      actions.append(lab,share);
+      content.append(intro,grid,source,actions);
+      modalBackdrop.classList.add("open");document.getElementById("modal-close").focus();
+    }
+    function openOrganization(item) {
+      modal.classList.remove("country-modal");modal.style.removeProperty("--flag-a");modal.style.removeProperty("--flag-b");modal.style.removeProperty("--flag-c");
+      document.getElementById("modal-title").textContent=item.name;
+      document.getElementById("modal-subtitle").textContent=`${item.region} · ${item.period} · معرفی تاریخی`;
+      const content=document.getElementById("modal-content");content.replaceChildren();
+      const notice=document.createElement("div");notice.className="country-detail-intro";notice.textContent=item.status;
+      const paragraph=document.createElement("p");paragraph.style.marginTop="14px";paragraph.textContent=item.description;
+      const source=document.createElement("div");source.className="modal-source";source.textContent=`منابع مرجع: ${item.source}`;
+      content.append(notice,paragraph,source);
+      modalBackdrop.classList.add("open");document.getElementById("modal-close").focus();
+    }
+    function renderOrganizations() {
+      organizationGrid.replaceChildren();
+      organizationData.forEach((item,index)=>{
+        const card=document.createElement("button");card.type="button";card.className="org-card reveal";
+        const number=document.createElement("span");number.className="org-index";number.textContent=String(index+1).padStart(2,"0");
+        const title=document.createElement("h3");title.textContent=item.name;
+        const desc=document.createElement("p");desc.textContent=item.region;
+        const status=document.createElement("span");status.className="org-status";status.textContent=item.period;
+        card.append(number,title,desc,status);card.addEventListener("click",()=>openOrganization(item));organizationGrid.append(card);
+      });
+      observeReveals(organizationGrid);
+    }
     function renderEntries() {
       const query = filterSearch.value.trim().toLocaleLowerCase("fa");
       const filtered = records.filter(item => {
@@ -709,6 +1068,9 @@
       document.querySelectorAll(".map-marker").forEach(marker=>marker.setAttribute("aria-pressed",String(regionFilter.value===marker.dataset.mapRegion)));
     }
     function openEntry(item) {
+      if(item.countryProfile) { openCountry(countryById.get(item.id)); return; }
+      if(item.organizationProfile) { openOrganization(organizationById.get(item.id)); return; }
+      modal.classList.remove("country-modal");modal.style.removeProperty("--flag-a");modal.style.removeProperty("--flag-b");modal.style.removeProperty("--flag-c");
       document.getElementById("modal-title").textContent = item.title;
       document.getElementById("modal-subtitle").textContent = `${item.category} · ${item.country} · ${item.date}`;
       const content = document.getElementById("modal-content");
@@ -748,6 +1110,8 @@
       element.addEventListener("input", renderEntries);
       if (element.tagName === "SELECT") element.addEventListener("change", renderEntries);
     });
+    countrySearch.addEventListener("input",renderCountryCards);
+    countryRegionFilter.addEventListener("change",renderCountryCards);
     document.getElementById("clear-filters").addEventListener("click", event => {
       event.preventDefault();
       filterSearch.value = ""; countryFilter.value = ""; regionFilter.value = ""; typeFilter.value = "";
@@ -783,8 +1147,11 @@
     }));
     updateFavoriteBadge();
     renderEntries();
+    renderCountryCards();
+    renderOrganizations();
+    observeReveals();
     const persianNumber = value => Number(value.replace(/[۰-۹]/g, digit => "۰۱۲۳۴۵۶۷۸۹".indexOf(digit)));
-    const latest = records.slice().sort((a,b) => persianNumber(b.updated.split(" ")[0]) - persianNumber(a.updated.split(" ")[0])).slice(0,4);
+    const latest = coreRecords.slice().sort((a,b) => persianNumber(b.updated.split(" ")[0]) - persianNumber(a.updated.split(" ")[0])).slice(0,4);
     const latestList = document.getElementById("latest-list");
     latest.forEach(item => {
       const row = document.createElement("a");
@@ -817,11 +1184,14 @@
     openSharedEntry();
 
     const exhibitData = {
-      aircraft: { title: "هواگرد آموزشی تاریخی", subtitle: "نمونهٔ شماتیک · کاربرد آموزشی و عمومی", country: "نمونهٔ آموزشی", era: "سدهٔ بیستم", use: "آموزشی و ترابری", copy: "این نمایش سه‌بعدی، یک بازسازی مفهومی و غیرعملیاتی برای معرفی معماری کلی هواگردهاست. برای آشنایی با تاریخ تحول طراحی و تجربهٔ فضایی کابین، نقاط اطلاعاتی را انتخاب کنید.", label: "هواگرد آموزشی — نمای", modelUrl: "", interiorUrl: "" },
-      vehicle: { title: "خودروی تاریخی", subtitle: "نمونهٔ شماتیک · معرفی معماری عمومی", country: "نمونهٔ موزه‌ای", era: "سدهٔ بیستم", use: "ترابری زمینی", copy: "یک حجم‌پردازی آموزشی از فرم عمومی خودروهای تاریخی؛ تمرکز نمایش بر تناسبات بیرونی و فضای عمومی سرنشینان است و اطلاعات عملیاتی یا سامانه‌ای ارائه نمی‌شود.", label: "خودروی تاریخی — نمای", modelUrl: "", interiorUrl: "" },
-      ship: { title: "شناور تاریخی", subtitle: "نمونهٔ شماتیک · میراث دریانوردی", country: "نمونهٔ موزه‌ای", era: "سدهٔ بیستم", use: "ترابری دریایی", copy: "مدلی مفهومی برای مشاهدهٔ فرم کلی یک شناور و فضای عمومی آن. این نمایشگاه رویکردی تاریخی و موزه‌ای دارد و شامل جزئیات فنی قابل استفاده نیست.", label: "شناور تاریخی — نمای", modelUrl: "", interiorUrl: "" }
+      texan: { family:"aircraft",title:"North American T-6 Texan",subtitle:"هواگرد آموزشی · بازسازی شماتیک موزه‌ای",country:"ایالات متحده",maker:"North American Aviation",era:"نخستین پرواز: ۱۹۳۵ · خدمت از ۱۹۳۷",use:"آموزش پیشرفتهٔ خلبانی",copy:"هواگرد آموزشی تک‌موتوره‌ای که در دههٔ ۱۹۳۰ برای آماده‌سازی خلبانان طراحی شد و با نام‌های گوناگون در چند کشور به کار رفت. طراحی دوباله‌ـ‌بال‌پایین و کابین دوم، نیاز آموزشی آن دوره را بازتاب می‌دهد. مدل حاضر بازسازی شماتیک است، نه نمونهٔ دقیق ابعادی.",label:"T-6 Texan — نمای",modelUrl:"",interiorUrl:"",source:"https://www.nationalmuseum.af.mil/"},
+      spitfire: { family:"aircraft",title:"Supermarine Spitfire",subtitle:"هواگرد تاریخی · مجموعهٔ میراث هوانوردی",country:"بریتانیا",maker:"Supermarine Aviation Works",era:"نخستین پرواز: ۱۹۳۶ · خدمت از ۱۹۳۸",use:"هواگرد شکاری تاریخی",copy:"طرح بال بیضوی و بدنهٔ باریک اسپیت‌فایر از شناخته‌شده‌ترین نمادهای هوانوردی بریتانیا در جنگ جهانی دوم است. این خانواده در گونه‌های متعددی توسعه یافت و پس از جنگ نیز در نقش‌های گوناگون ادامهٔ خدمت داد. نمایش سه‌بعدی حاضر شماتیک و آموزشی است.",label:"Spitfire — نمای",modelUrl:"",interiorUrl:"",source:"https://www.rafmuseum.org.uk/"},
+      sherman: { family:"vehicle",title:"M4 Sherman",subtitle:"خودروی زرهی تاریخی · بازسازی شماتیک",country:"ایالات متحده",maker:"تولیدکنندگان صنعتی متعدد تحت برنامهٔ آمریکا",era:"تولید از ۱۹۴۲ · خدمت گسترده در جنگ جهانی دوم",use:"خودروی زرهی متوسط تاریخی",copy:"M4 Sherman در چارچوب برنامهٔ تولید انبوه متفقین ساخته شد و به‌سبب تولیدپذیری و نگهداری نسبتاً آسان در جبهه‌های گوناگون حضور یافت. گونه‌های متفاوت آن در کشورهای مختلف به کار گرفته شد. این ماکت تنها نمایی کلی و غیرعملیاتی از شکل بیرونی و فضای عمومی را نمایش می‌دهد.",label:"M4 Sherman — نمای",modelUrl:"",interiorUrl:"",source:"https://www.nationalww2museum.org/"},
+      t34: { family:"vehicle",title:"T-34",subtitle:"خودروی زرهی تاریخی · بازسازی شماتیک",country:"اتحاد جماهیر شوروی",maker:"کارخانه‌های شوروی؛ طراحی‌شده در خارکیف",era:"ورود به خدمت: ۱۹۴۰",use:"خودروی زرهی متوسط تاریخی",copy:"T-34 در آستانهٔ جنگ جهانی دوم در اتحاد شوروی توسعه یافت. ترکیب زره شیب‌دار، تحرک و امکان تولید در مقیاس بالا بر طراحی تانک‌های پس از آن اثر گذاشت. این مدخل به تاریخ طراحی عمومی می‌پردازد و هیچ راهنمای عملیاتی یا جزئیات کاربردی ارائه نمی‌کند.",label:"T-34 — نمای",modelUrl:"",interiorUrl:"",source:"https://www.tankmuseum.org/"},
+      liberty: { family:"ship",title:"Liberty ship",subtitle:"کشتی باری تاریخی · بازسازی شماتیک",country:"ایالات متحده",maker:"کشتی‌سازی‌های آمریکایی متعدد",era:"برنامهٔ ساخت از ۱۹۴۱",use:"حمل بار و پشتیبانی ترابری دریایی",copy:"کشتی‌های Liberty بخشی از برنامهٔ اضطراری ساخت کشتی تجاری در جنگ جهانی دوم بودند. طراحی ساده‌شده و روش‌های تولید صنعتی امکان ساخت شمار زیادی شناور باری را فراهم کرد؛ بسیاری از آن‌ها پس از جنگ نیز در خدمات غیرنظامی ماندند. مدل، فرم کلی شناور و فضاهای عمومی را به‌شکل شماتیک نشان می‌دهد.",label:"Liberty ship — نمای",modelUrl:"",interiorUrl:"",source:"https://www.nps.gov/"},
+      victory: { family:"ship",title:"HMS Victory",subtitle:"کشتی بادبانی تاریخی · میراث دریایی بریتانیا",country:"بریتانیا",maker:"Royal Navy Dockyard, Chatham",era:"به‌آب‌اندازی: ۱۷۶۵ · نبرد ترافالگار: ۱۸۰۵",use:"کشتی خطی نیروی دریایی سلطنتی",copy:"HMS Victory کشتی خطی چوبی متعلق به سدهٔ هجدهم است که امروز در پورتسموث نگهداری می‌شود. شهرت تاریخی آن با نبرد ترافالگار پیوند دارد و اکنون به‌عنوان کشتی موزه‌ای، نمونه‌ای از تاریخ دریانوردی و میراث نگهداری شناورهاست. این بازسازی ساده، معماری کلی را نمایش می‌دهد.",label:"HMS Victory — نمای",modelUrl:"",interiorUrl:"",source:"https://www.nmrn.org.uk/"},
     };
-    let currentModel = "aircraft";
+    let currentModel = "texan";
     let interior = false;
     let dragState = null, zoom = 1.15, rotationY = -.92, rotationX = .22, rotationVelocityY = 0, rotationVelocityX = 0, autoRotate = !matchMedia("(prefers-reduced-motion: reduce)").matches, modelReveal = 1, fallbackDraw = null, modelGeometry = null;
     const canvas = document.getElementById("model-canvas");
@@ -839,8 +1209,12 @@
         ? "نمای داخلی شماتیک برای درک فضایی کلی و آرایش عمومی فضای سرنشینان. جزئیات کنترل، عملکرد و سامانه‌های عملیاتی عمداً حذف شده‌اند."
         : data.copy;
       document.getElementById("spec-country").textContent = data.country;
+      document.getElementById("spec-maker").textContent = data.maker;
       document.getElementById("spec-era").textContent = data.era;
       document.getElementById("spec-use").textContent = data.use;
+      const sourceLink=document.getElementById("exhibit-source");
+      sourceLink.href=data.source;
+      sourceLink.setAttribute("aria-label",`منبع تکمیلی دربارهٔ ${data.title}`);
       document.getElementById("viewer-title").textContent = `${data.label} ${interior ? "داخلی" : "بیرونی"}`;
       document.getElementById("view-toggle").textContent = interior ? "نمای بیرونی" : "نمای داخلی";
       document.querySelector(".hotspot.one").hidden = !interior;
@@ -960,7 +1334,8 @@
     function buildExhibit() {
       if (!three || !scene) return;
       if (exhibitGroup) scene.remove(exhibitGroup);
-      exhibitGroup = currentModel === "aircraft" ? buildAircraft() : currentModel === "vehicle" ? buildVehicle() : buildShip();
+      const family=exhibitData[currentModel].family;
+      exhibitGroup = family === "aircraft" ? buildAircraft() : family === "vehicle" ? buildVehicle() : buildShip();
       exhibitGroup.rotation.set(rotationX, rotationY, 0);
       exhibitGroup.scale.setScalar(zoom);
       scene.add(exhibitGroup);
@@ -1182,8 +1557,9 @@
         for(let z=-1.62;z<=1.62;z+=.42) box(0,.57,z,1.46,.035,.035,"#c1b180");
         box(0,.78,0,1.42,.05,3.6,"#57635b");
       }
-      if(currentModel==="aircraft") interior?addAircraftInterior():addAirplane();
-      else if(currentModel==="vehicle") interior?addVehicleInterior():addVehicle();
+      const family=exhibitData[currentModel].family;
+      if(family==="aircraft") interior?addAircraftInterior():addAirplane();
+      else if(family==="vehicle") interior?addVehicleInterior():addVehicle();
       else interior?addShipInterior():addShip();
       return {positions:new Float32Array(positions),colors:new Float32Array(colors),normals:new Float32Array(normals)};
     }
