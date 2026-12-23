@@ -132,6 +132,29 @@
     .filter-search input { border: 0; outline: 0; background: transparent; color: var(--ink); min-width: 0; width: 100%; font-size: 10px; }
     .filter-bar select { min-width: 115px; height: 38px; padding: 0 11px; border: 1px solid var(--line); background: #17242c; color: #bec7c3; border-radius: 9px; font-size: 10px; }
     .filter-result { color: var(--dim); font-size: 10px; white-space: nowrap; }
+    .atlas-explorer { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr); gap:22px; margin:4px 0 29px; padding:16px; border:1px solid rgba(211,178,110,.16); border-radius:15px; background:radial-gradient(ellipse at 30% 50%,rgba(59,95,96,.18),transparent 52%),#14212a; overflow:hidden; }
+    .atlas-map { min-height:300px; position:relative; overflow:hidden; display:grid; place-items:center; border-radius:11px; background:radial-gradient(ellipse at center,rgba(100,136,127,.13),transparent 68%); }
+    .atlas-map svg { width:min(100%,460px); height:auto; overflow:visible; filter:drop-shadow(0 18px 22px rgba(0,0,0,.26)); }
+    .atlas-map .map-land { animation:mapDrift 22s ease-in-out infinite alternate; transform-origin:250px 230px; }
+    .map-marker { position:absolute; z-index:2; width:12px; height:12px; border-radius:50%; border:2px solid #e6ca82; background:#d3b26e; box-shadow:0 0 0 4px rgba(211,178,110,.16),0 0 17px rgba(211,178,110,.72); cursor:pointer; transition:transform .2s,box-shadow .2s; }
+    .map-marker::after { content:attr(aria-label); position:absolute; top:-23px; right:50%; transform:translateX(50%); white-space:nowrap; padding:2px 6px; border-radius:4px; background:rgba(13,23,29,.82); color:#d5dfd8; font:8px "Vazirmatn",sans-serif; opacity:0; transition:opacity .2s; }
+    .map-marker:hover,.map-marker:focus-visible { transform:scale(1.3); }
+    .map-marker:hover::after,.map-marker:focus-visible::after { opacity:1; }
+    .map-marker.eu { left:58%; top:34%; }
+    .map-marker.asia { left:65%; top:39%; }
+    .map-marker.south { left:46%; top:68%; }
+    .map-marker.global { left:51%; top:50%; }
+    .atlas-caption { position:absolute; inset:auto 12px 9px; display:flex; justify-content:space-between; color:#7f918b; font-size:8px; pointer-events:none; }
+    .atlas-side { display:flex; flex-direction:column; justify-content:center; padding:12px 16px 12px 9px; border-inline-start:1px solid var(--line); }
+    .atlas-side .eyebrow { font-size:8px; }
+    .atlas-side h3 { font-size:17px; margin:12px 0 4px; }
+    .atlas-side p { color:#91a09c; font-size:9px; line-height:2; margin:0 0 14px; }
+    .atlas-regions { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+    .atlas-region { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 9px; border:1px solid var(--line); border-radius:7px; background:rgba(26,41,49,.68); color:#b5c1bb; font-size:9px; text-align:right; cursor:pointer; transition:.2s; }
+    .atlas-region:hover,.atlas-region.active { border-color:rgba(211,178,110,.46); color:#e4c77f; background:var(--gold-soft); }
+    .atlas-region small { color:#7b8b85; font-size:8px; }
+    .atlas-source { margin-top:12px; color:#6f817d; font-size:8px; }
+    @keyframes mapDrift { from { transform:translateX(-4px) scale(1); } to { transform:translateX(4px) scale(1.025); } }
     .entries-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
     .entry-card { overflow: hidden; border: 1px solid var(--line); background: #17242c; border-radius: 13px; transition: transform .22s, border-color .22s; }
     .entry-card:hover { transform: translateY(-3px); border-color: rgba(211,178,110,.38); }
@@ -162,9 +185,11 @@
     .lab-tools { display: flex; align-items: center; gap: 8px; }
     .lab-tools select, .lab-tools button { background: #1a2931; color: #bec7c3; border: 1px solid var(--line); border-radius: 7px; height: 31px; padding: 0 10px; font-size: 9px; cursor: pointer; }
     .lab-body { display: grid; grid-template-columns: 1fr 310px; min-height: 410px; }
-    .viewer { min-width: 0; position: relative; background: radial-gradient(ellipse at 52% 47%, #283c42, #14242c 62%, #101a22); overflow: hidden; }
+    .viewer { min-width: 0; position: relative; background: radial-gradient(ellipse at 50% 77%, rgba(198,166,105,.14), transparent 34%), radial-gradient(ellipse at 52% 43%, #30464b, #14242c 62%, #101a22); overflow: hidden; }
+    .viewer::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.34; background:linear-gradient(transparent 74%,rgba(211,178,110,.14) 74.2%,transparent 74.5%),linear-gradient(90deg,transparent 49.8%,rgba(211,178,110,.12) 50%,transparent 50.2%); mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%); }
     .viewer.grid-bg { background-image: linear-gradient(rgba(165,188,172,.055) 1px, transparent 1px), linear-gradient(90deg, rgba(165,188,172,.055) 1px, transparent 1px), radial-gradient(ellipse at 52% 47%, #283c42, #14242c 62%, #101a22); background-size: 34px 34px,34px 34px,auto; }
-    #model-canvas { display: block; width: 100%; height: 410px; touch-action: none; }
+    #model-canvas { display: block; width: 100%; height: 410px; touch-action: none; filter:drop-shadow(0 20px 22px rgba(0,0,0,.24)); outline:none; }
+    #model-canvas:focus-visible { outline:1px solid rgba(211,178,110,.48); outline-offset:-8px; }
     .viewer-caption { position: absolute; inset: auto 17px 14px; display: flex; justify-content: space-between; align-items: end; pointer-events: none; }
     .viewer-caption strong { display: block; font-size: 11px; font-weight: 500; }
     .viewer-caption span { color: #95a29f; font-size: 9px; }
@@ -190,6 +215,11 @@
     .lab-disclaimer { margin-top: 14px; padding: 9px 10px; border-radius: 7px; border: 1px solid rgba(132,170,161,.2); background: rgba(132,170,161,.07); color: #9eb4ab; font-size: 8px; line-height: 1.8; }
     .hotspot-toast { position: absolute; inset: 14px 14px auto auto; z-index: 4; max-width: 220px; background: rgba(15,24,30,.94); border: 1px solid rgba(211,178,110,.35); color: #d7dfd8; border-radius: 8px; padding: 9px 12px; font-size: 9px; opacity: 0; transform: translateY(-5px); transition: .2s; pointer-events: none; }
     .hotspot-toast.show { opacity: 1; transform: translateY(0); }
+    .viewer-control { position:absolute; z-index:4; inset:14px auto auto 14px; display:flex; gap:6px; }
+    .viewer-control button { border:1px solid rgba(220,215,185,.2); background:rgba(14,24,29,.7); color:#c8d1c9; border-radius:7px; padding:5px 8px; font-size:8px; cursor:pointer; backdrop-filter:blur(8px); }
+    .viewer-control button:hover,.viewer-control button[aria-pressed="true"] { border-color:rgba(211,178,110,.58); color:#e7ca84; }
+    .model-loading { position:absolute; inset:0; display:none; place-items:center; background:rgba(14,23,29,.55); color:#dfc783; font-size:10px; z-index:3; backdrop-filter:blur(2px); }
+    .model-loading.show { display:grid; }
     .lab-footer { border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 17px; color: #7b8a88; font-size: 8px; }
     .lab-footer a { color: var(--gold); font-size: 9px; }
     .latest-section { background: #131f27; border-block: 1px solid var(--line); }
@@ -234,6 +264,7 @@
       .entries-grid { grid-template-columns: repeat(2, 1fr); }
       .lab-body { grid-template-columns: 1fr 270px; }
       .lab-info { padding: 17px 14px; }
+      .atlas-explorer { grid-template-columns:1fr .8fr; gap:10px; }
     }
     @media (max-width: 650px) {
       .wrap { width: calc(100% - 32px); }
@@ -267,6 +298,10 @@
       .filter-search { min-width: 100%; }
       .filter-bar select { flex: 1; min-width: 0; }
       .filter-result { width: 100%; }
+      .atlas-explorer { grid-template-columns:1fr; padding:10px; gap:4px; }
+      .atlas-map { min-height:285px; }
+      .atlas-side { border-inline-start:0; border-top:1px solid var(--line); padding:16px 8px 8px; }
+      .atlas-regions { grid-template-columns:1fr 1fr; }
       .lab-section { padding-block: 57px; }
       .lab-toolbar { align-items: start; flex-direction: column; }
       .lab-tools { width: 100%; }
@@ -351,6 +386,55 @@
           <div><div class="section-kicker">اطلس دانشنامه</div><h2>مدخل‌های منتخب</h2><p class="section-desc">نگاهی مستند به موضوعات پرخوانندهٔ این هفته.</p></div>
           <a class="text-link" href="#atlas" id="clear-filters">پاک‌کردن فیلترها <span aria-hidden="true">↻</span></a>
         </div>
+        <div class="atlas-explorer">
+          <div class="atlas-map" aria-label="نقشهٔ موضوعی شماتیک؛ برای فیلتر منطقه نشانگرها را انتخاب کنید">
+            <svg viewBox="0 0 500 460" role="img" aria-labelledby="map-title map-desc">
+              <title id="map-title">اطلس تعاملی مرصاد</title><desc id="map-desc">نمای شماتیک قاره‌های جهان با نقاط قابل انتخاب برای فیلتر مدخل‌ها بر اساس منطقه.</desc>
+              <defs>
+                <radialGradient id="ocean" cx="42%" cy="36%"><stop stop-color="#23434a"/><stop offset=".72" stop-color="#142d37"/><stop offset="1" stop-color="#101c25"/></radialGradient>
+                <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8ad89"/><stop offset=".48" stop-color="#748d7e"/><stop offset="1" stop-color="#496962"/></linearGradient>
+                <radialGradient id="shine"><stop stop-color="#e2c47a" stop-opacity=".16"/><stop offset="1" stop-color="#e2c47a" stop-opacity="0"/></radialGradient>
+                <clipPath id="globe-clip"><circle cx="250" cy="230" r="194"/></clipPath>
+              </defs>
+              <circle cx="250" cy="230" r="204" fill="none" stroke="#d3b26e" stroke-opacity=".16"/>
+              <circle cx="250" cy="230" r="194" fill="url(#ocean)" stroke="#d3b26e" stroke-opacity=".5" stroke-width="1.2"/>
+              <g clip-path="url(#globe-clip)">
+                <ellipse cx="250" cy="230" rx="190" ry="64" fill="none" stroke="#9bb5a7" stroke-opacity=".17"/>
+                <ellipse cx="250" cy="230" rx="190" ry="126" fill="none" stroke="#9bb5a7" stroke-opacity=".13"/>
+                <ellipse cx="250" cy="230" rx="63" ry="190" fill="none" stroke="#9bb5a7" stroke-opacity=".16"/>
+                <ellipse cx="250" cy="230" rx="128" ry="190" fill="none" stroke="#9bb5a7" stroke-opacity=".13"/>
+                <path d="M56 230h388M250 36v388" stroke="#9bb5a7" stroke-opacity=".12"/>
+                <g class="map-land" fill="url(#land)" stroke="#d7c78e" stroke-opacity=".48" stroke-width="1.1" stroke-linejoin="round">
+                  <path d="m88 115 16-21 25-8 12-17 26 6 10 14 29 3 12 13-7 12 16 15-10 15-22 4-7 18-21 4-10 16-13-5-7 13-19-7-8-22-17-10 5-18-14-10 8-15-13-10 9-9-17-1Z"/>
+                  <path d="m178 201 17 10 12 18-2 23 14 16-8 26-10 12 2 22-13 25-8 26-13 10-7-22-7-13 4-22-10-19 8-19-8-18 10-17-5-20 10-16-3-22Z"/>
+                  <path d="m209 91 19-16 21 5 10 18-12 17-22-2-11-10-17 4-11-8Z"/>
+                  <path d="m259 125 15-13 18 2 10 12-8 13-18 2-14-5Z"/>
+                  <path d="m265 145 22-9 24 11 14 21-4 23-14 17-9 23-12 22-18-7-10-19-18-16 5-20-10-18 11-13-5-12Z"/>
+                  <path d="m294 108 19-16 34 4 22 13 32-1 27 16 13 17-15 12-26-5-13 15-20-8-18 11-14-14-25 3-14-14-21 4-10-15 16-9-9-13Z"/>
+                  <path d="m371 236 23-10 25 7 15 16-8 17-22 8-20-10-17-1-8-14Z"/>
+                  <path d="m142 63 17-8 16 9-3 15-14 5-13-7Z"/>
+                  <path d="m56 215 10-4 7 7-8 8-9-3Z"/>
+                </g>
+                <ellipse cx="254" cy="240" rx="155" ry="135" fill="url(#shine)"/>
+                <path d="M85 285c88-100 210-115 322-29" fill="none" stroke="#e1c47d" stroke-opacity=".4" stroke-width="1" stroke-dasharray="3 7"/>
+                <circle cx="185" cy="205" r="2" fill="#f3d993"/><circle cx="318" cy="174" r="2" fill="#f3d993"/>
+              </g>
+              <circle cx="250" cy="230" r="194" fill="none" stroke="url(#shine)" stroke-width="12"/>
+            </svg>
+            <button class="map-marker eu" type="button" data-map-region="اروپا" aria-label="فیلتر اروپا"></button>
+            <button class="map-marker asia" type="button" data-map-region="آسیا و اقیانوسیه" aria-label="فیلتر آسیا و اقیانوسیه"></button>
+            <button class="map-marker south" type="button" data-map-region="آمریکای جنوبی" aria-label="فیلتر آمریکای جنوبی"></button>
+            <button class="map-marker global" type="button" data-map-region="جهانی" aria-label="فیلتر مدخل‌های جهانی"></button>
+            <div class="atlas-caption"><span>اطلس مرصاد · نمای موضوعی</span><span>نقشهٔ شماتیک</span></div>
+          </div>
+          <div class="atlas-side">
+            <div class="eyebrow">کاوش بر پایهٔ جغرافیا</div>
+            <h3>جهان، در یک نگاه</h3>
+            <p>منطقه‌ای را انتخاب کنید تا مدخل‌های مرتبط در اطلس نمایان شوند. نمایش نقشه شماتیک است و مرزهای سیاسی را نشان نمی‌دهد.</p>
+            <div class="atlas-regions" id="atlas-regions"></div>
+            <div class="atlas-source">نشانگرها مسیر کاوش محتوایی هستند؛ نه نمایش داده‌های عملیاتی.</div>
+          </div>
+        </div>
         <div class="filter-bar" aria-label="فیلتر مدخل‌ها">
           <label class="filter-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.5"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.5"/></svg><input id="filter-search" type="search" placeholder="جست‌وجوی عنوان یا کلیدواژه..." aria-label="جست‌وجوی مدخل‌ها"></label>
           <select id="country-filter" aria-label="فیلتر بر اساس کشور"><option value="">همهٔ کشورها</option></select>
@@ -379,6 +463,8 @@
           <div class="lab-body">
             <div class="viewer" id="viewer">
               <canvas id="model-canvas" aria-label="مدل سه‌بعدی قابل چرخش؛ برای چرخاندن بکشید و برای بزرگ‌نمایی اسکرول کنید"></canvas>
+              <div class="viewer-control"><button id="reset-camera" type="button" aria-label="بازنشانی زاویهٔ دید">بازنشانی زاویه</button><button id="auto-rotate" type="button" aria-pressed="true">چرخش خودکار</button></div>
+              <div class="model-loading" id="model-loading" role="status">در حال آماده‌سازی نمایشگاه…</div>
               <button class="hotspot one" type="button" data-hotspot="cockpit" aria-label="اطلاعات درباره فضای سرنشین">i</button>
               <button class="hotspot two" type="button" data-hotspot="structure" aria-label="اطلاعات درباره ساختار عمومی">i</button>
               <div class="hotspot-toast" id="hotspot-toast" role="status"></div>
@@ -500,6 +586,35 @@
     fillOptions(countryFilter, records.map(item => item.country));
     fillOptions(regionFilter, records.map(item => item.region));
     fillOptions(typeFilter, records.map(item => item.category));
+    const atlasRegions = document.getElementById("atlas-regions");
+    const regionsByCount = [...new Set(records.map(item => item.region))]
+      .map(region => ({region,count:records.filter(item=>item.region===region).length}))
+      .sort((a,b)=>a.region.localeCompare(b.region,"fa"));
+    function renderRegionButtons() {
+      atlasRegions.replaceChildren();
+      const allButton=document.createElement("button");
+      allButton.type="button"; allButton.className=`atlas-region${regionFilter.value?"":" active"}`;
+      const allLabel=document.createElement("span"); allLabel.textContent="همهٔ مناطق";
+      const allCount=document.createElement("small"); allCount.textContent=records.length.toLocaleString("fa");
+      allButton.append(allLabel,allCount);
+      allButton.addEventListener("click",()=>{regionFilter.value="";renderEntries();document.getElementById("entries-grid").scrollIntoView({behavior:"smooth",block:"start"});});
+      atlasRegions.append(allButton);
+      regionsByCount.forEach(({region,count})=>{
+        const button=document.createElement("button");
+        button.type="button"; button.className=`atlas-region${regionFilter.value===region?" active":""}`;
+        const label=document.createElement("span"); label.textContent=region;
+        const total=document.createElement("small"); total.textContent=count.toLocaleString("fa");
+        button.append(label,total);
+        button.addEventListener("click",()=>{regionFilter.value=region;filterSearch.value="";countryFilter.value="";typeFilter.value="";activeFavorites=false;renderEntries();document.getElementById("entries-grid").scrollIntoView({behavior:"smooth",block:"start"});});
+        atlasRegions.append(button);
+      });
+    }
+    document.querySelectorAll(".map-marker").forEach(marker=>marker.addEventListener("click",()=>{
+      const value=marker.dataset.mapRegion;
+      regionFilter.value=[...regionFilter.options].some(option=>option.value===value)?value:"";
+      filterSearch.value="";countryFilter.value="";typeFilter.value="";activeFavorites=false;
+      renderEntries();document.getElementById("entries-grid").scrollIntoView({behavior:"smooth",block:"start"});
+    }));
     function makePoster(item) {
       const palette = item.category === "کشورها" ? ["#53695f", "#d0b779"] :
         item.category === "سازمان‌ها" ? ["#52656b", "#c5b172"] :
@@ -590,6 +705,8 @@
         filtered.forEach(item => entriesGrid.append(makeEntryCard(item)));
       }
       resultCount.textContent = `${filtered.length.toLocaleString("fa")} مدخل`;
+      renderRegionButtons();
+      document.querySelectorAll(".map-marker").forEach(marker=>marker.setAttribute("aria-pressed",String(regionFilter.value===marker.dataset.mapRegion)));
     }
     function openEntry(item) {
       document.getElementById("modal-title").textContent = item.title;
@@ -706,8 +823,12 @@
     };
     let currentModel = "aircraft";
     let interior = false;
-    let dragState = null, zoom = 1, rotationY = -.35, rotationX = .18, fallbackDraw = null, modelGeometry = null;
+    let dragState = null, zoom = 1.15, rotationY = -.92, rotationX = .22, rotationVelocityY = 0, rotationVelocityX = 0, autoRotate = !matchMedia("(prefers-reduced-motion: reduce)").matches, modelReveal = 1, fallbackDraw = null, modelGeometry = null;
     const canvas = document.getElementById("model-canvas");
+    canvas.tabIndex = 0;
+    const rotateButton=document.getElementById("auto-rotate");
+    rotateButton.setAttribute("aria-pressed",String(autoRotate));
+    rotateButton.textContent=autoRotate?"چرخش خودکار":"چرخش دستی";
     const viewer = document.getElementById("viewer");
     const modelSelect = document.getElementById("model-select");
     function updateExhibitInfo() {
@@ -728,6 +849,27 @@
       if (fallbackDraw) fallbackDraw();
     }
     document.getElementById("view-toggle").addEventListener("click", () => { interior = !interior; updateExhibitInfo(); });
+    document.getElementById("reset-camera").addEventListener("click", () => {
+      rotationY=-.92; rotationX=.22; rotationVelocityY=0; rotationVelocityX=0; zoom=1.15;
+      if(fallbackDraw) fallbackDraw();
+    });
+    document.getElementById("auto-rotate").addEventListener("click", event => {
+      autoRotate=!autoRotate;
+      event.currentTarget.setAttribute("aria-pressed",String(autoRotate));
+      event.currentTarget.textContent=autoRotate?"چرخش خودکار":"چرخش دستی";
+    });
+    canvas.addEventListener("keydown",event=>{
+      const step=.12;
+      if(event.key==="ArrowLeft") rotationY-=step;
+      else if(event.key==="ArrowRight") rotationY+=step;
+      else if(event.key==="ArrowUp") rotationX=Math.max(-.9,rotationX-step);
+      else if(event.key==="ArrowDown") rotationX=Math.min(.9,rotationX+step);
+      else if(event.key==="+"||event.key==="=") zoom=Math.min(2.15,zoom+.1);
+      else if(event.key==="-") zoom=Math.max(.58,zoom-.1);
+      else return;
+      event.preventDefault();
+      if(fallbackDraw) fallbackDraw();
+    });
     document.getElementById("background-toggle").addEventListener("click", event => {
       viewer.classList.toggle("grid-bg");
       event.currentTarget.textContent = viewer.classList.contains("grid-bg") ? "پس‌زمینهٔ ساده" : "پس‌زمینهٔ شبکه";
@@ -831,8 +973,10 @@
       });
       canvas.addEventListener("pointermove", event => {
         if (!dragState || dragState.id !== event.pointerId) return;
-        rotationY += (event.clientX - dragState.x) * .009;
-        rotationX = Math.max(-.9, Math.min(.9, rotationX + (event.clientY - dragState.y) * .007));
+        rotationVelocityY = (event.clientX - dragState.x) * .009;
+        rotationVelocityX = (event.clientY - dragState.y) * .007;
+        rotationY += rotationVelocityY;
+        rotationX = Math.max(-.9, Math.min(.9, rotationX + rotationVelocityX));
         dragState.x = event.clientX; dragState.y = event.clientY;
         if (fallbackDraw) fallbackDraw();
       });
@@ -840,34 +984,39 @@
       canvas.addEventListener("pointercancel", () => { dragState = null; });
       canvas.addEventListener("wheel", event => {
         event.preventDefault();
-        zoom = Math.max(.65, Math.min(1.65, zoom - event.deltaY * .0007));
+        zoom = Math.max(.58, Math.min(2.15, zoom - event.deltaY * .0008));
         if (fallbackDraw) fallbackDraw();
       }, { passive: false });
     }
     function buildVertices() {
-      const positions = [], colors = [];
-      const colorParts = (hex, shade) => {
-        const n = parseInt(hex.slice(1), 16);
-        return [((n >> 16) & 255) / 255 * shade, ((n >> 8) & 255) / 255 * shade, (n & 255) / 255 * shade];
-      };
-      function triangle(a, b, c, color, shade = 1) {
-        const rgb = colorParts(color, shade);
-        [a,b,c].forEach(point => { positions.push(...point); colors.push(...rgb); });
+      const positions = [], colors = [], normals = [];
+      const rgb = hex => { const n=parseInt(hex.slice(1),16); return [((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255]; };
+      function triangle(a,b,c,color) {
+        const ab=[b[0]-a[0],b[1]-a[1],b[2]-a[2]], ac=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
+        let normal=[ab[1]*ac[2]-ab[2]*ac[1],ab[2]*ac[0]-ab[0]*ac[2],ab[0]*ac[1]-ab[1]*ac[0]];
+        const length=Math.hypot(...normal)||1; normal=normal.map(v=>v/length);
+        const base=rgb(color);
+        [a,b,c].forEach(point=>{ positions.push(...point); colors.push(...base); normals.push(...normal); });
       }
+      function quad(a,b,c,d,color) { triangle(a,b,c,color); triangle(a,c,d,color); }
       function box(x,y,z,w,h,d,color) {
         const x0=x-w/2,x1=x+w/2,y0=y-h/2,y1=y+h/2,z0=z-d/2,z1=z+d/2;
-        const faces=[
-          [[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1],1.12],
-          [[x0,y0,z1],[x1,y0,z1],[x1,y0,z0],[x0,y0,z0],.57],
-          [[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],.91],
-          [[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],.73],
-          [[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],.8],
-          [[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],.98]
-        ];
-        faces.forEach(([a,b,c,d,shade]) => { triangle(a,b,c,color,shade); triangle(a,c,d,color,shade); });
+        quad([x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1],color);
+        quad([x0,y0,z1],[x1,y0,z1],[x1,y0,z0],[x0,y0,z0],color);
+        quad([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],color);
+        quad([x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],color);
+        quad([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],color);
+        quad([x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],color);
       }
-      function cylinder(x,y,z,radius,length,color,axis="z",segments=18,taper=1) {
-        for (let i=0;i<segments;i++) {
+      function ellipsoid(x,y,z,rx,ry,rz,color,segments=24,rings=12) {
+        const point=(u,v)=>[x+rx*Math.sin(v)*Math.cos(u),y+ry*Math.cos(v),z+rz*Math.sin(v)*Math.sin(u)];
+        for(let r=0;r<rings;r++) for(let s=0;s<segments;s++) {
+          const u=s/segments*Math.PI*2,u2=(s+1)/segments*Math.PI*2,v=r/rings*Math.PI,v2=(r+1)/rings*Math.PI;
+          quad(point(u,v),point(u,v2),point(u2,v2),point(u2,v),color);
+        }
+      }
+      function cylinder(x,y,z,radius,length,color,axis="z",segments=20,taper=1) {
+        for(let i=0;i<segments;i++) {
           const a=i/segments*Math.PI*2,b=(i+1)/segments*Math.PI*2;
           const point=(angle,r,side)=>{
             const along=side*length/2;
@@ -875,50 +1024,168 @@
             if(axis==="y") return [x+Math.cos(angle)*r,y+along,z+Math.sin(angle)*r];
             return [x+Math.cos(angle)*r,y+Math.sin(angle)*r,z+along];
           };
-          const p1=point(a,radius, -1),p2=point(b,radius,-1),p3=point(b,radius*taper,1),p4=point(a,radius*taper,1);
-          const shade=.68+(i%4)*.045;
-          triangle(p1,p2,p3,color,shade); triangle(p1,p3,p4,color,shade);
-          triangle([x,y,z-length/2],p2,p1,color,.53);
-          triangle([x,y,z+length/2],p4,p3,color,1.08);
+          quad(point(a,radius,-1),point(a,radius*taper,1),point(b,radius*taper,1),point(b,radius,-1),color);
+          if(axis==="y") {
+            triangle([x,y-length/2,z],point(b,radius,-1),point(a,radius,-1),color);
+            triangle([x,y+length/2,z],point(a,radius*taper,1),point(b,radius*taper,1),color);
+          } else if(axis==="x") {
+            triangle([x-length/2,y,z],point(a,radius,-1),point(b,radius,-1),color);
+            triangle([x+length/2,y,z],point(b,radius*taper,1),point(a,radius*taper,1),color);
+          } else {
+            triangle([x,y,z-length/2],point(b,radius,-1),point(a,radius,-1),color);
+            triangle([x,y,z+length/2],point(a,radius*taper,1),point(b,radius*taper,1),color);
+          }
         }
       }
-      if (currentModel === "aircraft" && !interior) {
-        cylinder(0,0,0,.24,3.55,"#a5a58e","z",24, .76);
-        cylinder(0,0,1.96,.23,.7,"#c8b881","z",24,0);
-        box(0,-.03,.04,3.9,.13,.86,"#939c89");
-        box(0,.1,-1.34,1.72,.1,.56,"#919982");
-        box(0,.43,-1.42,.13,.75,.43,"#b3a776");
-        box(0,.1,1.25,1.12,.08,.44,"#a59b70");
-      } else if (currentModel === "aircraft") {
-        box(0,-.2,0,1.38,.2,2.4,"#596a68");
-        box(0,.14,-.78,1.1,.68,.25,"#435453");
-        box(0,.14,.78,1.1,.68,.25,"#435453");
-        [-.4,.4].forEach(x=>{box(x,-.01,-.05,.34,.12,.43,"#87958a");box(x,-.12,.2,.34,.08,.28,"#5b716b");});
-        box(0,-.34,0,1.25,.04,1.85,"#34454a");
-      } else if (currentModel === "vehicle" && !interior) {
-        box(0,.1,0,2.45,.68,3.35,"#8d987d");
-        box(0,.79,-.2,1.85,.85,1.6,"#a6a17f");
-        box(0,1.3,-.17,1.9,.16,1.05,"#647771");
-        [-1,1].forEach(x=>[-1.02,1.02].forEach(z=>cylinder(x*1.12,-.15,z,.42,.25,"#343d3b","x",20,1)));
-      } else if (currentModel === "vehicle") {
-        box(0,-.4,0,2.4,.16,3,"#53635d");
-        box(0,.44,0,2.25,.18,2.7,"#63736a");
-        [-.65,.65].forEach(x=>[-.62,.45].forEach(z=>{box(x,-.01,z,.46,.48,.42,"#9d926e");box(x,-.12,z+.18,.4,.08,.26,"#5b716b");}));
-      } else if (currentModel === "ship" && !interior) {
-        box(0,-.22,0,1.6,.48,3.7,"#737f78");
-        box(0,.15,-.12,1.96,.34,2.65,"#8e9277");
-        box(0,.55,-.34,1.15,.42,.92,"#b3a778");
-        box(0,.79,-.34,.9,.08,.72,"#4f6664");
-        cylinder(0,1.08,.72,.07,1.05,"#b9aa7e","y",12);
-      } else {
-        box(0,-.38,0,2.1,.15,3.45,"#53645f");
-        box(-.98,.16,0,.15,1.05,3.3,"#817d66");
-        box(.98,.16,0,.15,1.05,3.3,"#817d66");
-        box(0,.15,-1.1,1.75,.12,.18,"#a99c74");
-        box(0,.15,.65,1.75,.12,.18,"#a99c74");
-        box(0,.68,0,1.7,.05,3.05,"#485953");
+      function loft(zStations,color,segments=28) {
+        for(let i=0;i<zStations.length-1;i++) {
+          const [z0,r0,y0]=zStations[i],[z1,r1,y1]=zStations[i+1];
+          for(let s=0;s<segments;s++) {
+            const a=s/segments*Math.PI*2,b=(s+1)/segments*Math.PI*2;
+            const p=(z,r,y,t)=>[Math.cos(t)*r,y+Math.sin(t)*r,z];
+            quad(p(z0,r0,y0,a),p(z1,r1,y1,a),p(z1,r1,y1,b),p(z0,r0,y0,b),color);
+          }
+        }
       }
-      return { positions: new Float32Array(positions), colors: new Float32Array(colors) };
+      function wing(points,thickness,color,edgeColor="#565f52") {
+        const top=points.map(([x,z])=>[x,thickness/2,z]), bottom=points.map(([x,z])=>[x,-thickness/2,z]);
+        for(let i=1;i<points.length-1;i++) {
+          triangle(top[0],top[i],top[i+1],color);
+          triangle(bottom[0],bottom[i+1],bottom[i],edgeColor);
+        }
+        for(let i=0;i<points.length;i++) {
+          const j=(i+1)%points.length;
+          quad(bottom[i],bottom[j],top[j],top[i],edgeColor);
+        }
+      }
+      function rib(x0,x1,y,z,color="#d4c38f") {
+        cylinder((x0+x1)/2,y,z,.012,Math.hypot(x1-x0,0),color,"x",6,1);
+      }
+      function addAirplane() {
+        loft([[-2.15,.04,0],[-1.8,.10,0],[-1.2,.17,0],[-.35,.24,0],[.65,.29,0],[1.35,.27,0],[1.8,.22,0],[2.12,.12,0],[2.25,.015,0]],"#b6aa80",28);
+        wing([[-.17,-.05],[-1.52,-.72],[-1.83,-.79],[-1.69,.06],[-1.44,.27],[1.34,.27],[1.67,.04],[1.76,-.77],[1.47,-.68],[.2,-.18]],.085,"#858f7a","#586354");
+        wing([[-.13,-1.42],[-.85,-1.78],[-.98,-1.8],[-.9,-1.24],[.79,-1.24],[.92,-1.8],[.8,-1.77],[.18,-1.42]],.065,"#798573","#505a50");
+        wing([[-.05,-1.69],[-.56,-2.05],[-.48,-1.45],[.49,-1.45],[.57,-2.05],[.06,-1.69]],.06,"#a59568","#565849");
+        ellipsoid(0,.205,.48,.215,.12,.52,"#83a8aa",24,10);
+        ellipsoid(0,.08,-.62,.18,.16,.28,"#4d645e",20,10);
+        cylinder(0,0,2.05,.075,.22,"#d4c38f","z",16);
+        for(let i=0;i<4;i++) {
+          const angle=i*Math.PI/2 + Math.PI/4;
+          const x=Math.cos(angle)*.34,y=Math.sin(angle)*.34;
+          const blade=ellipsoid(x,y,2.22,.075,.32,.025,"#d0c293",16,8);
+          void blade;
+        }
+        cylinder(0,0,2.24,.06,.12,"#424e49","z",16);
+        [-1,1].forEach(side=>{
+          cylinder(side*.37,-.28,.34,.04,.57,"#6b7265","y",10,1);
+          cylinder(side*.37,-.58,.34,.16,.11,"#313b3a","x",20,1);
+          cylinder(side*.37,-.58,.34,.095,.115,"#b4a779","x",16,1);
+          cylinder(side*.58,-.12,.18,.018,.48,"#646d62","x",8);
+        });
+        [-1,1].forEach(side=> {
+          const x=side*1.23;
+          for(let i=0;i<5;i++) rib(x,x+side*.08,-.012,-.3+i*.14,"#d4c38f");
+        });
+        ellipsoid(0,-.025,-1.47,.085,.38,.07,"#b6aa80",16,10);
+        box(0,-.012,-1.47,.018,.56,.035,"#d2c28d");
+      }
+      function addAircraftInterior() {
+        box(0,-.23,-.03,1.18,.13,2.8,"#686f5e");
+        box(0,-.15,-1.38,1.1,.12,.2,"#b1a474");
+        for(let side of [-1,1]) {
+          box(side*.55,.18,-.05,.08,.63,2.5,"#5c6e67");
+          for(let z of [-1.04,-.35,.36,1.03]) {
+            box(side*.55,.42,z,.1,.24,.31,"#9bb2aa");
+            box(side*.54,.47,z,.12,.055,.34,"#c2b47f");
+          }
+          box(side*.43,-.02,-.04,.2,.19,.3,"#a18d63");
+          box(side*.43,.08,.05,.19,.13,.12,"#b7a577");
+        }
+        box(0,.53,.06,1.18,.07,2.48,"#4d5d58");
+        for(let z=-1.05;z<=1.05;z+=.42) {
+          box(0,.54,z,1.18,.055,.038,"#b5a777");
+        }
+        box(0,-.31,1.16,.22,.34,.13,"#889184");
+        box(0,-.14,1.24,.48,.08,.3,"#b8a879");
+        ellipsoid(0,.42,-.45,.38,.17,.22,"#83a8aa",20,10);
+      }
+      function addVehicle() {
+        loft([[-1.92,.1,-.04],[-1.68,.78,-.03],[-1.24,1.05,-.02],[.72,1.05,-.02],[1.32,.82,-.02],[1.8,.62,-.04],[1.94,.04,-.04]],"#7c8975",24);
+        box(0,.18,-.07,1.65,.34,1.88,"#9d9a79");
+        ellipsoid(0,.61,-.12,.92,.59,.88,"#9d9a79",26,14);
+        for(let side of [-1,1]) {
+          ellipsoid(side*.72,-.03,-.05,.33,.72,1.83,"#343e3b",22,12);
+          for(let z=-1.34;z<=1.4;z+=.47) {
+            cylinder(side*.79,-.03,z,.32,.23,"#8f937c","x",24,1);
+            cylinder(side*.92,-.03,z,.11,.24,"#454c43","x",16,1);
+          }
+          for(let z of [-.65,.56]) {
+            box(side*.57,.76,z,.15,.16,.48,"#4c615e");
+          }
+          for(let i=0;i<4;i++) {
+            cylinder(side*.54,.96,-.77+i*.45,.09,.028,"#d4c38f","x",12,1);
+          }
+          box(side*.92,.17,-1.35,.12,.18,.24,"#c3a86f");
+          box(side*.92,.17,1.42,.12,.18,.24,"#ba725c");
+        }
+        ellipsoid(0,1.15,-.13,.53,.09,.53,"#69776c",22,8);
+        box(0,1.25,-.13,.72,.05,.26,"#b4a779");
+      }
+      function addVehicleInterior() {
+        box(0,-.23,0,1.5,.1,2.82,"#596861");
+        box(0,.45,-.04,1.62,.1,2.85,"#6d796a");
+        for(let side of [-1,1]) {
+          box(side*.71,.1,0,.08,.62,2.65,"#8a886e");
+          for(let z=-1.12;z<=1.1;z+=.56) {
+            box(side*.58,.15,z,.3,.11,.34,"#b19e70");
+            box(side*.7,.27,z,.1,.42,.37,"#8a7a5d");
+          }
+          box(side*.43,.55,.42,.42,.08,.15,"#a8a17e");
+          for(let z=-1.12;z<=1.1;z+=.28) box(side*.65,.61,z,.08,.17,.045,"#c1b27e");
+        }
+        box(0,.72,0,1.28,.06,2.6,"#495852");
+      }
+      function addShip() {
+        const sections=[[-2.25,.04,.08],[-1.92,.38,.42],[-1.4,.66,.68],[-.7,.82,.84],[.45,.82,.84],[1.45,.65,.71],[2.12,.37,.45]];
+        for(let i=0;i<sections.length-1;i++) {
+          const [z0,w0,k0]=sections[i],[z1,w1,k1]=sections[i+1];
+          const ring=(z,w,k)=>[[-w,.14,z],[w,.14,z],[w*.83,-k,z],[-w*.83,-k,z]];
+          const a=ring(z0,w0,k0),b=ring(z1,w1,k1);
+          for(let j=0;j<4;j++) quad(a[j],a[(j+1)%4],b[(j+1)%4],b[j],j===2?"#68766f":"#8a8b72");
+        }
+        box(0,.24,-.05,1.52,.1,3.75,"#bdad7b");
+        box(0,.54,-.58,1.16,.52,1.12,"#8f9075");
+        box(0,.87,-.48,.9,.28,.7,"#64766f");
+        box(0,1.07,-.46,.65,.07,.48,"#bcae83");
+        for(let side of [-1,1]) {
+          for(let z=-1.5;z<=1.25;z+=.22) {
+            cylinder(side*(.76-Math.max(0,Math.abs(z)-.4)*.16),.16,z,.025,.02,"#dfc98d","x",8);
+          }
+          for(let z=-1.3;z<1.6;z+=.22) cylinder(side*.58,.43,z,.025,.01,"#c1d0c6","x",8);
+          for(let z=-1.65;z<=1.4;z+=.35) {
+            cylinder(side*.66,.32,z,.018,.08,"#d1c092","y",7);
+          }
+        }
+        for(let x of [-.3,0,.3]) cylinder(x,1.38,-.45,.018,.62,"#d4c38f","y",8);
+      }
+      function addShipInterior() {
+        box(0,-.25,0,1.62,.12,3.9,"#776f59");
+        for(let side of [-1,1]) {
+          box(side*.75,.04,0,.08,.78,3.8,"#8d886d");
+          for(let z=-1.55;z<=1.55;z+=.48) {
+            box(side*.68,.18,z,.12,.12,.13,"#d2c28d");
+            cylinder(side*.72,.41,z,.05,.025,"#92a9a2","x",12);
+          }
+        }
+        box(0,.56,-.88,1.3,.07,.18,"#b3a47b");
+        box(0,.57,.72,1.3,.07,.18,"#b3a47b");
+        for(let z=-1.62;z<=1.62;z+=.42) box(0,.57,z,1.46,.035,.035,"#c1b180");
+        box(0,.78,0,1.42,.05,3.6,"#57635b");
+      }
+      if(currentModel==="aircraft") interior?addAircraftInterior():addAirplane();
+      else if(currentModel==="vehicle") interior?addVehicleInterior():addVehicle();
+      else interior?addShipInterior():addShip();
+      return {positions:new Float32Array(positions),colors:new Float32Array(colors),normals:new Float32Array(normals)};
     }
     async function loadGltf(url) {
       const sourceUrl = new URL(url, location.href);
@@ -1004,7 +1271,7 @@
           for(let k=0;k<4;k++) out[col*4+row]+=a[k*4+row]*b[col*4+k];
         return out;
       }
-      const positions=[], colors=[];
+      const positions=[], colors=[], normals=[];
       function addMesh(meshIndex,world) {
         const mesh=documentData.meshes?.[meshIndex];
         for(const primitive of mesh?.primitives||[]) {
@@ -1026,9 +1293,16 @@
             ? Array.from({length:vertices.count},(_,i)=>i)
             : accessorValues(primitive.indices).values;
           const colorFactor=documentData.materials?.[primitive.material]?.pbrMetallicRoughness?.baseColorFactor||[.66,.68,.59,1];
-          for(let i=0;i+2<indices.length;i+=3) for(const index of [indices[i],indices[i+1],indices[i+2]]) {
-            positions.push(transformed[index*3],transformed[index*3+1],transformed[index*3+2]);
-            colors.push(colorFactor[0],colorFactor[1],colorFactor[2]);
+          for(let i=0;i+2<indices.length;i+=3) {
+            const verticesForFace=[indices[i],indices[i+1],indices[i+2]].map(index=>[
+              transformed[index*3],transformed[index*3+1],transformed[index*3+2]
+            ]);
+            const [a,b,c]=verticesForFace, ab=b.map((value,axis)=>value-a[axis]), ac=c.map((value,axis)=>value-a[axis]);
+            let normal=[ab[1]*ac[2]-ab[2]*ac[1],ab[2]*ac[0]-ab[0]*ac[2],ab[0]*ac[1]-ab[1]*ac[0]];
+            const length=Math.hypot(...normal)||1; normal=normal.map(value=>value/length);
+            verticesForFace.forEach(point=>{
+              positions.push(...point); colors.push(colorFactor[0],colorFactor[1],colorFactor[2]); normals.push(...normal);
+            });
           }
         }
       }
@@ -1051,7 +1325,7 @@
       const center=min.map((value,axis)=>(value+max[axis])/2);
       const extent=Math.max(...max.map((value,axis)=>value-min[axis]),.001), scale=3.5/extent;
       for(let i=0;i<positions.length;i+=3) for(let axis=0;axis<3;axis++) positions[i+axis]=(positions[i+axis]-center[axis])*scale;
-      return {positions:new Float32Array(positions),colors:new Float32Array(colors)};
+      return {positions:new Float32Array(positions),colors:new Float32Array(colors),normals:new Float32Array(normals)};
     }
     let modelLoadSequence=0;
     async function loadSelectedModel() {
@@ -1059,8 +1333,10 @@
       const source=interior?data.interiorUrl:data.modelUrl;
       const sequence=++modelLoadSequence;
       modelGeometry=null;
+      document.getElementById("model-loading").classList.toggle("show",Boolean(source));
       if(!source) {
         document.getElementById("spec-status").textContent="WebGL · مدل شماتیک";
+        document.getElementById("model-loading").classList.remove("show");
         if(fallbackDraw) fallbackDraw();
         return;
       }
@@ -1070,10 +1346,12 @@
         if(sequence!==modelLoadSequence) return;
         modelGeometry=loaded;
         document.getElementById("spec-status").textContent="مدل glTF / GLB";
+        document.getElementById("model-loading").classList.remove("show");
         if(fallbackDraw) fallbackDraw();
       } catch(error) {
         if(sequence!==modelLoadSequence) return;
         document.getElementById("spec-status").textContent="مدل شماتیک · جایگزین";
+        document.getElementById("model-loading").classList.remove("show");
         showToast("بارگذاری مدل سه‌بعدی انجام نشد؛ نمایش شماتیک در دسترس است.");
         if(fallbackDraw) fallbackDraw();
       }
@@ -1084,27 +1362,55 @@
       const vertexSource = `
         attribute vec3 aPosition;
         attribute vec3 aColor;
+        attribute vec3 aNormal;
         uniform float uRotX;
         uniform float uRotY;
         uniform float uZoom;
         uniform float uAspect;
+        uniform float uReveal;
+        uniform float uTime;
         varying vec3 vColor;
+        varying vec3 vNormal;
+        varying float vDepth;
         void main() {
-          vec3 p = aPosition * uZoom;
+          vec3 p = aPosition * uZoom * uReveal;
+          vec3 n = aNormal;
           float cy = cos(uRotY), sy = sin(uRotY);
           float cx = cos(uRotX), sx = sin(uRotX);
           float x = p.x * cy + p.z * sy;
           float z = -p.x * sy + p.z * cy;
-          float y = p.y * cx - z * sx;
+          float y = (p.y + sin(uTime*1.1)*.025) * cx - z * sx;
           z = p.y * sx + z * cx;
+          float nx = n.x * cy + n.z * sy;
+          float nz = -n.x * sy + n.z * cy;
+          float ny = n.y * cx - nz * sx;
+          nz = n.y * sx + nz * cx;
           float depth = 7.0 - z;
-          gl_Position = vec4(x * 1.72 / depth / uAspect, y * 1.72 / depth, 3.5 / depth - .5, 1.0);
+          gl_Position = vec4(x * 2.3 / depth / uAspect, y * 2.3 / depth, 3.5 / depth - .5, 1.0);
           vColor = aColor;
+          vNormal = normalize(vec3(nx,ny,nz));
+          vDepth = depth;
         }`;
       const fragmentSource = `
         precision mediump float;
         varying vec3 vColor;
-        void main() { gl_FragColor = vec4(vColor, 1.0); }`;
+        varying vec3 vNormal;
+        varying float vDepth;
+        void main() {
+          vec3 normal = normalize(vNormal);
+          vec3 key = normalize(vec3(-.48,.83,.62));
+          vec3 rim = normalize(vec3(.78,.28,-.48));
+          float diffuse = max(dot(normal,key),0.0);
+          float bounce = max(dot(normal,rim),0.0);
+          float fresnel = pow(1.0-max(normal.z,0.0),2.0);
+          vec3 color = vColor * (.34 + diffuse*.73 + bounce*.16);
+          color += vec3(.38,.31,.18) * pow(max(dot(normal,normalize(vec3(-.25,.78,.55))),0.0),22.0) * .19;
+          color += vec3(.08,.15,.15) * fresnel * .26;
+          float fog = smoothstep(7.5,12.5,vDepth);
+          color = mix(color,vec3(.055,.09,.105),fog*.58);
+          color = color / (color + vec3(.72));
+          gl_FragColor = vec4(color,1.0);
+        }`;
       const shader = (type, source) => {
         const item = gl.createShader(type);
         gl.shaderSource(item, source); gl.compileShader(item);
@@ -1118,14 +1424,17 @@
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
       gl.useProgram(program);
       gl.enable(gl.DEPTH_TEST);
-      gl.enable(gl.CULL_FACE);
+      gl.disable(gl.CULL_FACE);
       const positionLocation = gl.getAttribLocation(program, "aPosition");
       const colorLocation = gl.getAttribLocation(program, "aColor");
+      const normalLocation = gl.getAttribLocation(program, "aNormal");
       const rotationXLocation = gl.getUniformLocation(program, "uRotX");
       const rotationYLocation = gl.getUniformLocation(program, "uRotY");
       const zoomLocation = gl.getUniformLocation(program, "uZoom");
       const aspectLocation = gl.getUniformLocation(program, "uAspect");
-      const positionBuffer = gl.createBuffer(), colorBuffer = gl.createBuffer();
+      const revealLocation = gl.getUniformLocation(program, "uReveal");
+      const timeLocation = gl.getUniformLocation(program, "uTime");
+      const positionBuffer = gl.createBuffer(), colorBuffer = gl.createBuffer(), normalBuffer = gl.createBuffer();
       let geometry, geometryDirty = true;
       function draw() {
         if (!geometry) { geometry = buildVertices(); geometryDirty = true; }
@@ -1136,22 +1445,36 @@
         gl.viewport(0,0,width,height);
         gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
         gl.uniform1f(rotationXLocation,rotationX); gl.uniform1f(rotationYLocation,rotationY);
-        gl.uniform1f(zoomLocation,zoom); gl.uniform1f(aspectLocation,width/height);
+        gl.uniform1f(zoomLocation,zoom); gl.uniform1f(aspectLocation,width/height); gl.uniform1f(revealLocation,modelReveal);
+        gl.uniform1f(timeLocation,performance.now()/1000);
         gl.bindBuffer(gl.ARRAY_BUFFER,positionBuffer);
         if (geometryDirty) gl.bufferData(gl.ARRAY_BUFFER,geometry.positions,gl.STATIC_DRAW);
         gl.enableVertexAttribArray(positionLocation); gl.vertexAttribPointer(positionLocation,3,gl.FLOAT,false,0,0);
         gl.bindBuffer(gl.ARRAY_BUFFER,colorBuffer);
         if (geometryDirty) gl.bufferData(gl.ARRAY_BUFFER,geometry.colors,gl.STATIC_DRAW);
         gl.enableVertexAttribArray(colorLocation); gl.vertexAttribPointer(colorLocation,3,gl.FLOAT,false,0,0);
+        gl.bindBuffer(gl.ARRAY_BUFFER,normalBuffer);
+        if (geometryDirty) gl.bufferData(gl.ARRAY_BUFFER,geometry.normals || new Float32Array(geometry.positions.length),gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(normalLocation); gl.vertexAttribPointer(normalLocation,3,gl.FLOAT,false,0,0);
         gl.drawArrays(gl.TRIANGLES,0,geometry.positions.length/3);
         geometryDirty = false;
       }
-      fallbackDraw = () => { geometry = modelGeometry || buildVertices(); geometryDirty = true; draw(); };
+      fallbackDraw = () => { geometry = modelGeometry || buildVertices(); geometryDirty = true; modelReveal=.26; draw(); };
       new ResizeObserver(draw).observe(viewer);
       setupInteractions();
       let last = 0;
       const animate = now => {
-        if (!dragState && now-last > 45) { rotationY += .002; last = now; draw(); }
+        const dt=Math.min((now-last)/16.67,2.5)||1;
+        if (!dragState) {
+          rotationY += (autoRotate ? .00055 : 0)*dt + rotationVelocityY;
+          rotationX = Math.max(-.9,Math.min(.9,rotationX+rotationVelocityX));
+          rotationVelocityY *= .91; rotationVelocityX *= .91;
+          if(Math.abs(rotationVelocityY)<.00015) rotationVelocityY=0;
+          if(Math.abs(rotationVelocityX)<.00015) rotationVelocityX=0;
+          modelReveal += (1-modelReveal)*.055;
+          draw();
+        }
+        last=now;
         requestAnimationFrame(animate);
       };
       requestAnimationFrame(animate);
